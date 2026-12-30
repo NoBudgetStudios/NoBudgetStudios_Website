@@ -9,7 +9,7 @@ Plain HTML, CSS and JavaScript. Nothing to install or build: what is in this fol
 - **Newsletter:** create an account at buttondown.com and add your username. Until then the form tells visitors that sign-up isn't open.
 - **Links:** Discord, YouTube and so on. Empty links stay hidden.
 
-The Creator page is your CV: texts in `creator.html`, styles (also for printing) in `css/creator.css`, photos `assets/img/creator-portrait.webp` and `creator-stage.webp`. The optional playable version is `journey.html`; its texts are in the `LEVELS` list at the top of `js/journey.js`.
+The Creator page is your story, chapter by chapter: texts in `creator.html`, styles in `css/creator.css`, the basketball shot and the guitar in `js/creator.js`, photos `assets/img/creator-portrait.webp` and `creator-stage.webp`. The optional playable version is `journey.html`; its texts are in the `LEVELS` list at the top of `js/journey.js`.
 
 The Sanctum Ignis logo with a transparent background is `assets/logo/sanctum-ignis.png`.
 
