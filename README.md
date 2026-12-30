@@ -5,6 +5,7 @@ Plain HTML, CSS and JavaScript. Nothing to install or build: what is in this fol
 ## Everyday changes: `js/config.js`
 
 - **Steam:** add a game's App ID (the number in its store link). Its "Tell me" button becomes a wishlist button with the official Steam widget.
+- **Demo:** put the demo's own App ID under `demo` to add a "Play the free demo" button.
 - **Newsletter:** create an account at buttondown.com and add your username. Until then the form tells visitors that sign-up isn't open.
 - **Links:** Discord, YouTube and so on. Empty links stay hidden.
 

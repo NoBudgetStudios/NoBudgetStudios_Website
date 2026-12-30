@@ -11,7 +11,9 @@
     const key = el.dataset.wish, name = el.dataset.name, id = String(C.steam[key] || "").trim();
     if (/^\d+$/.test(id)) {
       const from = "utm_source=website&utm_campaign=" + key;
-      el.innerHTML = `<a class="btn btn-main" href="https://store.steampowered.com/app/${id}/?${from}" target="_blank" rel="noopener">${STEAM}Wishlist on Steam<span class="sr"> (${name}, opens a new tab)</span></a>
+      const d = String((C.demo || {})[key] || "").trim();
+      const demo = /^\d+$/.test(d) ? `<a class="btn btn-second" href="https://store.steampowered.com/app/${d}/?${from}" target="_blank" rel="noopener">Play the free demo<span class="sr"> (${name}, opens a new tab)</span></a>` : "";
+      el.innerHTML = `<a class="btn btn-main" href="https://store.steampowered.com/app/${id}/?${from}" target="_blank" rel="noopener">${STEAM}Wishlist on Steam<span class="sr"> (${name}, opens a new tab)</span></a>${demo}
         <div class="steam"><iframe src="https://store.steampowered.com/widget/${id}/?${from}" title="${name} on Steam" loading="lazy" width="646" height="190"></iframe></div>`;
     } else {
       el.innerHTML = `<a class="btn btn-main" href="#newsletter">Tell me when it's on Steam<span class="sr">: ${name}</span></a><p class="wish-note">In development for Windows. The Steam page isn't open yet.</p>`;

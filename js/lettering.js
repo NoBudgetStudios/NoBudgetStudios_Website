@@ -6,6 +6,10 @@
     N: (w, h, k) => { // the diagonal stays inside the two uprights; its ends are clipped by the svg
       const H = h + 2 * k, e = k * Math.hypot(w, H) / H, x1 = e - k, x2 = w + k - e, s = (x2 - x1) / H * k;
       return `M0 ${f(h + k)}V${f(-k)}M${f(w)} ${f(h + k)}V${f(-k)}M${f(x1 - s)} ${f(-2 * k)}L${f(x2 + s)} ${f(h + 2 * k)}`; },
+    M: (w, h, k) => `M0 ${f(h + k)}V0H${f(w)}V${f(h + k)}M${f(w / 2)} 0V${f(h * .62)}`,
+    C: (w, h, k, r) => `M${f(w)} ${f(h * .27)}V${f(r)}Q${f(w)} 0 ${f(w - r)} 0H${f(r)}Q0 0 0 ${f(r)}V${f(h - r)}Q0 ${f(h)} ${f(r)} ${f(h)}H${f(w - r)}Q${f(w)} ${f(h)} ${f(w)} ${f(h - r)}V${f(h * .73)}`,
+    H: (w, h, k) => `M0 ${f(-k)}V${f(h + k)}M${f(w)} ${f(-k)}V${f(h + k)}M0 ${f(h / 2)}H${f(w)}`,
+    A: (w, h, k, r) => `M0 ${f(h + k)}V${f(r)}Q0 0 ${f(r)} 0H${f(w - r)}Q${f(w)} 0 ${f(w)} ${f(r)}V${f(h + k)}M0 ${f(h * .58)}H${f(w)}`,
     I: (w, h, k) => `M0 ${f(-k)}V${f(h + k)}`,
     T: (w, h, k) => `M${f(-k)} 0H${f(w + k)}M${f(w / 2)} 0V${f(h + k)}`,
     E: (w, h, k) => `M${f(w + k)} 0H0V${f(h)}H${f(w + k)}M0 ${f(h / 2)}H${f(w * .88)}`,
@@ -33,7 +37,7 @@
   document.querySelectorAll("svg[data-word]").forEach(svg => {
     const word = svg.dataset.word, t = +svg.dataset.stroke;
     const [, , W, H] = svg.getAttribute("viewBox").split(" ").map(Number);
-    const gap = word === "QUIVER" ? 22 : 6, h = word === "QUIVER" ? H - t * 2 - 4 : H - t;
+    const gap = word === "QUIVER" ? 22 : word === "NBS" ? 6 : 12, h = word === "QUIVER" ? H - t * 2 - 4 : H - t;
     const n = [...word].filter(c => c !== "I").length;
     const w = (W - t * (word.length + (word === "QUIVER" ? 1 : 0)) - gap * (word.length - 1)) / n;
     let x = word === "QUIVER" ? t : t / 2;

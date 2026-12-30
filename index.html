@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NoBudgetStudios | Independent games</title>
-<meta name="description" content="Independent games about an angry sun, twenty-six monsters, a million bubbles and one very quiet lake. Play a little of each, right here.">
+<meta name="description" content="Independent games about locked rooms, monsters that listen, an angry sun and a million bubbles. Play a little of each, right here.">
 <meta name="theme-color" content="#14110f">
 <!-- Change this address if your site lives somewhere else (see README) -->
 <link rel="canonical" href="https://nobudgetstudios.github.io/">
@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/manrope-400.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="assets/img/hero-quiver.webp" as="image">
+<link rel="preload" href="assets/img/hero-mechanis.webp" as="image">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -36,21 +36,27 @@
 <!-- ================= HERO ================= -->
 <section class="hero" id="hero" aria-label="NoBudgetStudios">
   <div class="hero-scene" aria-hidden="true">
-    <img src="assets/img/hero-quiver.webp" alt="" data-scene="quiver" class="on">
+    <img src="assets/img/hero-mechanis.webp" alt="" data-scene="mechanis" class="on">
+    <img src="assets/img/hero-vox.webp" alt="" data-scene="vox">
+    <img src="assets/img/hero-quiver.webp" alt="" data-scene="quiver">
+    <img src="assets/img/hero-sanctum.webp" alt="" data-scene="sanctum">
+    <img src="assets/img/hero-convergence.webp" alt="" data-scene="convergence">
     <img src="assets/img/hero-arena.webp" alt="" data-scene="arena">
     <img src="assets/img/hero-bubbles.webp" alt="" data-scene="bubbles">
-    <img src="assets/img/hero-foul.webp" alt="" data-scene="foul">
     <canvas id="heroCanvas"></canvas>
   </div>
   <button class="motion" id="motion" type="button" aria-pressed="false">Pause motion</button>
   <div class="hero-foot">
     <div class="hero-row">
-      <p class="hero-line">We make games about an angry sun, twenty-six monsters, a&nbsp;million bubbles and one very quiet lake.</p>
+      <p class="hero-line">We make games about locked rooms under the city, monsters that hear you breathe, an angry sun and a&nbsp;million bubbles.</p>
       <div class="hero-games" id="games-nav">
-        <a href="#quiver" data-scene="quiver" class="on">Quiver</a>
+        <a href="#mechanis" data-scene="mechanis" class="on">Mechanis Obscura</a>
+        <a href="#vox" data-scene="vox">Vox Ultima</a>
+        <a href="#quiver" data-scene="quiver">Quiver</a>
+        <a href="#sanctum" data-scene="sanctum">Sanctum Ignis</a>
+        <a href="#convergence" data-scene="convergence">Convergence</a>
         <a href="#arena" data-scene="arena">Arena</a>
         <a href="#bubbles" data-scene="bubbles">1 Million Bubbles</a>
-        <a href="#foul" data-scene="foul">Foul Province</a>
       </div>
     </div>
     <h1 class="wordmark" id="wordmark"><span class="sr">NoBudgetStudios</span></h1>
@@ -58,6 +64,77 @@
 </section>
 
 <div id="games"></div>
+
+<!-- ================= MECHANIS OBSCURA ================= -->
+<section class="game mechanis" id="mechanis" aria-labelledby="mechanis-t">
+  <div class="filmhead">
+    <video data-loop muted loop playsinline preload="none" poster="assets/img/hero-mechanis.webp" aria-hidden="true"><source src="assets/video/mechanis-loop.mp4" type="video/mp4"></video>
+    <div class="filmhead-copy wrap">
+      <h2 id="mechanis-t" class="t-mechanis"><span class="sr">Mechanis Obscura</span><svg data-word="MECHANIS" data-stroke="6" viewBox="0 0 420 54" aria-hidden="true"></svg><svg data-word="OBSCURA" data-stroke="6" viewBox="0 0 420 54" aria-hidden="true"></svg></h2>
+      <p class="tag">No choices. Only one reality remains: escape.</p>
+      <button class="btn btn-light" type="button" data-film="mechanis-trailer" data-title="Mechanis Obscura trailer"><span class="play" aria-hidden="true"></span>Watch the trailer</button>
+    </div>
+  </div>
+  <div class="wrap duo">
+    <div>
+      <p class="lead">You signed up for something on the deep web. Now you are trapped in a mechanical labyrinth beneath the city, where every door is locked and every mechanism is ticking.</p>
+      <ul class="facts">
+        <li>First-person escape rooms full of gears, locks and codes</li>
+        <li>Live-action scenes filmed in the heart of Thessaloniki</li>
+        <li>Puzzles that carry on outside the game</li>
+      </ul>
+      <div class="wish" data-wish="mechanis" data-name="Mechanis Obscura"></div>
+    </div>
+    <div class="lock" id="lock">
+      <div class="lock-dial">
+        <img src="assets/img/mo-mask.webp" width="742" height="742" loading="lazy" alt="">
+        <svg viewBox="0 0 400 400" id="lockSvg" role="group" aria-label="A lock with three rings"></svg>
+      </div>
+      <p id="lockText" aria-live="polite">Turn the rings until all three lights point up. They don't always turn alone.</p>
+      <button class="btn btn-line" type="button" id="lockReset" hidden>Lock it again</button>
+    </div>
+  </div>
+  <div class="strip" tabindex="0" role="region" aria-label="Mechanis Obscura screenshots">
+    <img src="assets/img/mo-board.webp" width="1600" height="900" loading="lazy" alt="A study with a blackboard that says: what's behind it might be ahead of you">
+    <img src="assets/img/mo-hall.webp" width="1600" height="900" loading="lazy" alt="A long wood-panelled hall with stained glass and iron bars">
+    <img src="assets/img/mo-wire.webp" width="1600" height="900" loading="lazy" alt="A dark maze of fences and barbed wire with red lights">
+    <img src="assets/img/mo-desk.webp" width="1600" height="900" loading="lazy" alt="A desk with a green lamp beside a blackboard about four-digit locks">
+  </div>
+</section>
+
+<!-- ================= VOX ULTIMA ================= -->
+<section class="game vox" id="vox" aria-labelledby="vox-t">
+  <div class="walk" id="walk">
+    <img class="walk-hall" id="walkHall" src="assets/img/vox-exit.webp" width="1600" height="900" loading="lazy" alt="An empty yellow office with one bright open exit door">
+    <img class="walk-hollow" src="assets/img/vox-hollow.webp" width="1600" height="900" loading="lazy" alt="">
+    <div class="walk-dark" aria-hidden="true"></div>
+    <div class="walk-copy wrap"><h2 id="vox-t">Vox Ultima</h2><p class="tag">It hears you. It says your words back.</p></div>
+    <div class="walk-ui wrap">
+      <p id="walkText" aria-live="polite">The exit is right there. Walk to it, but stop before the noise reaches the red line.</p>
+      <div class="walk-row">
+        <button class="btn btn-light" type="button" id="walkBtn">Hold to walk</button>
+        <div class="noise" aria-hidden="true"><i id="noise"></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap duo duo-text">
+    <p class="lead">A short horror game set in the Backrooms. The Hollow comes when the lights die, and it hunts by sound. Turn on your microphone, if you dare, and it hunts by yours.</p>
+    <div>
+      <ul class="facts">
+        <li>Hold your real breath inside a locker while it passes</li>
+        <li>A lit flashlight keeps you sane and gives you away</li>
+        <li>Every death is saved as a tape you can watch and share</li>
+      </ul>
+      <div class="wish" data-wish="vox" data-name="Vox Ultima"></div>
+    </div>
+  </div>
+  <div class="strip" tabindex="0" role="region" aria-label="Vox Ultima screenshots">
+    <img src="assets/img/hero-vox.webp" width="1600" height="900" loading="lazy" alt="Endless yellow rooms with patterned wallpaper">
+    <img src="assets/img/vox-pool.webp" width="1600" height="900" loading="lazy" alt="A flooded, tiled pool hall">
+    <img src="assets/img/vox-red.webp" width="1600" height="900" loading="lazy" alt="A corridor in deep red light">
+    <img src="assets/img/vox-watcher.webp" width="1600" height="900" loading="lazy" alt="A tall dark figure with a glowing ring for a face">
+  </div>
+</section>
 
 <!-- ================= QUIVER ================= -->
 <section class="game quiver" id="quiver" aria-labelledby="quiver-t">
@@ -92,14 +169,58 @@
   </div>
 </section>
 
+<!-- ================= SANCTUM IGNIS ================= -->
+<section class="game sanctum" id="sanctum" aria-labelledby="sanctum-t">
+  <div class="altar">
+    <img src="assets/img/hero-sanctum.webp" width="1920" height="1080" loading="lazy" alt="A priest faces a horned demon king in a burning cathedral">
+    <div class="altar-copy wrap"><h2 id="sanctum-t">Sanctum Ignis</h2><p class="tag">Her cards bless. Reversed, they burn.</p></div>
+  </div>
+  <div class="wrap duo duo-text">
+    <p class="lead">A gothic deck-builder about exorcism. You are Father Elias Vane, and your sister's painted tarot is the only thing the 72 demon kings are afraid of.</p>
+    <div>
+      <ul class="facts">
+        <li>Nine Circles to descend, with a king waiting at the end of each</li>
+        <li>Cast a demon out, or gamble on binding it for its power</li>
+        <li>Every demon wears a person. Set them free</li>
+      </ul>
+      <div class="wish" data-wish="sanctum" data-name="Sanctum Ignis"></div>
+    </div>
+  </div>
+  <div class="wrap tarot">
+    <h3>Turn a card</h3>
+    <p id="tarotText" aria-live="polite">Each card holds two rites. Which way up you play it is the whole question.</p>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<!-- ================= CONVERGENCE ================= -->
+<section class="game converge" id="convergence" aria-labelledby="convergence-t">
+  <div class="wrap converge-head">
+    <h2 id="convergence-t"><span class="sr">Convergence</span><canvas id="pixelTitle" width="196" height="26" aria-hidden="true"></canvas></h2>
+    <p class="lead">You are ten years old and home alone. Outside, the soldiers have closed every road, and the afternoon refuses to end.</p>
+  </div>
+  <div class="wrap">
+    <div class="sky" id="sky"></div>
+    <div class="sky-ui">
+      <label for="skyRange">Move through the afternoon</label>
+      <input type="range" id="skyRange" min="0" max="6" step="0.01" value="0">
+      <p id="skyText" aria-live="polite">Your parents have just left for the city.</p>
+    </div>
+    <div class="duo duo-text converge-body">
+      <p class="lead">A strange first-person adventure in a Greek neighbourhood that looks like a PS1 game you half remember. Talk to the people who stayed, and find out what is walking on the horizon.</p>
+      <div class="wish" data-wish="convergence" data-name="Convergence"></div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= ARENA ================= -->
 <section class="game arena" id="arena" aria-labelledby="arena-t">
   <div class="arena-film">
-    <video id="arenaLoop" muted loop playsinline preload="none" poster="assets/img/arena-poster.webp" aria-hidden="true"><source src="assets/video/arena-loop.mp4" type="video/mp4"></video>
+    <video data-loop muted loop playsinline preload="none" poster="assets/img/arena-poster.webp" aria-hidden="true"><source src="assets/video/arena-loop.mp4" type="video/mp4"></video>
     <div class="arena-title">
       <h2 id="arena-t">Arena</h2>
       <p class="tag">Two dice. One Nexus.</p>
-      <button class="btn btn-light" type="button" id="playTrailer"><span class="play" aria-hidden="true"></span>Watch the trailer</button>
+      <button class="btn btn-light" type="button" data-film="arena-trailer" data-title="Arena trailer"><span class="play" aria-hidden="true"></span>Watch the trailer</button>
     </div>
   </div>
   <div class="wrap arena-body">
@@ -146,24 +267,6 @@
   </div>
 </section>
 
-<!-- ================= FOUL PROVINCE ================= -->
-<section class="game foul" id="foul" aria-labelledby="foul-t">
-  <div class="foul-stage" id="stage">
-    <img id="stageA" class="on" src="assets/img/foul-bedroom.webp" width="1672" height="941" alt="A dark, cluttered bedroom at night, drawn in ink" loading="lazy">
-    <img id="stageB" alt="" width="1672" height="941">
-    <div class="rain" aria-hidden="true"></div>
-    <div class="foul-title wrap"><h2 id="foul-t">Foul Province</h2><p class="tag">A story about a lake, a lost voice and nine days of rain</p></div>
-    <div class="talk">
-      <p class="talk-text" id="talkText" aria-live="polite">Shadows are dancing on the walls.</p>
-      <div class="talk-choices" id="talkChoices"></div>
-    </div>
-  </div>
-  <div class="wrap foul-body">
-    <p class="lead">A village no one can find on a map. A father gone into the water. Every answer you give leans toward the sun or toward the lake. These are the first lines of chapter one.</p>
-    <div class="wish" data-wish="foul" data-name="Foul Province"></div>
-  </div>
-</section>
-
 <!-- ================= WORKSHOP ================= -->
 <section class="workshop" id="workshop" aria-labelledby="work-t">
   <div class="wrap">
@@ -196,10 +299,13 @@
       <p class="receipt-top"><svg data-word="NBS" data-stroke="5" viewBox="0 0 84 30" aria-hidden="true"></svg><span>Newsletter</span></p>
       <fieldset>
         <legend>Which games should we write to you about?</legend>
+        <label><input type="checkbox" name="tag" value="mechanis" checked><span>Mechanis Obscura</span><i>0.00</i></label>
+        <label><input type="checkbox" name="tag" value="vox" checked><span>Vox Ultima</span><i>0.00</i></label>
         <label><input type="checkbox" name="tag" value="quiver" checked><span>Quiver</span><i>0.00</i></label>
+        <label><input type="checkbox" name="tag" value="sanctum" checked><span>Sanctum Ignis</span><i>0.00</i></label>
+        <label><input type="checkbox" name="tag" value="convergence" checked><span>Convergence</span><i>0.00</i></label>
         <label><input type="checkbox" name="tag" value="arena" checked><span>Arena</span><i>0.00</i></label>
         <label><input type="checkbox" name="tag" value="bubbles" checked><span>1 Million Bubbles</span><i>0.00</i></label>
-        <label><input type="checkbox" name="tag" value="foul" checked><span>Foul Province</span><i>0.00</i></label>
       </fieldset>
       <p class="receipt-total"><span>Total</span><span>€0.00</span></p>
       <label class="field" for="email">Email</label>
@@ -218,8 +324,8 @@
   <a href="#top">Back to top</a>
 </footer>
 
-<dialog class="film" id="film" aria-label="Arena trailer">
-  <video id="filmVideo" controls playsinline preload="none"><source src="assets/video/arena-trailer.mp4" type="video/mp4"></video>
+<dialog class="film" id="film" aria-label="Trailer">
+  <video id="filmVideo" controls playsinline preload="none"></video>
   <button class="btn btn-light" type="button" id="filmClose">Close</button>
 </dialog>
 

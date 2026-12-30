@@ -34,18 +34,23 @@
     Motion.subs.push(wake);
   })();
 
-  /* ---------- Arena: film, dice and monsters ---------- */
+  /* ---------- Trailers and looping clips ---------- */
   (function () {
-    const loop = $("arenaLoop"); let on = false;
-    const sync = () => { if (on && Motion.on && !$("film").open) loop.play().catch(() => {}); else loop.pause(); };
-    new IntersectionObserver(e => { on = e[0].isIntersecting; sync(); }, { threshold: .15 }).observe(loop);
-    Motion.subs.push(sync);
-    const film = $("film"), v = $("filmVideo");
-    $("playTrailer").addEventListener("click", () => { film.showModal(); v.play().catch(() => {}); sync(); });
+    const film = $("film"), v = $("filmVideo"), loops = [...document.querySelectorAll("video[data-loop]")], seen = new Set();
+    const sync = () => loops.forEach(l => { if (seen.has(l) && Motion.on && !film.open) l.play().catch(() => {}); else l.pause(); });
+    const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); sync(); }, { threshold: .15 });
+    loops.forEach(l => io.observe(l)); Motion.subs.push(sync);
+    document.querySelectorAll("[data-film]").forEach(b => b.addEventListener("click", () => {
+      const src = `assets/video/${b.dataset.film}.mp4`; if (v.getAttribute("src") !== src) v.src = src;
+      film.setAttribute("aria-label", b.dataset.title); film.showModal(); v.play().catch(() => {}); sync();
+    }));
     $("filmClose").addEventListener("click", () => film.close());
     film.addEventListener("click", e => { if (e.target === film) film.close(); });
     film.addEventListener("close", () => { v.pause(); sync(); });
+  })();
 
+  /* ---------- Arena: dice and monsters ---------- */
+  (function () {
     // Numbers from the game's own rules file
     const M = [
       ["stalker", "Gale Stalker", 2, 7, 4, 1, 6, 1, "Sky Leap", "Jump up to 4 squares, over anything.", "#7fd4ff"],
@@ -195,43 +200,110 @@
     new ResizeObserver(layout).observe(cv); layout();
   })();
 
-  /* ---------- Foul Province: the first lines of chapter one ---------- */
+  /* ---------- Mechanis Obscura: three rings, some of them linked ---------- */
   (function () {
-    const img = n => `assets/img/foul-${n}.webp`;
-    const S = {
-      start: { bg: "bedroom", t: ["Shadows are dancing on the walls.", "You are staring at them and they are staring back at you."], go: "ask" },
-      ask: { t: [], c: [["Even the pain?", "pain"], ["What about the monster behind my eyes?", "monster"], ["How can I make it go away?", "face"]] },
-      pain: { t: ["The pain fades only temporarily, but it can never be completely forgotten. You always feel it on your chest.", "Your voice is gone, but since that fateful day of horror you feel like your heart has been torn from you."], go: "ask" },
-      monster: { t: ["Each time you close your eyes you feel its presence, watching, always watching.", "It is lurking still, patiently waiting in the lake of your mind for you to make a mistake and finally sleep."], go: "ask" },
-      face: { t: ["A nightmare is only a nightmare until you face it.", "It seems like the world is about to get destroyed."], c: [["You wish for it.", "right"], ["You are afraid.", "left"]] },
-      right: { bg: "window", rain: 1, t: ["It has been raining for 9 days straight now.", "9 days since that incident that left you hollow. That took your father in the abyss. That took your voice away."], go: "rhyme" },
-      left: { bg: "chair", rain: 1, t: ["It has been raining for 9 days straight now.", "9 days since that incident that left you hollow. That took your father in the abyss. That took your voice away."], go: "rhyme" },
-      rhyme: { bg: "lake", rain: 1, t: ["Father used to say something when it was raining.", "“The lake is mourning when the dead are calling, when the night is falling and vicious shadows crawling, don't be afraid, soon it will be morning.”"], c: [["Start again", "start"]] }
+    const svg = $("lockSvg"), text = $("lockText"), reset = $("lockReset"), box = $("lock"), NS = window.Lettering.NS;
+    const make = (tag, at, to) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); to.append(e); return e; };
+    const names = ["Outer ring", "Middle ring", "Inner ring"], radii = [168, 118, 68], links = [[0, 1], [1, 2], [2]];
+    let turn = [0, 0, 0], open = false;
+    const rings = radii.map((r, i) => {
+      const g = make("g", { class: "ring", tabindex: 0, role: "button", "aria-label": names[i] }, svg);
+      const spin = make("g", { class: "spin" }, g);
+      make("circle", { cx: 200, cy: 200, r, class: "ring-body" }, spin);
+      const n = 40 - i * 10, len = 2 * Math.PI * (r + 21) / n;
+      make("circle", { cx: 200, cy: 200, r: r + 21, class: "ring-teeth", "stroke-dasharray": `${len * .5} ${len * .5}` }, spin);
+      for (let k = 1; k < 8; k++) make("circle", { cx: 200 + r * Math.sin(k * Math.PI / 4), cy: 200 - r * Math.cos(k * Math.PI / 4), r: 3.5, class: "ring-hole" }, spin);
+      make("circle", { cx: 200, cy: 200 - r, r: 9, class: "ring-light" }, spin);
+      g.addEventListener("click", () => rotate(i));
+      g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); rotate(i); } });
+      return { g, spin };
+    });
+    const eye = make("g", { class: "eye" }, svg);
+    make("circle", { cx: 200, cy: 200, r: 40, class: "eye-back" }, eye);
+    make("path", { d: "M168 200Q200 170 232 200Q200 230 168 200Z", class: "eye-line" }, eye);
+    make("circle", { cx: 200, cy: 200, r: 8, class: "eye-line" }, eye);
+    const show = () => rings.forEach((r, i) => {
+      r.spin.style.transform = `rotate(${turn[i] * 45}deg)`; r.g.classList.toggle("set", turn[i] % 8 === 0);
+      r.g.setAttribute("aria-label", `${names[i]}, light at ${turn[i] % 8 * 45} degrees`);
+    });
+    function rotate(i) {
+      if (open) return;
+      links[i].forEach(k => turn[k]++); show();
+      const left = turn.filter(t => t % 8).length;
+      if (!left) {
+        open = true; box.classList.add("open"); rings.forEach(r => r.g.setAttribute("tabindex", -1));
+        text.textContent = "It opens. Someone has been waiting for you."; reset.hidden = false;
+      } else text.textContent = left === 1 ? "One light left." : `${left} lights still out of place.`;
+    }
+    function scramble() { // four outer, five middle, two inner turns undo this start
+      turn = [4, 7, 1]; open = false; box.classList.remove("open"); reset.hidden = true; rings.forEach(r => r.g.setAttribute("tabindex", 0)); show();
+    }
+    reset.addEventListener("click", () => { scramble(); text.textContent = "Turn the rings until all three lights point up."; rings[0].g.focus({ preventScroll: true }); });
+    scramble();
+  })();
+
+  /* ---------- Vox Ultima: walk to the exit without being heard ---------- */
+  (function () {
+    const stage = $("walk"), hall = $("walkHall"), btn = $("walkBtn"), bar = $("noise"), text = $("walkText");
+    let held = false, dist = 0, noise = 0, over = false, last = 0, raf = 0, step = 0;
+    const say = t => { if (text.textContent !== t) text.textContent = t; };
+    function restart() { dist = noise = step = 0; over = false; stage.classList.remove("heard", "out"); btn.textContent = "Hold to walk"; say("The exit is right there. Stop before the noise reaches the red line."); paint(); }
+    function paint() {
+      hall.style.transform = `translateY(${Motion.on ? Math.sin(step * 7) * .5 : 0}%) scale(${Math.exp(dist * 1.75).toFixed(4)})`;
+      bar.style.transform = `scaleX(${noise.toFixed(3)})`; stage.style.setProperty("--dark", (noise * .72).toFixed(3));
+    }
+    function end(cls, t) { over = true; held = false; stage.classList.add(cls); btn.textContent = "Try again"; say(t); }
+    function frame(now) {
+      raf = 0; const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+      if (held) { dist += dt * .12; step += dt; noise += dt * .4; } else noise = Math.max(0, noise - dt * .45);
+      if (noise >= 1) { noise = 1; paint(); return end("heard", "It heard you."); }
+      if (dist >= 1) { paint(); return end("out", "You made it to the door. In the game, it also hears your voice."); }
+      if (noise > .72) say("Too loud. Stand still."); else if (held && dist > .55) say("Almost there."); else if (!held && noise < .15 && dist > 0) say("Quiet again. Keep going.");
+      paint(); if (held || noise > 0) wake();
+    }
+    function wake() { if (!raf) raf = requestAnimationFrame(frame); }
+    const start = () => { if (over) return restart(); held = true; last = performance.now(); wake(); }, stop = () => { held = false; };
+    btn.addEventListener("pointerdown", e => { if (e.button) return; try { btn.setPointerCapture(e.pointerId); } catch (x) {} start(); });
+    ["pointerup", "pointercancel", "lostpointercapture", "blur"].forEach(ev => btn.addEventListener(ev, stop));
+    btn.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); if (!e.repeat) start(); } });
+    btn.addEventListener("keyup", stop);
+    btn.addEventListener("contextmenu", e => e.preventDefault());
+    paint();
+  })();
+
+  /* ---------- Sanctum Ignis: two-faced cards (names and rules from the game) ---------- */
+  (function () {
+    const C = [["salt", "Salt Line", "Gain 1 Defense.", "Deal 1 Damage."], ["oil", "Blessed Oil", "Heal 1 Life.", "Deal 1 Damage."],
+      ["psalm", "Whispered Psalm", "Draw 2 Cards.", "The Opponent discards 2 Cards."], ["chalk", "Chalk Circle", "Gain 2 Defense.", "Deal 2 Damage."]];
+    C.forEach(([k, name, up, down]) => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "tarot-card"; let turns = 0;
+      b.innerHTML = `<span class="tarot-in"><img src="assets/img/sg-${k}.webp" width="640" height="960" alt="" loading="lazy"><span class="face face-up"><b>${name}</b>${up}</span><span class="face face-down"><b>${name}</b>${down}</span></span>`;
+      const label = () => b.setAttribute("aria-label", `${name}, ${turns % 2 ? "reversed: " + down : "upright: " + up} Turn the card.`);
+      b.addEventListener("click", () => {
+        turns++; b.firstChild.style.transform = `rotate(${turns * 180}deg)`; b.classList.toggle("burn", turns % 2 === 1); label();
+        $("tarotText").textContent = turns % 2 ? `${name}, reversed. ${down}` : `${name}, upright. ${up}`;
+      });
+      label(); $("cards").append(b);
+    });
+  })();
+
+  /* ---------- Convergence: six stages of one afternoon ---------- */
+  (function () {
+    const T = ["Your parents have just left for the city.", "The city is sealed. The soldiers won't say why.", "A hum comes down from the sky.", "The air turns orange.", "The ground moves. It will move again, harder.", "Something enormous is walking on the horizon.", "Then the sky opens."];
+    const sky = $("sky"), range = $("skyRange");
+    const pics = T.map((t, i) => { const m = new Image(1280, 720); m.loading = "lazy"; m.alt = i ? "" : "A quiet Greek street in hazy afternoon light, drawn like an old PS1 game"; m.src = `assets/img/cv-${i}.webp`; sky.append(m); return m; });
+    const set = () => {
+      const v = +range.value, n = Math.round(v), a = Math.floor(v), f = clamp((v - a - .3) / .4, 0, 1);
+      pics.forEach((m, i) => m.style.opacity = i <= a ? 1 : i === a + 1 ? f : 0);
+      if ($("skyText").textContent !== T[n]) $("skyText").textContent = T[n];
+      range.setAttribute("aria-valuetext", T[n]);
     };
-    const text = $("talkText"), box = $("talkChoices"), stage = $("stage"); let a = $("stageA"), b = $("stageB"), node, line, timer, bg = "bedroom", asked = {}, used = false;
-    function back(n) {
-      if (!n || n === bg) return; bg = n;
-      b.onload = () => { b.classList.add("on"); a.classList.remove("on"); [a, b] = [b, a]; }; b.alt = ""; b.src = img(n);
-    }
-    function type(s, done) {
-      clearTimeout(timer); box.innerHTML = "";
-      if (!Motion.on || !used) { text.textContent = s; return done(); }
-      const live = document.createElement("span"), rest = document.createElement("span"); rest.style.opacity = 0; text.replaceChildren(live, rest);
-      let i = 0; const finish = () => { clearTimeout(timer); text.onclick = null; text.textContent = s; done(); };
-      text.onclick = finish;
-      (function tick() { i += 1; live.textContent = s.slice(0, i); rest.textContent = s.slice(i); if (i >= s.length) return finish(); timer = setTimeout(tick, ",.".includes(s[i - 1]) ? 130 : 20); })();
-      const skip = button("Skip", finish, true); box.append(skip);
-    }
-    const button = (label, fn, quiet) => { const q = document.createElement("button"); q.type = "button"; q.textContent = label; if (quiet) q.className = "quiet"; q.addEventListener("click", () => { used = true; const f = box.contains(document.activeElement); fn(); if (f && box.firstChild) box.firstChild.focus({ preventScroll: true }); }); return q; };
-    function show(id) {
-      if (id === "start") asked = {}; asked[id] = 1; node = S[id]; line = 0; back(node.bg); stage.classList.toggle("wet", !!node.rain); next();
-    }
-    function next() {
-      if (line < node.t.length) return type(node.t[line++], () => { const had = document.activeElement === document.body && used; if (line < node.t.length || node.go) box.replaceChildren(button("Continue", next)); else choices(); });
-      if (node.go) return show(node.go);
-      choices();
-    }
-    function choices() { box.replaceChildren(...node.c.filter(([, to]) => to === "start" || !asked[to]).map(([l, to]) => button(l, () => show(to)))); }
-    show("start");
+    range.addEventListener("input", set);
+    range.addEventListener("keydown", e => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); range.value = Math.round(+range.value) + d; set(); } });
+    set();
+    // The title is drawn very small and enlarged, like the game's own picture
+    const c = $("pixelTitle"), g = c.getContext("2d"), font = "800 25px Manrope";
+    document.fonts.load(font).finally(() => { g.font = font; g.textBaseline = "alphabetic"; const w = g.measureText("Convergence").width; g.setTransform(194 / w, 0, 0, 1, 1, 0); g.fillText("Convergence", 0, 20);
+      const d = g.getImageData(0, 0, c.width, c.height); for (let i = 0; i < d.data.length; i += 4) { d.data[i] = 34; d.data[i + 1] = 18; d.data[i + 2] = 62; d.data[i + 3] = d.data[i + 3] > 110 ? 255 : 0; } g.putImageData(d, 0, 0); });
   })();
 })();
