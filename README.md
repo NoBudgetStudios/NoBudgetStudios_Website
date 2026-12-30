@@ -1,0 +1,31 @@
+# NoBudgetStudios website
+
+Plain HTML, CSS and JavaScript. Nothing to install or build: what is in this folder is the site.
+
+## Everyday changes: `js/config.js`
+
+- **Steam:** add a game's App ID (the number in its store link). Its "Tell me" button becomes a wishlist button with the official Steam widget.
+- **Newsletter:** create an account at buttondown.com and add your username. Until then the form tells visitors that sign-up isn't open.
+- **Links:** Discord, YouTube and so on. Empty links stay hidden.
+
+Texts are in `index.html`, colours and layout in `css/style.css`, pictures in `assets/img`, videos in `assets/video`.
+
+## Put it online with GitHub Pages
+
+1. On github.com, create a **public** repository named `YOUR-USERNAME.github.io`.
+2. Push this folder to it (branch `main`).
+3. In the repository: Settings > Pages > Source "Deploy from a branch", branch `main`, folder `/ (root)`.
+4. After a minute or two the site is at `https://YOUR-USERNAME.github.io`.
+
+If that address is not `https://nobudgetstudios.github.io`, replace it in the first lines of `index.html` (3 places). Link previews in Discord and on social media need it.
+
+Every later push to `main` updates the site.
+
+## Try it on your computer
+
+Run `python -m http.server 8137` in this folder and open http://localhost:8137.
+
+## Good to know
+
+- GitHub does not accept files over 100 MB, so compress new trailers first.
+- Fonts are Manrope, Unbounded, Cinzel and Cormorant Garamond, all under the SIL Open Font License (`assets/fonts/OFL.txt`).

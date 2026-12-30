@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoBudgetStudios | Independent games</title>
+<meta name="description" content="Independent games about an angry sun, twenty-six monsters, a million bubbles and one very quiet lake. Play a little of each, right here.">
+<meta name="theme-color" content="#14110f">
+<!-- Change this address if your site lives somewhere else (see README) -->
+<link rel="canonical" href="https://nobudgetstudios.github.io/">
+<meta property="og:url" content="https://nobudgetstudios.github.io/">
+<meta property="og:image" content="https://nobudgetstudios.github.io/assets/img/share.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NoBudgetStudios">
+<meta property="og:description" content="Independent games. Play a little of each, right here.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/manrope-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/img/hero-quiver.webp" as="image">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#games">Skip to the games</a>
+
+<header class="nav" id="nav">
+  <a class="nav-mark" href="#top" aria-label="NoBudgetStudios, back to top"><svg data-word="NBS" data-stroke="5" viewBox="0 0 84 30" aria-hidden="true"></svg></a>
+  <nav aria-label="Main">
+    <a href="#games">Games</a>
+    <a href="#workshop">Workshop</a>
+    <a class="nav-cta" href="#newsletter">Newsletter</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero" aria-label="NoBudgetStudios">
+  <div class="hero-scene" aria-hidden="true">
+    <img src="assets/img/hero-quiver.webp" alt="" data-scene="quiver" class="on">
+    <img src="assets/img/hero-arena.webp" alt="" data-scene="arena">
+    <img src="assets/img/hero-bubbles.webp" alt="" data-scene="bubbles">
+    <img src="assets/img/hero-foul.webp" alt="" data-scene="foul">
+    <canvas id="heroCanvas"></canvas>
+  </div>
+  <button class="motion" id="motion" type="button" aria-pressed="false">Pause motion</button>
+  <div class="hero-foot">
+    <div class="hero-row">
+      <p class="hero-line">We make games about an angry sun, twenty-six monsters, a&nbsp;million bubbles and one very quiet lake.</p>
+      <div class="hero-games" id="games-nav">
+        <a href="#quiver" data-scene="quiver" class="on">Quiver</a>
+        <a href="#arena" data-scene="arena">Arena</a>
+        <a href="#bubbles" data-scene="bubbles">1 Million Bubbles</a>
+        <a href="#foul" data-scene="foul">Foul Province</a>
+      </div>
+    </div>
+    <h1 class="wordmark" id="wordmark"><span class="sr">NoBudgetStudios</span></h1>
+  </div>
+</section>
+
+<div id="games"></div>
+
+<!-- ================= QUIVER ================= -->
+<section class="game quiver" id="quiver" aria-labelledby="quiver-t">
+  <div class="lens" id="lens">
+    <img src="assets/img/quiver-day.webp" width="1600" height="900" alt="A golden wheat field under a burning sky, with olive trees and ruins on the horizon" loading="lazy">
+    <img class="lens-sense" src="assets/img/quiver-sense.webp" width="1600" height="900" alt="" loading="lazy">
+    <div class="lens-ring" aria-hidden="true"></div>
+    <div class="lens-copy wrap">
+      <h2 id="quiver-t" class="t-quiver"><span class="sr">Quiver</span><svg data-word="QUIVER" data-stroke="3.2" viewBox="0 0 330 62" aria-hidden="true"></svg></h2>
+      <p class="tag">A journey under the eye of the sun</p>
+    </div>
+    <p class="lens-hint wrap" id="lensHint" aria-live="polite">Someone is hiding in this field. Move the moonlight to find him.</p>
+  </div>
+  <div class="quiver-body wrap">
+    <div class="quiver-text">
+      <p class="lead">You have been cursed by a god. You wake under an olive tree with no memory, and the skeletons in the sunlight have golden arrows in their skulls.</p>
+      <dl class="rules">
+        <div><dt>Light kills</dt><dd>The sun is an eye. Stand in its beam and the sky fills with arrows.</dd></div>
+        <div><dt>Shadow protects</dt><dd>Trees, walls and boulders hide you. So does a passing cloud, for as long as it stays.</dd></div>
+        <div><dt>He is looking for you</dt><dd>A masked statue hunts you across the plains. Shout, and he comes to where you stood.</dd></div>
+        <div><dt>Six pieces of a broken bow</dt><dd>Find the silver bow of Artemis in the ruins and bring it to her altar.</dd></div>
+      </dl>
+      <div class="wish" data-wish="quiver" data-name="Quiver"></div>
+    </div>
+    <figure class="quiver-mask"><img src="assets/img/quiver-mask.webp" width="1100" height="1500" loading="lazy" alt="The hunter: a warrior statue in a golden mask, crowned with sun rays"></figure>
+  </div>
+  <div class="strip" tabindex="0" role="region" aria-label="Quiver screenshots">
+    <img src="assets/img/quiver-temple.webp" width="1600" height="900" loading="lazy" alt="A ruined temple altar among wheat and olive trees">
+    <img src="assets/img/quiver-aim.webp" width="1000" height="1364" loading="lazy" alt="The statue drawing its bow">
+    <img src="assets/img/quiver-wheat.webp" width="1600" height="900" loading="lazy" alt="Tall wheat with a beam of golden light on the horizon">
+    <img src="assets/img/quiver-tholos.webp" width="1600" height="900" loading="lazy" alt="A round temple against the setting sun">
+  </div>
+</section>
+
+<!-- ================= ARENA ================= -->
+<section class="game arena" id="arena" aria-labelledby="arena-t">
+  <div class="arena-film">
+    <video id="arenaLoop" muted loop playsinline preload="none" poster="assets/img/arena-poster.webp" aria-hidden="true"><source src="assets/video/arena-loop.mp4" type="video/mp4"></video>
+    <div class="arena-title">
+      <h2 id="arena-t">Arena</h2>
+      <p class="tag">Two dice. One Nexus.</p>
+      <button class="btn btn-light" type="button" id="playTrailer"><span class="play" aria-hidden="true"></span>Watch the trailer</button>
+    </div>
+  </div>
+  <div class="wrap arena-body">
+    <p class="lead">A board game that fights back. Roll two dice, spend the sum on summoning, moving and attacking, and break the enemy Nexus before yours falls.</p>
+    <div class="wish" data-wish="arena" data-name="Arena"></div>
+  </div>
+  <div class="wrap table" id="table">
+    <div class="table-head">
+      <h3>Roll for your first turn</h3>
+      <div class="dice">
+        <span class="die" data-n="4" aria-hidden="true"></span><span class="die" data-n="4" aria-hidden="true"></span>
+        <button class="btn btn-gold" type="button" id="roll">Roll dice</button>
+      </div>
+      <p id="rollText" aria-live="polite">Your roll decides which monsters you can afford.</p>
+    </div>
+    <div class="squad" id="squad" role="group" aria-label="Choose a monster"></div>
+    <div class="card" id="card" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ================= BUBBLES ================= -->
+<section class="game bubbles" id="bubbles" aria-labelledby="bubbles-t">
+  <div class="wrap bubbles-head">
+    <h2 id="bubbles-t"><b>1</b> Million<br>Bubbles</h2>
+    <div>
+      <p class="lead">Pop them all, or pop the right one. A single sheet of bubble wrap holds a million bubbles, and one of them is made of pure gold.</p>
+      <div class="wish" data-wish="bubbles" data-name="1 Million Bubbles"></div>
+    </div>
+  </div>
+  <div class="sheet">
+    <canvas id="sheet" aria-label="A sheet of bubble wrap you can pop. One bubble is golden."></canvas>
+    <div class="sheet-end" id="sheetEnd" hidden>
+      <p class="sheet-end-t">You found the golden bubble</p>
+      <p id="sheetEndText"></p>
+      <button class="btn btn-gold" type="button" id="newSheet">Try a new sheet</button>
+    </div>
+  </div>
+  <div class="wrap sheet-bar">
+    <p id="sheetText" aria-live="polite">One bubble here is golden. Popped bubbles glow warmer the closer you are.</p>
+    <div class="sheet-tools">
+      <button class="btn btn-line" type="button" id="popOne">Pop one for me</button>
+      <button class="btn btn-line" type="button" id="sound" aria-pressed="true">Sound on</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOUL PROVINCE ================= -->
+<section class="game foul" id="foul" aria-labelledby="foul-t">
+  <div class="foul-stage" id="stage">
+    <img id="stageA" class="on" src="assets/img/foul-bedroom.webp" width="1672" height="941" alt="A dark, cluttered bedroom at night, drawn in ink" loading="lazy">
+    <img id="stageB" alt="" width="1672" height="941">
+    <div class="rain" aria-hidden="true"></div>
+    <div class="foul-title wrap"><h2 id="foul-t">Foul Province</h2><p class="tag">A story about a lake, a lost voice and nine days of rain</p></div>
+    <div class="talk">
+      <p class="talk-text" id="talkText" aria-live="polite">Shadows are dancing on the walls.</p>
+      <div class="talk-choices" id="talkChoices"></div>
+    </div>
+  </div>
+  <div class="wrap foul-body">
+    <p class="lead">A village no one can find on a map. A father gone into the water. Every answer you give leans toward the sun or toward the lake. These are the first lines of chapter one.</p>
+    <div class="wish" data-wish="foul" data-name="Foul Province"></div>
+  </div>
+</section>
+
+<!-- ================= WORKSHOP ================= -->
+<section class="workshop" id="workshop" aria-labelledby="work-t">
+  <div class="wrap">
+    <h2 id="work-t">In the workshop</h2>
+    <p class="lead">Prototypes on the bench. Names may change, and so may everything else.</p>
+    <div class="bench">
+      <article class="bench-big">
+        <div class="bench-pics">
+          <img src="assets/img/bar-lounge.webp" width="1600" height="900" loading="lazy" alt="A dim bar seen in first person, with a cartoon hand in a checked sleeve">
+          <img src="assets/img/bar-kitchen.webp" width="1200" height="675" loading="lazy" alt="The bar's kitchen with a black and white checked floor">
+        </div>
+        <h3>The Bar</h3>
+        <p>First person, one yellow hand. Grab, throw, slap and kick your way through a bar with a kitchen, an aquarium and a power room.</p>
+      </article>
+      <article><h3>Humongous</h3><p>A turn-based duel, three against three, between divine beasts the size of buildings.</p></article>
+      <article><h3>BarTender</h3><p>Two physics hands, liquids that really pour, and a table full of bottles, glasses and ice.</p></article>
+      <article><h3>Board Game Adventure</h3><p>Roll, move, and find out what the square has in store: a story, a trial or a shrine.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NEWSLETTER ================= -->
+<section class="news" id="newsletter" aria-labelledby="news-t">
+  <div class="wrap news-grid">
+    <div class="news-copy">
+      <h2 id="news-t">Costs nothing. Fits the budget.</h2>
+      <p class="lead">New trailers, playable demos and a note the day a game reaches Steam. Nothing in between.</p>
+    </div>
+    <form class="receipt" id="newsForm" method="post" target="_blank">
+      <p class="receipt-top"><svg data-word="NBS" data-stroke="5" viewBox="0 0 84 30" aria-hidden="true"></svg><span>Newsletter</span></p>
+      <fieldset>
+        <legend>Which games should we write to you about?</legend>
+        <label><input type="checkbox" name="tag" value="quiver" checked><span>Quiver</span><i>0.00</i></label>
+        <label><input type="checkbox" name="tag" value="arena" checked><span>Arena</span><i>0.00</i></label>
+        <label><input type="checkbox" name="tag" value="bubbles" checked><span>1 Million Bubbles</span><i>0.00</i></label>
+        <label><input type="checkbox" name="tag" value="foul" checked><span>Foul Province</span><i>0.00</i></label>
+      </fieldset>
+      <p class="receipt-total"><span>Total</span><span>€0.00</span></p>
+      <label class="field" for="email">Email</label>
+      <input id="email" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+      <input type="hidden" name="embed" value="1">
+      <button class="btn btn-red" type="submit">Sign me up</button>
+      <p class="receipt-note" id="newsNote" role="status">Unsubscribe any time with one click.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot wrap">
+  <p>© <span id="year">2026</span> NoBudgetStudios</p>
+  <nav id="links" aria-label="Elsewhere"></nav>
+  <a href="#top">Back to top</a>
+</footer>
+
+<dialog class="film" id="film" aria-label="Arena trailer">
+  <video id="filmVideo" controls playsinline preload="none"><source src="assets/video/arena-trailer.mp4" type="video/mp4"></video>
+  <button class="btn btn-light" type="button" id="filmClose">Close</button>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/lettering.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/games.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
