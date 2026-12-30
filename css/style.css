@@ -82,14 +82,14 @@ section{scroll-margin-top:0}
 .steam iframe{display:block;border:0;width:100%;height:190px}
 
 /* Quiver */
-.quiver{--from:#17120a;--bg:#e9a42f;--rise:20svh;color:#2a1302;--main:#2a1302;--on:#ffe2a6}
+.quiver{--from:#17120a;--bg:#e9a42f;--rise:10svh;color:#2a1302;--main:#2a1302;--on:#ffe2a6}
 .lens{--r:clamp(90px,13vw,200px);--x:75%;--y:45%;position:relative;height:100svh;min-height:520px;max-height:1100px;overflow:hidden;color:#fff;touch-action:pan-y;cursor:none;background:#17120a}
 .lens>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .lens .lens-sense{-webkit-mask:radial-gradient(circle var(--r) at var(--x) var(--y),#000 86%,#0000);mask:radial-gradient(circle var(--r) at var(--x) var(--y),#000 86%,#0000)}
 .lens-ring{position:absolute;left:var(--x);top:var(--y);width:calc(var(--r)*2);height:calc(var(--r)*2);translate:-50% -50%;border-radius:50%;box-shadow:0 0 0 2px #d9ecff,0 0 60px 6px #7ab8ff99;transition:box-shadow .4s}
 .found .lens-ring{box-shadow:0 0 0 3px #ff5038,0 0 90px 20px #ff2a10b3}
 .lens::after{content:"";position:absolute;inset:0;background:linear-gradient(#17120a,#17120ad9 9%,#17120a80 24%,#0000 44%,#0000 58%,#e9a42f26 70%,#e9a42fa6 84%,#e9a42f);pointer-events:none}
-.quiver::after{content:"";display:block;height:clamp(300px,64svh,640px);background:linear-gradient(#e9a42f,#e28a2a 18%,#c4551c 38%,#84280f 58%,#401007 79%,#170603)}
+.quiver::after{content:"";display:block;height:clamp(150px,32svh,320px);background:linear-gradient(#e9a42f,#e28a2a 18%,#c4551c 38%,#84280f 58%,#401007 79%,#170603)}
 .lens-copy,.lens-hint{position:absolute;z-index:1;left:0;right:0;pointer-events:none}
 .lens-copy{top:clamp(92px,13vh,150px)}
 .t-quiver svg{width:clamp(250px,40vw,620px);filter:drop-shadow(0 0 14px #ffb347)}
@@ -155,12 +155,12 @@ section{scroll-margin-top:0}
 [hidden]{display:none!important}
 
 /* Joins: each part of the page starts in the colour the last one ended in, and pictures dissolve at their edges */
-.game,.workshop,.news{--rise:62svh;position:relative;background:var(--bg) linear-gradient(var(--from),var(--bg)) top/100% var(--rise) no-repeat}
+.game,.workshop,.news{--rise:31svh;position:relative;background:var(--bg) linear-gradient(var(--from),var(--bg)) top/100% var(--rise) no-repeat}
 @supports (background:linear-gradient(in oklab,red,blue)){.game,.workshop,.news{background:var(--bg) linear-gradient(in oklab,var(--from),var(--bg)) top/100% var(--rise) no-repeat}}
 .lock canvas,.walk canvas,.walk>img,.town>canvas,.town>img,.stagefilm video,.stagefilm img{-webkit-mask:var(--edge);mask:var(--edge)}
-.game{--edge:linear-gradient(#0000,#0003 5%,#000a 13%,#000 24%,#000 76%,#000a 88%,#0003 95%,#0000)}
+.game{--edge:linear-gradient(#0000,#0003 2.5%,#000a 6.5%,#000 12%,#000 88%,#000a 94%,#0003 97.5%,#0000)}
 .filmhead video,.arena-film video{-webkit-mask:var(--soft);mask:var(--soft)}
-.game{--soft:linear-gradient(#0000,#0004 7%,#000b 17%,#000 30%,#000 52%,#0008 76%,#0002 92%,#0000)}
+.game{--soft:linear-gradient(#0000,#0004 3.5%,#000b 8.5%,#000 15%,#000 72%,#0008 87%,#0002 96%,#0000)}
 .strip{-webkit-mask:linear-gradient(90deg,#0000,#000 var(--pad),#000 calc(100% - var(--pad)),#0000);mask:linear-gradient(90deg,#0000,#000 var(--pad),#000 calc(100% - var(--pad)),#0000)}
 /* Shared by the newer games */
 .duo{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(36px,6vw,110px);padding-block:var(--gap);align-items:center}
@@ -241,11 +241,15 @@ section{scroll-margin-top:0}
 
 /* Sanctum Ignis */
 .sanctum{--from:#170603;--bg:#170603;--main:#ff7a2a;--on:#1f0700;padding-bottom:clamp(40px,6vw,90px)}
-.stagefilm{position:relative;height:min(100svh,980px);min-height:540px;overflow:hidden;display:flex;align-items:flex-end}
-.stagefilm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.stagefilm::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(#17060300,#170603b3 60%,#170603);pointer-events:none}
-.stagefilm-copy{position:relative;z-index:1;padding-bottom:clamp(12px,3vh,32px)}
-.sanctum h2{font:600 clamp(3.5rem,11.5vw,11rem)/.88 Cormorant,Georgia,serif;letter-spacing:-.025em}
+.stagefilm{position:relative;height:min(100svh,980px);min-height:540px;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end}
+.stagefilm video{z-index:-2;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stagefilm::after{content:"";z-index:-1;position:absolute;inset:45% 0 0;background:linear-gradient(#17060300,#170603b3 60%,#170603);pointer-events:none}
+.stagefilm-copy{position:relative;padding-bottom:clamp(12px,3vh,32px)}
+.sigil{position:relative;width:min(100%,clamp(330px,66svh + 12vw,860px));margin-left:clamp(-14px,-1vw,0px)}
+.sigil::before{content:"";position:absolute;inset:-26% -20% -24%;background:radial-gradient(closest-side,#0b0201f2 45%,#0b0201b3 70%,#0b020100)}
+.sigil img{position:relative;width:100%;height:auto;filter:drop-shadow(0 10px 26px #000a)}
+#sigilFire{position:absolute;left:-14%;top:-22%;width:128%;height:122%;max-width:none;mix-blend-mode:screen;opacity:0;transition:opacity 1.4s;mask:linear-gradient(90deg,#0000,#000 18%,#000 82%,#0000),linear-gradient(0deg,#0000,#000 14%);mask-composite:intersect}
+#sigilFire.on{opacity:.9}
 .rite{--glow:#ffcf87}
 .rite.burn{--glow:#ff4a1c}
 .rite-view{position:relative}
@@ -300,9 +304,9 @@ section{scroll-margin-top:0}
 .bench p{max-width:44em}
 
 /* Newsletter */
-.news{--from:#17131a;--bg:var(--red);--rise:46svh;color:#1c0400;padding-block:54svh var(--gap)}
-.news::after{content:"";position:absolute;inset:auto 0 0;height:30svh;background:linear-gradient(#ff3b2200,#c12b18 38%,#5c1a10 70%,var(--ink));pointer-events:none}
-.news-grid{position:relative;z-index:1;padding-bottom:26svh}
+.news{--from:#17131a;--bg:var(--red);--rise:23svh;color:#1c0400;padding-block:27svh var(--gap)}
+.news::after{content:"";position:absolute;inset:auto 0 0;height:15svh;background:linear-gradient(#ff3b2200,#c12b18 38%,#5c1a10 70%,var(--ink));pointer-events:none}
+.news-grid{position:relative;z-index:1;padding-bottom:13svh}
 .news-grid{display:grid;grid-template-columns:1.3fr minmax(0,440px);gap:48px 80px;justify-content:space-between;align-items:center}
 .news h2{max-width:9em}
 .news .lead{margin-top:24px;font-weight:600;max-width:26em}
@@ -347,8 +351,10 @@ section{scroll-margin-top:0}
   .wordmark svg+svg{margin-top:9px}
   .motion{top:auto;top:66px}
   .nav{padding-block:10px}
-  .nav nav a{padding-inline:9px}
-  .nav nav .nav-cta{padding-inline:14px}
+  .nav-mark{width:56px}
+  .nav nav a{padding-inline:7px}
+  .nav nav a[href$="#workshop"]{display:none}
+  .nav nav .nav-cta{padding-inline:12px}
   .rules{grid-template-columns:1fr}
   .walk-tape{bottom:auto;top:200px}
   .rite{padding-inline:0}

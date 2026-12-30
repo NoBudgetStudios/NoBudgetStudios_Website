@@ -2,7 +2,7 @@
 (function () {
   const C = window.NBS, $ = id => document.getElementById(id);
 
-  const nav = $("nav"), hero = $("hero");
+  const nav = $("nav"), hero = $("hero") || $("quest");
   new IntersectionObserver(e => nav.classList.toggle("solid", !e[0].isIntersecting), { rootMargin: "-70px 0px 0px 0px" }).observe(hero);
 
   /* ---------- Steam ---------- */
@@ -28,8 +28,8 @@
      Buttondown asks for a normal form post (not fetch), because it may need
      to show a captcha. So the last step opens in a new tab. */
   const form = $("newsForm"), note = $("newsNote"), user = (C.newsletter.buttondownUsername || "").trim();
-  if (user) form.action = "https://buttondown.com/api/emails/embed-subscribe/" + encodeURIComponent(user);
-  form.addEventListener("submit", e => {
+  if (user && form) form.action = "https://buttondown.com/api/emails/embed-subscribe/" + encodeURIComponent(user);
+  if (form) form.addEventListener("submit", e => {
     if (!user) { e.preventDefault(); note.textContent = "Sign-up isn't open yet, so your address was not saved. Please come back soon."; note.classList.add("say"); return; }
     note.textContent = "Finish signing up in the tab that just opened."; note.classList.add("say");
   });

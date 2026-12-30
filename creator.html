@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kostas Klimantakis, creator of NoBudgetStudios</title>
+<meta name="description" content="A playable CV. Walk through six levels, from Applied Informatics to founding NoBudgetStudios.">
+<meta name="theme-color" content="#04140f">
+<link rel="canonical" href="https://nobudgetstudios.github.io/creator.html">
+<meta property="og:url" content="https://nobudgetstudios.github.io/creator.html">
+<meta property="og:image" content="https://nobudgetstudios.github.io/assets/img/share.jpg">
+<meta property="og:title" content="Kostas Klimantakis, creator of NoBudgetStudios">
+<meta property="og:description" content="A CV you can play. Six levels, one party.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/manrope-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/creator.css">
+</head>
+<body class="creator">
+<a class="skip" href="#log">Skip to the written CV</a>
+
+<header class="nav" id="nav">
+  <a class="nav-mark" href="index.html" aria-label="NoBudgetStudios, home"><svg data-word="NBS" data-stroke="5" viewBox="0 0 84 30" aria-hidden="true"></svg></a>
+  <nav aria-label="Main">
+    <a href="index.html#games">Games</a>
+    <a href="index.html#workshop">Workshop</a>
+    <a href="creator.html" aria-current="page">Creator</a>
+    <a class="nav-cta" href="index.html#newsletter">Newsletter</a>
+  </nav>
+</header>
+
+<main>
+<section class="quest" id="quest" aria-labelledby="who">
+  <canvas id="world" tabindex="0" role="application" aria-label="A playable road through six chapters. Left and right arrows walk, space jumps. The same story is written out below."></canvas>
+  <div class="quest-intro wrap" id="intro">
+    <h1 id="who">Kostas<br>Klimantakis</h1>
+    <p class="lead">Six levels got me here. Walk them with me.</p>
+  </div>
+  <p class="toast" id="toast" role="status"></p>
+  <div class="quest-ui wrap">
+    <div class="pad" id="pad"><button type="button" data-k="-1" aria-label="Walk left"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button><button type="button" data-k="1" aria-label="Walk right"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><button type="button" data-k="0" aria-label="Jump"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button></div>
+    <div class="quest-now" id="now"><p class="quest-lv" id="lv"></p><p class="quest-t" id="lvTitle"></p><p id="lvText"></p></div>
+    <div class="quest-side">
+      <a class="btn btn-red" id="goal" href="index.html#games" hidden>Play the games</a>
+      <p class="quest-skills" id="skills" aria-live="polite"></p>
+      <div class="quest-keys"><span class="keys-desk"><kbd>←</kbd><kbd>→</kbd> walk <kbd>Space</kbd> jump</span><button type="button" class="btn btn-line" id="snd" aria-pressed="true">Sound on</button></div>
+    </div>
+    <ol class="quest-map" id="map"></ol>
+  </div>
+</section>
+
+<section class="log" id="log" aria-labelledby="log-t">
+  <div class="wrap">
+    <h2 id="log-t">Quest log</h2>
+    <p class="lead">The same road, for people in a hurry.</p>
+    <ol class="log-list" id="logList">
+      <li><h3>Applied Informatics, BSc</h3><p>Where it started. I learned how software is built, and that I liked building it.</p></li>
+      <li><h3>Educational Robotics</h3><p>I taught with robots made of motors, sensors and plenty of trial and error.</p></li>
+      <li><h3>Artificial Intelligence, MSc</h3><p>A master's in making machines learn. It still decides how my monsters think.</p></li>
+      <li><h3>Unity Instructor</h3><p>I teach people to make their first game, and then a better one.</p></li>
+      <li><h3>Game Developer</h3><p>Escape rooms, horror, archery under an angry sun, cards, board games and bubble wrap.</p></li>
+      <li><h3>Founder of NoBudgetStudios</h3><p>My own studio. Seven games in the making and a name that keeps it honest.</p></li>
+    </ol>
+    <a class="btn btn-red log-go" href="index.html#games">Play the games</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot wrap">
+  <p>© <span id="year">2026</span> NoBudgetStudios</p>
+  <nav id="links" aria-label="Elsewhere"></nav>
+  <a href="#quest">Back to the start</a>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/lettering.js"></script>
+<script src="js/creator.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

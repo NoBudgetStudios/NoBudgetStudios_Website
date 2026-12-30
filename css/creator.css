@@ -1,0 +1,62 @@
+/* The Creator page: a playable CV */
+.creator .nav-mark{opacity:1;visibility:visible}
+.nav [aria-current]{box-shadow:inset 0 -3px 0 var(--red);border-radius:0}
+.quest{position:relative;height:100svh;min-height:560px;overflow:hidden;background:linear-gradient(#0b3b30,#04140f)}
+#world{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+#world:focus-visible{outline-offset:-6px}
+.quest::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(#0000,#07060599 55%,#070605e6);pointer-events:none}
+.quest-intro{position:absolute;left:0;right:0;top:clamp(92px,15svh,170px);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.quest-intro h1{font-weight:800;font-size:clamp(3rem,9.4vw,9rem);line-height:.9;letter-spacing:-.05em}
+.quest-intro .lead{margin-top:22px;font-weight:600}
+.quest.going .quest-intro{opacity:0;transform:translateY(-24px)}
+.quest-ui{position:absolute;z-index:1;left:0;right:0;bottom:0;padding-bottom:clamp(16px,2.6vw,34px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 40px;align-items:end;pointer-events:none}
+.quest-ui button,.quest-ui a{pointer-events:auto}
+.quest-lv{font-weight:800;color:var(--lv,#35ffa0)}
+.quest-t{font-weight:800;font-size:clamp(1.5rem,3vw,2.7rem);line-height:1.08;letter-spacing:-.03em;margin:2px 0 6px}
+.quest-now p:last-child{max-width:34em;line-height:1.45}
+.quest-side{display:flex;flex-direction:column;align-items:flex-end;gap:12px;text-align:right}
+.quest-side [hidden]{display:none}
+.quest-side .btn{width:auto}
+.quest-skills{font-weight:600;min-height:1.6em}
+.quest-skills b{color:var(--lv,#35ffa0)}
+.quest-keys{display:flex;align-items:center;gap:18px;font-size:.95rem}
+kbd{font:inherit;font-weight:800;display:inline-grid;place-items:center;min-width:34px;height:32px;padding:0 9px;border-radius:7px;background:#ffffff24;box-shadow:inset 0 -3px 0 #0006;margin:0 3px}
+.quest-map{grid-column:1/-1;list-style:none;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.quest-map button{position:relative;width:100%;min-height:44px;padding:16px 0 0;border:0;background:none;text-align:left;font-size:.9rem;font-weight:600;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.quest-map button::before,.quest-map button::after{content:"";position:absolute;left:0;top:6px;height:5px;width:100%;border-radius:3px;background:#ffffff33}
+.quest-map button::after{background:var(--c);transform:scaleX(var(--p,0));transform-origin:left}
+.quest-map button:hover,.quest-map [aria-current]{opacity:1}
+.toast{position:absolute;z-index:2;left:50%;top:clamp(84px,13svh,130px);translate:-50% 0;padding:12px 24px;border-radius:12px;background:#0c0a09e6;font-weight:800;font-size:clamp(1rem,1.6vw,1.3rem);text-align:center;width:max-content;max-width:calc(100% - 40px);opacity:0;transform:translateY(-14px) scale(.96);transition:.35s cubic-bezier(.2,1.2,.4,1);pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.pad{display:none}
+.nogl .quest-side,.nogl .quest-map,.nogl .pad{display:none}
+
+.log{padding-block:var(--gap);background:linear-gradient(#070605,#1d0a07 40%,var(--ink))}
+.log h2{font-weight:800;font-size:clamp(2.4rem,6vw,5.4rem);letter-spacing:-.035em}
+.log .lead{margin-top:16px}
+.log-list{list-style:none;padding:0;margin-top:clamp(36px,5vw,72px);counter-reset:l;border-top:2px solid #ffffff26}
+.log-list li{counter-increment:l;display:grid;grid-template-columns:clamp(54px,8vw,120px) minmax(0,1fr) minmax(0,1.2fr);gap:8px 32px;align-items:baseline;padding:26px 0;border-bottom:2px solid #ffffff26}
+.log-list li::before{content:counter(l);font-weight:800;font-size:clamp(2rem,3.6vw,3.4rem);line-height:1;color:var(--c)}
+.log-list h3{font-weight:800;font-size:clamp(1.25rem,2vw,1.8rem);letter-spacing:-.02em}
+.log-list p{line-height:1.5;max-width:34em}
+.log-go{width:auto;margin-top:48px}
+
+@media (max-width:900px),(pointer:coarse){
+  .pad{display:flex;gap:12px;grid-column:1/-1;pointer-events:none}
+  .pad button{width:64px;height:64px;border:0;border-radius:50%;background:#00000073;box-shadow:inset 0 0 0 2px #ffffff59;display:grid;place-items:center;pointer-events:auto;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+  .pad button:active{background:#ffffff40}
+  .pad button:nth-child(3){margin-left:auto}
+  .pad svg{width:30px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .keys-desk{display:none}
+}
+@media (max-width:700px){
+  .quest-ui{grid-template-columns:1fr;gap:10px}
+  .quest-side{flex-flow:row wrap;justify-content:space-between;align-items:center;text-align:left}
+  .quest-side .btn{min-height:44px;padding:6px 14px;font-size:.9rem;white-space:nowrap}
+  .quest-side:has(#goal:not([hidden])) .quest-skills{display:none}
+  .quest-now p:last-child{font-size:.98rem;min-height:2.9em}
+  .quest-map button{font-size:0;padding:0}
+  .quest-map button::before,.quest-map button::after{top:20px}
+  .log-list li{grid-template-columns:48px minmax(0,1fr)}
+  .log-list p{grid-column:2}
+}

@@ -233,6 +233,18 @@ void main(){float px=max(1.,floor(R.y/330.));vec2 fc=(floor(gl_FragCoord.xy/px)+
   ivec2 b=ivec2(fc/px)&3;int bi=((b.x^b.y)&1)*8+(b.y&1)*4+(((b.x^b.y)>>1)&1)*2+((b.y>>1)&1);float di=(float(bi)+.5)/16.-.5;
   vec3 c=sqrt(max(col,0.));c=floor(c*31.+di+.5)/31.;O=vec4(min(c*c,vec3(12.)),1.);}`;
 
+  /* ------------------------------------------------ The fire behind the Sanctum Ignis logo (black is see-through) */
+  const FIRE = HEAD + `uniform float cx;
+void main(){vec2 u=gl_FragCoord.xy/R;float as=R.x/R.y;vec2 p=vec2((u.x-cx)*as,u.y);
+  vec2 q=vec2(p.x*2.3,p.y*1.35-T*.62);float w1=fbm(q*1.1+vec2(0.,-T*.25)),w2=fbm(q*1.1+vec2(5.2,1.3-T*.3));
+  vec2 k=q+vec2(w1-.5,(w2-.5)*.7)*1.35;float n=fbm(k*1.5),f=1.-abs(2.*fbm(k*2.6+3.)-1.);
+  float d=abs(p.x)/(as*.52),top=.95-.62*pow(d,1.25);                       // an arch, highest behind the cross
+  float h=p.y/max(top,.05);float a=n*.72+pow(f,3.)*.55-h*.62-.10;a*=smoothstep(1.,.62,d)*smoothstep(.02,.34,p.y);
+  float t=clamp(a*2.6,0.,1.6);vec3 c=vec3(1.35,.22,.035)*smoothstep(0.,.45,t)*t+vec3(1.,.55,.12)*smoothstep(.45,1.,t)*.9+vec3(1.,.85,.5)*smoothstep(1.,1.5,t)*.7;
+  // sparks
+  for(int i=0;i<3;i++){float s=float(i);vec2 g=vec2(p.x*9.+sin(p.y*5.+s*2.+T)*.35,p.y*6.-T*(1.1+.35*s))+s*7.3;vec2 id=floor(g),o=fract(g)-.5-.35*(vec2(h2(id),h2(id+9.))-.5);float on=step(.90,h2(id+2.7));c+=vec3(1.6,.55,.12)*on*smoothstep(.09,0.,length(o*vec2(1.,.6)))*(1.-u.y)*smoothstep(1.,.5,d);}
+  O=vec4(c*smoothstep(1.,.80,u.y),1.);}`;
+
   /* ------------------------------------------------ Shared renderer */
   function stage(canvas, frag, opt) {
     const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, depth: false, powerPreference: "high-performance" });
@@ -294,5 +306,5 @@ void main(){float px=max(1.,floor(R.y/330.));vec2 fc=(floor(gl_FragCoord.xy/px)+
   }
   // Start a scene shortly before it scrolls into view
   function near(el, go) { const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: "2000px 0px" }); io.observe(el); }
-  window.Scenes = { stage, near, LOCK, VOX, TOWN };
+  window.Scenes = { stage, near, LOCK, VOX, TOWN, FIRE };
 })();

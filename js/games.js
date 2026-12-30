@@ -386,6 +386,8 @@
     });
   })();
 
+  Scenes.near($("sigilFire"), () => { const c = $("sigilFire"), s = Scenes.stage(c, Scenes.FIRE, { pixels: 2.2e5, onready: () => c.classList.add("on"), tick: () => false }); if (s) s.u.cx = .572; else c.remove(); });
+
   /* ---------- Convergence: when a giant crosses the sun, the other street shows itself ---------- */
   (function () {
     const stage = $("town"), canvas = $("townCanvas"), text = $("townText"), btn = $("townBtn"), D = Math.PI / 180;
