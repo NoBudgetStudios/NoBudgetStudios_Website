@@ -205,7 +205,7 @@
     const svg = $("lockSvg"), text = $("lockText"), reset = $("lockReset"), box = $("lock"), NS = window.Lettering.NS;
     const make = (tag, at, to) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); to.append(e); return e; };
     const names = ["Outer ring", "Middle ring", "Inner ring"], radii = [168, 118, 68], links = [[0, 1], [1, 2], [2]];
-    let turn = [0, 0, 0], open = false;
+    let turn = [0, 0, 0], open = false, focused = -1, scene = null;
     const rings = radii.map((r, i) => {
       const g = make("g", { class: "ring", tabindex: 0, role: "button", "aria-label": names[i] }, svg);
       const spin = make("g", { class: "spin" }, g);
@@ -215,6 +215,7 @@
       for (let k = 1; k < 8; k++) make("circle", { cx: 200 + r * Math.sin(k * Math.PI / 4), cy: 200 - r * Math.cos(k * Math.PI / 4), r: 3.5, class: "ring-hole" }, spin);
       make("circle", { cx: 200, cy: 200 - r, r: 9, class: "ring-light" }, spin);
       g.addEventListener("click", () => rotate(i));
+      g.addEventListener("focus", () => { focused = g.matches(":focus-visible") ? i : -1; }); g.addEventListener("blur", () => { focused = -1; });
       g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); rotate(i); } });
       return { g, spin };
     });
@@ -225,6 +226,7 @@
     const show = () => rings.forEach((r, i) => {
       r.spin.style.transform = `rotate(${turn[i] * 45}deg)`; r.g.classList.toggle("set", turn[i] % 8 === 0);
       r.g.setAttribute("aria-label", `${names[i]}, light at ${turn[i] % 8 * 45} degrees`);
+      if (scene) scene.wake();
     });
     function rotate(i) {
       if (open) return;
@@ -240,28 +242,73 @@
     }
     reset.addEventListener("click", () => { scramble(); text.textContent = "Turn the rings until all three lights point up."; rings[0].g.focus({ preventScroll: true }); });
     scramble();
+
+    // The same lock in 3D
+    Scenes.near(box, () => {
+      // Every gear: centre x, y, z and radius, then teeth, spokes and metal
+      const GEARS = [2.119, -1.127, 0, .8, 1.8657, 1.1658, 0, .6, -2.1298, 1.4913, 0, 1, -2.0543, -.9579, 0, .6667, 3.25, .15, -.34, 1.35, -3.35, .35, -.34, 1.45], KIND = [24, 5, 7, 18, 4, 8, 30, 6, 8, 20, 5, 7, 36, 7, 9, 40, 7, 9];
+      const canvas = $("lockCanvas"), Q = Math.PI / 4, cur = turn.map(t => t * Q), vel = [0, 0, 0], lit = [0, 0, 0], tilt = [0, 0], lamp = [-.9, 1.1], look = [0, 0], aim = { x: -.35, y: .4, on: false };
+      let gap = 0, blink = 0, nextBlink = 3, hover = -1, jolt = 0, old = 0;
+      // Gears that mesh with the outer ring: direction from its centre, number of teeth
+      const mesh = [[-28, 24], [32, 18], [145, 30], [205, 20]].map(([d, n]) => [d * Math.PI / 180, n]);
+      scene = Scenes.stage(canvas, Scenes.LOCK, { pixels: 1.5e6, textures: { face: "assets/img/mo-mask.webp" }, onstart: () => box.classList.add("soon"), onready: () => box.classList.add("gl"), onfail: () => { box.classList.remove("gl", "soon"); scene = null; },
+        tick(dt, time) {
+          const calm = !Motion.on, ease = (a, b, k) => calm ? b : a + (b - a) * (1 - Math.exp(-dt * k)); let moving = false;
+          for (let i = 0; i < 3; i++) {
+            const goal = turn[i] * Q + (open ? Math.PI * 2 * [1, -1, 1][i] * Math.min(1, gap * 1.4) : 0);
+            if (calm) { cur[i] = goal; vel[i] = 0; } else { vel[i] += ((goal - cur[i]) * 95 - vel[i] * 11) * dt; cur[i] += vel[i] * dt; }
+            if (Math.abs(goal - cur[i]) > .002 || Math.abs(vel[i]) > .01) moving = true;
+            const on = turn[i] % 8 === 0 && Math.abs(goal - cur[i]) < .12 || open ? 1 : 0; lit[i] = ease(lit[i], on, 9);
+          }
+          const speed = Math.abs(vel[0]) + Math.abs(vel[1]) + Math.abs(vel[2]); if (old > 1.2 && speed < old * .8) jolt = Math.min(1, old * .14); old = speed; jolt *= Math.exp(-dt * 9);
+          gap = calm ? (open ? 1 : 0) : open ? Math.min(1, gap + dt * .42) : Math.max(0, gap - dt * 1.1);
+          if (gap > 0 && gap < 1) moving = true;
+          const wx = aim.on ? aim.x : Math.sin(time * .35) * .5, wy = aim.on ? aim.y : .35 + Math.sin(time * .27) * .3, asp = canvas.clientWidth / canvas.clientHeight, wide = Math.max(1, Math.min(asp, 2));
+          tilt[0] = ease(tilt[0], calm ? .25 : wx * .9, 3); tilt[1] = ease(tilt[1], calm ? .2 : wy * .8, 3);
+          lamp[0] = ease(lamp[0], wx * 1.9 * wide, 5); lamp[1] = ease(lamp[1], wy * 1.7 + .25, 5); look[0] = ease(look[0], wx * 1.1, 7); look[1] = ease(look[1], wy * .8 - .1, 7);
+          if (!calm) { nextBlink -= dt; if (nextBlink < 0) { nextBlink = 2.5 + Math.random() * 4; blink = 1.9; } blink = Math.max(0, blink - dt * 7); }
+          const shake = calm ? 0 : jolt * .05, ring = -cur[0];
+          scene.u = { G: GEARS, G2: KIND, NG: 6, NR: 3, NI: 136, ang: cur, tilt: [tilt[0] + (Math.random() - .5) * shake, tilt[1] + (Math.random() - .5) * shake], lamp, lit, look, open: gap, hover: hover >= 0 ? hover : focused, blink: Math.max(Math.min(1, blink > 1 ? 1.9 - blink + .1 : blink), open ? Math.min(1, gap * 6) : 0), lit0: lit[0] * lit[1] * lit[2],
+            g: [...mesh.map(([d, n]) => d + Math.PI + (48 * (d - ring) - Math.PI) / n), ring * .7 + time * .05, -ring * .6 - time * .05] };
+          scene.post = { glow: .13 };
+          return moving;
+        } });
+      if (!scene) return;
+      const at = e => { const b = canvas.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2, b.width / b.height]; };
+      const which = e => { // a ray from the camera to the face of the rings, the same maths as the shader
+        const [x, y, asp] = at(e), zoom = Math.min(1, asp / 1.02), ro = [tilt[0] * 1.25, tilt[1] * .95 - .24, 5.85 / zoom], tg = [tilt[0] * .18, tilt[1] * .14 - .25, 0];
+        const sub = (a, b) => a.map((v, i) => v - b[i]), cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = a => { const l = Math.hypot(...a); return a.map(v => v / l); };
+        const f = unit(sub(tg, ro)), r = unit(cross(f, [0, 1, 0])), u = cross(r, f), d = f.map((v, i) => v * 2.55 + r[i] * x * asp + u[i] * y), hit = z => { const t = (z - ro[2]) / d[2]; return Math.hypot(ro[0] + d[0] * t, ro[1] + d[1] * t); };
+        if (hit(.24) < .69) return hit(.24) < .3 ? -1 : 2; if (hit(.16) < 1.11) return 1; return hit(.07) < 1.64 ? 0 : -1;
+      };
+      canvas.addEventListener("pointermove", e => { const p = at(e); aim.x = p[0]; aim.y = p[1]; aim.on = true; hover = open || e.pointerType === "touch" ? -1 : which(e); canvas.style.cursor = hover >= 0 ? "pointer" : ""; scene && scene.wake(); });
+      canvas.addEventListener("pointerleave", () => { aim.on = false; hover = -1; scene && scene.wake(); });
+      canvas.addEventListener("click", e => { const i = which(e); if (i >= 0) rotate(i); });
+      window.addEventListener("scroll", () => { hover = -1; }, { passive: true });
+    });
   })();
 
   /* ---------- Vox Ultima: walk to the exit without being heard ---------- */
   (function () {
     const stage = $("walk"), hall = $("walkHall"), btn = $("walkBtn"), bar = $("noise"), text = $("walkText");
     let held = false, dist = 0, noise = 0, over = false, last = 0, raf = 0, step = 0;
+    let scene = null, fate = "", since = 0;
     const say = t => { if (text.textContent !== t) text.textContent = t; };
-    function restart() { dist = noise = step = 0; over = false; stage.classList.remove("heard", "out"); btn.textContent = "Hold to walk"; say("The exit is right there. Stop before the noise reaches the red line."); paint(); }
+    function restart() { dist = noise = step = 0; over = false; fate = ""; stage.classList.remove("heard", "out"); btn.textContent = "Hold to walk"; say("The exit is right there. Stop before the noise reaches the red line."); paint(); }
     function paint() {
       hall.style.transform = `translateY(${Motion.on ? Math.sin(step * 7) * .5 : 0}%) scale(${Math.exp(dist * 1.75).toFixed(4)})`;
       bar.style.transform = `scaleX(${noise.toFixed(3)})`; stage.style.setProperty("--dark", (noise * .72).toFixed(3));
     }
-    function end(cls, t) { over = true; held = false; stage.classList.add(cls); btn.textContent = "Try again"; say(t); }
+    function end(cls, t) { over = true; held = false; fate = cls; since = 0; if (scene) scene.wake(); stage.classList.add(cls); btn.textContent = "Try again"; say(t); }
     function frame(now) {
       raf = 0; const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
-      if (held) { dist += dt * .12; step += dt; noise += dt * .4; } else noise = Math.max(0, noise - dt * .45);
+      if (held) { dist += dt * .12; step += dt; noise += dt * .33; } else noise = Math.max(0, noise - dt * .45);
       if (noise >= 1) { noise = 1; paint(); return end("heard", "It heard you."); }
       if (dist >= 1) { paint(); return end("out", "You made it to the door. In the game, it also hears your voice."); }
       if (noise > .72) say("Too loud. Stand still."); else if (held && dist > .55) say("Almost there."); else if (!held && noise < .15 && dist > 0) say("Quiet again. Keep going.");
       paint(); if (held || noise > 0) wake();
     }
-    function wake() { if (!raf) raf = requestAnimationFrame(frame); }
+    function wake() { if (!raf) raf = requestAnimationFrame(frame); if (scene) scene.wake(); }
     const start = () => { if (over) return restart(); held = true; last = performance.now(); wake(); }, stop = () => { held = false; };
     btn.addEventListener("pointerdown", e => { if (e.button) return; try { btn.setPointerCapture(e.pointerId); } catch (x) {} start(); });
     ["pointerup", "pointercancel", "lostpointercapture", "blur"].forEach(ev => btn.addEventListener(ev, stop));
@@ -269,6 +316,43 @@
     btn.addEventListener("keyup", stop);
     btn.addEventListener("contextmenu", e => e.preventDefault());
     paint();
+
+    // The same walk in 3D. Lights die from the far end as the noise grows, and it stands under the nearest dead one.
+    Scenes.near(stage, () => {
+      const canvas = $("walkCanvas"), tape = $("walkTape"), GOAL = 26.6, L = [1, 1, 1, 1, 1, 1], lag = [0, 0, 0, 0, 0, 0], look = [0, 0], aim = [0, 0], T = f => "assets/tex/" + f + ".webp";
+      let z = 0, hz = -99, red = 0, quiet = 0, sway = 0, clockText = "";
+      scene = Scenes.stage(canvas, Scenes.VOX, { pixels: 1e6, textures: { wall: T("wall"), walln: T("wall-n"), carpet: T("carpet"), ceil_: T("ceiling"), exit_: T("exit"), hears: T("hears") },
+        onready: () => stage.classList.add("gl"), onfail: () => { stage.classList.remove("gl"); scene = null; },
+        tick(dt, time) {
+          const calm = !Motion.on, ease = (a, b, k) => calm ? b : a + (b - a) * (1 - Math.exp(-dt * k)); since += dt;
+          const goal = dist * GOAL; z = Math.abs(goal - z) > 6 ? goal : ease(z, goal, 9);
+          const caught = fate === "heard", out = fate === "out";
+          const ahead = L.map((_, i) => i).filter(i => 2.5 + i * 5 > z + 1.2).reverse(); let stand = -99;
+          L.forEach((v, i) => {
+            const rank = ahead.indexOf(i), dead = caught || rank >= 0 && noise > .16 + .7 * rank / Math.max(1, ahead.length - 1 || 1);
+            if (dead && !caught && rank >= 0) stand = 2.5 + i * 5;
+            lag[i] = dead ? Math.min(1, lag[i] + dt * 3.2) : Math.max(0, lag[i] - dt * 1.4);
+            const stutter = calm ? 1 : lag[i] > 0 && lag[i] < 1 ? (Math.sin(lag[i] * 23 + i) > -.1 ? 1 : .25) : 1, hum = calm ? 1 : 1 - .05 * Math.max(0, Math.sin(time * 9 + i * 2.1)) - (i === 2 ? .25 * (Math.sin(time * 1.7) > .93) : 0);
+            L[i] = (1 - lag[i]) * stutter * hum;
+          });
+          let open = 0, lunge = 0, wantRed = 0, pitch = 0, shake = 0;
+          if (caught) { // darkness first, then the face
+            const s = calm ? 9 : since; if (s < .55) { hz = -99; red = 0; } else {
+              const k = 1 - Math.exp(-(s - .55) * 7); hz = z + 2.6 - 1.32 * k; open = .25 + .75 * k + (calm ? 0 : .06 * Math.sin(time * 5)); lunge = k; wantRed = .95; pitch = .34 * k; shake = calm ? 0 : Math.exp(-(s - .55) * 1.6);
+              const near = L.findIndex((_, i) => 2.5 + i * 5 > z + .5); if (near >= 0) L[near] = .42 * k; if (s < .7) red = .95; }
+          } else if (!out && stand > z + 1) { hz = Math.max(stand - .9, z + 2.4); wantRed = .35 + noise * .8; open = Math.max(0, noise - .7) * 1.2; } else if (lag.every(v => v < .5) || out) hz = -99;
+          red = hz < -50 ? 0 : ease(red, wantRed, 6);
+          sway += dt; const st = calm ? 0 : step * 6.2, b = calm ? 0 : 1; quiet = ease(quiet, held ? 1 : 0, 6);
+          look[0] = ease(look[0], aim[0] * (caught ? .04 : .16), 4); look[1] = ease(look[1], aim[1] * .07 + pitch, caught ? 12 : 4);
+          scene.u = { NM: 82, NB: 2, Z: z + (out ? Math.min(1.1, since * 1.2) : 0), EX: caught ? .12 : 1 - .55 * noise, HZ: hz, OP: open, LU: lunge, RED: red, L, fov: canvas.clientWidth < canvas.clientHeight ? 1.25 : 1.32,
+            look: [look[0] + b * Math.sin(sway * .43) * .012, look[1] + b * Math.sin(sway * .61) * .008, 0], bob: [b * Math.sin(st * .5) * .035 * quiet, b * (Math.abs(Math.sin(st * .5)) * .05 * quiet + Math.sin(sway * 1.3) * .008), b * (Math.sin(st * .5) * .006 * quiet + shake * .03 * Math.sin(time * 31))] };
+          scene.post = { vhs: 1, glow: .17, noise: calm ? noise * .3 : caught ? .5 + shake * .5 : noise, white: out ? Math.min(.88, calm ? .88 : since * .9) : Math.max(0, (z / GOAL - .93) * 3), shake };
+          const t = 187 * 60 + Math.floor(time), s = [t / 3600 | 0, (t / 60 | 0) % 60, t % 60].map(n => String(n).padStart(2, "0")).join(":"); if (s !== clockText) { clockText = s; tape.innerHTML = "OCT 30 1987<br>" + s; }
+          return held || noise > 0 && !over || over && since < 3 || lag.some(v => v > 0 && v < 1);
+        } });
+      if (!scene) return;
+      stage.addEventListener("pointermove", e => { const r = stage.getBoundingClientRect(); aim[0] = (e.clientX - r.left) / r.width * 2 - 1; aim[1] = 1 - (e.clientY - r.top) / r.height * 2; scene && scene.wake(); });
+    });
   })();
 
   /* ---------- Sanctum Ignis: two-faced cards (names and rules from the game) ---------- */
