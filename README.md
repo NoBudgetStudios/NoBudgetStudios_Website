@@ -9,7 +9,7 @@ Plain HTML, CSS and JavaScript. Nothing to install or build: what is in this fol
 - **Newsletter:** create an account at buttondown.com and add your username. Until then the form tells visitors that sign-up isn't open.
 - **Links:** Discord, YouTube and so on. Empty links stay hidden.
 
-The Creator page (`creator.html`) is a playable CV. Its level names, texts, skills and colours are in the `LEVELS` list at the top of `js/creator.js`; the written version is in `creator.html`. Change both together.
+The Creator page is your CV: texts in `creator.html`, styles (also for printing) in `css/creator.css`, photos `assets/img/creator-portrait.webp` and `creator-stage.webp`. The optional playable version is `journey.html`; its texts are in the `LEVELS` list at the top of `js/journey.js`.
 
 The Sanctum Ignis logo with a transparent background is `assets/logo/sanctum-ignis.png`.
 
@@ -22,7 +22,7 @@ Texts are in `index.html`, colours and layout in `css/style.css`, pictures in `a
 3. In the repository: Settings > Pages > Source "Deploy from a branch", branch `main`, folder `/ (root)`.
 4. After a minute or two the site is at `https://YOUR-USERNAME.github.io`.
 
-If that address is not `https://nobudgetstudios.github.io`, replace it in the first lines of `index.html` and `creator.html` (3 places each). Link previews in Discord and on social media need it.
+If that address is not `https://nobudgetstudios.github.io`, replace it in the first lines of `index.html`, `creator.html` and `journey.html` (3 places each). Link previews in Discord and on social media need it.
 
 Every later push to `main` updates the site.
 
