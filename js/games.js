@@ -234,7 +234,7 @@
       const left = turn.filter(t => t % 8).length;
       if (!left) {
         open = true; box.classList.add("open"); rings.forEach(r => r.g.setAttribute("tabindex", -1));
-        text.textContent = "It opens. Someone has been waiting for you."; reset.hidden = false;
+        text.textContent = "It opens. The seats are empty, but the screen is on."; reset.hidden = false;
       } else text.textContent = left === 1 ? "One light left." : `${left} lights still out of place.`;
     }
     function scramble() { // four outer, five middle, two inner turns undo this start
@@ -251,7 +251,7 @@
       let gap = 0, blink = 0, nextBlink = 3, hover = -1, jolt = 0, old = 0;
       // Gears that mesh with the outer ring: direction from its centre, number of teeth
       const mesh = [[-28, 24], [32, 18], [145, 30], [205, 20]].map(([d, n]) => [d * Math.PI / 180, n]);
-      scene = Scenes.stage(canvas, Scenes.LOCK, { pixels: 1.5e6, textures: { face: "assets/img/mo-mask.webp" }, onstart: () => box.classList.add("soon"), onready: () => box.classList.add("gl"), onfail: () => { box.classList.remove("gl", "soon"); scene = null; },
+      scene = Scenes.stage(canvas, Scenes.LOCK, { pixels: 1.5e6, textures: { face: "assets/img/mo-room.webp" }, onstart: () => box.classList.add("soon"), onready: () => box.classList.add("gl"), onfail: () => { box.classList.remove("gl", "soon"); scene = null; },
         tick(dt, time) {
           const calm = !Motion.on, ease = (a, b, k) => calm ? b : a + (b - a) * (1 - Math.exp(-dt * k)); let moving = false;
           for (let i = 0; i < 3; i++) {
@@ -355,39 +355,112 @@
     });
   })();
 
-  /* ---------- Sanctum Ignis: two-faced cards (names and rules from the game) ---------- */
+  /* ---------- Sanctum Ignis: play a card, watch it happen in the game ---------- */
   (function () {
-    const C = [["salt", "Salt Line", "Gain 1 Defense.", "Deal 1 Damage."], ["oil", "Blessed Oil", "Heal 1 Life.", "Deal 1 Damage."],
-      ["psalm", "Whispered Psalm", "Draw 2 Cards.", "The Opponent discards 2 Cards."], ["chalk", "Chalk Circle", "Gain 2 Defense.", "Deal 2 Damage."]];
-    C.forEach(([k, name, up, down]) => {
-      const b = document.createElement("button"); b.type = "button"; b.className = "tarot-card"; let turns = 0;
-      b.innerHTML = `<span class="tarot-in"><img src="assets/img/sg-${k}.webp" width="640" height="960" alt="" loading="lazy"><span class="face face-up"><b>${name}</b>${up}</span><span class="face face-down"><b>${name}</b>${down}</span></span>`;
-      const label = () => b.setAttribute("aria-label", `${name}, ${turns % 2 ? "reversed: " + down : "upright: " + up} Turn the card.`);
-      b.addEventListener("click", () => {
-        turns++; b.firstChild.style.transform = `rotate(${turns * 180}deg)`; b.classList.toggle("burn", turns % 2 === 1); label();
-        $("tarotText").textContent = turns % 2 ? `${name}, reversed. ${down}` : `${name}, upright. ${up}`;
+    const mark = { // drawn for this page: a line of salt, a drop of oil, an open mouth, a warding circle
+      salt: '<path d="M50 14v72M38 26h24M38 74h24M20 50h60M31 41l-11 9 11 9M69 41l11 9-11 9"/>',
+      oil: '<path d="M50 12C38 32 29 43 29 59a21 21 0 0 0 42 0C71 43 62 32 50 12ZM50 44v30M41 54h18"/>',
+      psalm: '<path d="M14 50Q50 20 86 50Q50 80 14 50ZM26 50h48M50 12v14M50 74v14M34 17l4 11M66 17l-4 11M34 83l4-11M66 83l-4-11"/>',
+      chalk: '<circle cx="50" cy="50" r="37"/><circle cx="50" cy="50" r="28"/><path d="M50 22 74.200 64H25.800ZM50 78 25.800 36H74.200Z"/>' };
+    const C = [["salt", "Salt Line", 1, "Gain 1 Defense.", "Deal 1 Damage."], ["oil", "Blessed Oil", 1, "Heal 1 Life.", "Deal 1 Damage."],
+      ["psalm", "Whispered Psalm", 1, "Draw 2 Cards.", "The Opponent discards 2 Cards."], ["chalk", "Chalk Circle", 2, "Gain 2 Defense.", "Deal 2 Damage."]];
+    const hand = $("riteHand"), v = $("riteVideo"), text = $("riteText"); let busy = null;
+    const frame = '<svg class="rite-frame" viewBox="0 0 200 300" aria-hidden="true"><path d="M14 30 30 14H170L186 30V270L170 286H30L14 270ZM22 34 34 22H166L178 34V266L166 278H34L22 266Z"/><path d="M22 150H62M138 150H178M100 98 152 150 100 202 48 150Z"/></svg>';
+    function play(card, k, name, rev, words) {
+      if (busy) busy.classList.remove("up", "down"); busy = card; card.classList.add(rev ? "down" : "up");
+      text.textContent = `${name}, ${rev ? "reversed" : "upright"}. ${words}`; $("rite").classList.toggle("burn", rev);
+      v.src = `assets/video/rite-${k}-${rev ? 1 : 0}.mp4`; v.controls = !Motion.on; if (Motion.on) v.play().catch(() => {});
+    }
+    v.addEventListener("ended", () => { if (busy) busy.classList.remove("up", "down"); busy = null; $("rite").classList.remove("burn"); });
+    C.forEach(([k, name, cost, up, down], i) => {
+      const card = document.createElement("div"); card.className = "rite-card"; card.style.setProperty("--i", i - 1.5);
+      card.innerHTML = `<div class="rite-in">${frame}<svg class="rite-mark" viewBox="0 0 100 100" aria-hidden="true">${mark[k]}</svg></div>`;
+      [[up, false], [down, true]].forEach(([words, rev]) => {
+        const b = document.createElement("button"); b.type = "button"; b.className = rev ? "rite-half rev" : "rite-half"; b.innerHTML = `<i>${cost}</i><b>${name}</b><span>${words}</span>`;
+        b.setAttribute("aria-label", `Play ${name} ${rev ? "reversed" : "upright"}: ${words}`);
+        const lean = on => card.classList.toggle("lean", on && rev);
+        b.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") lean(true); }); card.addEventListener("pointerleave", () => lean(false)); b.addEventListener("focus", () => { if (b.matches(":focus-visible")) lean(true); }); b.addEventListener("blur", () => lean(false));
+        b.addEventListener("click", () => play(card, k, name, rev, words)); card.firstChild.append(b);
       });
-      label(); $("cards").append(b);
+      hand.append(card);
     });
   })();
 
-  /* ---------- Convergence: six stages of one afternoon ---------- */
+  /* ---------- Convergence: when a giant crosses the sun, the other street shows itself ---------- */
   (function () {
-    const T = ["Your parents have just left for the city.", "The city is sealed. The soldiers won't say why.", "A hum comes down from the sky.", "The air turns orange.", "The ground moves. It will move again, harder.", "Something enormous is walking on the horizon.", "Then the sky opens."];
-    const sky = $("sky"), range = $("skyRange");
-    const pics = T.map((t, i) => { const m = new Image(1280, 720); m.loading = "lazy"; m.alt = i ? "" : "A quiet Greek street in hazy afternoon light, drawn like an old PS1 game"; m.src = `assets/img/cv-${i}.webp`; sky.append(m); return m; });
-    const set = () => {
-      const v = +range.value, n = Math.round(v), a = Math.floor(v), f = clamp((v - a - .3) / .4, 0, 1);
-      pics.forEach((m, i) => m.style.opacity = i <= a ? 1 : i === a + 1 ? f : 0);
-      if ($("skyText").textContent !== T[n]) $("skyText").textContent = T[n];
-      range.setAttribute("aria-valuetext", T[n]);
-    };
-    range.addEventListener("input", set);
-    range.addEventListener("keydown", e => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); range.value = Math.round(+range.value) + d; set(); } });
-    set();
+    const stage = $("town"), canvas = $("townCanvas"), text = $("townText"), btn = $("townBtn"), D = Math.PI / 180;
+    // Where the blue door stands in each view, in degrees (written by the renderer that made the pictures)
+    const SPOTS = [{ start: 0, yaw: -78, pitch: -3.9, dist: 5.4 }, { start: 15, yaw: -110, pitch: 18.8, dist: 7.4 }, { start: 15, yaw: -168, pitch: -4.2, dist: 7 }];
+    const say = t => { if (text.textContent !== t) text.textContent = t; }, turn = a => ((a + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+    let scene = null, spot = 0, phase = "day", since = 0, E = 0, gx = -1.4, stop = 0, white = 0, misses = 0, seen = false, drag = null, hover = false;
+    let yaw = 0, pitch = 0, goalYaw = 0, goalPitch = 0, fov = 1.25, sway = [0, 0], swayGoal = [0, 0], keys = 0;
+    const door = () => [SPOTS[spot].yaw * D, SPOTS[spot].pitch * D, Math.max(.10, 1.25 / SPOTS[spot].dist)];
+    const enter = i => { spot = i; phase = "day"; since = i ? 3 : 0; misses = 0; yaw = goalYaw = SPOTS[i].start * D; pitch = goalPitch = .15; E = 0; gx = -1.4; stop = 0; };
+    const offset = () => { const d = door(); return [turn(d[0] - yaw), d[1] - pitch]; };
+    const inView = () => { const o = offset(), w = Math.atan(canvas.clientWidth / Math.max(1, canvas.clientHeight) / fov); return Math.abs(o[0]) < w * .92 && Math.abs(o[1]) < .6; };
+    function open() {
+      if (phase === "end") { enter(0); say("The same street. The same afternoon."); label(); scene && scene.wake(); return; }
+      if (phase !== "dark" || !inView()) return;
+      phase = "open"; since = 0; const d = door(); goalYaw = yaw + turn(d[0] - yaw); goalPitch = d[1]; label();
+      say(["Nobody has ever lived at number 14.", "It's the same door.", "Don't look up."][spot]); scene && scene.wake();
+    }
+    function label() {
+      const can = phase === "dark" && inView(); btn.disabled = !(can || phase === "end");
+      const t = phase === "end" ? "Start the afternoon again" : can ? "Open the door" : "Find the blue door"; if (btn.textContent !== t) btn.textContent = t;
+      btn.classList.toggle("gone", phase === "open" || phase === "look"); stage.classList.toggle("dark", phase !== "day");
+    }
+    const where = () => { const o = offset()[0]; return Math.abs(o) > 2.1 ? "It's behind you." : o < 0 ? "It's to your left." : "It's to your right."; };
+    function rules(dt) {
+      since += dt; const calm = !Motion.on;
+      if (phase === "day") {
+        const len = spot || misses ? 8 : 9; E = Math.max(0, E - dt * 1.1); const x = Math.min(1, since / len); gx = calm ? (x < 1 ? -.35 : 0) : -1.25 * (1 - x);
+        if (since > .3 && since < len - 4.5) { if (misses) say("The light is back. Nobody saw anything."); else if (spot) say(["", "You're further down the street. You didn't walk here.", "They were not this close before."][spot]); }
+        if (since > len - 3.5) say("Something is crossing the sun.");
+        if (since >= len) { phase = "dark"; since = 0; }
+      } else if (phase === "dark") {
+        E = Math.min(1, E + dt * .85); gx = 0; const len = 12 + misses * 5;
+        if (since > 1) say(inView() ? "There. That door wasn't here a moment ago." : since > 4.5 ? where() : ["There is a blue door in this street now. Find it.", "They can see you now. Find the door.", "Don't stop for them. Find the door."][spot]);
+        if (since > len) { phase = "day"; since = 0; misses++; }
+      } else if (phase === "open") {
+        white = Math.max(0, Math.min(1, (since - 1.1) / .9));
+        if (since > 2.3) { if (spot < 2) enter(spot + 1); else { phase = "look"; since = 0; E = 1; gx = 0; goalYaw = 15 * D; yaw = goalYaw + .9; pitch = 0; goalPitch = .36; say("It has stopped walking."); } }
+      } else if (phase === "look") { E = 1; gx = 0; stop = calm ? 1 : Math.max(0, Math.min(1, (since - 1.6) / 2.4)); if (since > 4) { say("It looked back."); } if (since > 6.5) { phase = "end"; say("It looked back. The afternoon starts again."); } }
+      if (phase !== "open") white = Math.max(0, white - dt * 1.3);
+      label();
+    }
+    Scenes.near(stage, () => {
+      if (!SPOTS.length) return; enter(0); const T = f => "assets/town/" + f + ".webp", tex = {}; for (let i = 0; i < 3; i++) for (const n of ["day", "other", "mask"]) tex[n + i] = T(n + i);
+      scene = Scenes.stage(canvas, Scenes.TOWN, { pixels: 1.5e6, textures: tex, onready: () => { stage.classList.add("gl"); since = 0; }, onfail: () => { stage.classList.remove("gl"); scene = null; },
+        tick(dt, time) {
+          const calm = !Motion.on, ease = (a, b, k) => calm ? b : a + (b - a) * (1 - Math.exp(-dt * k)); if (seen) rules(dt);
+          if (keys && phase !== "open" && phase !== "look") goalYaw += keys * dt * 1.7;
+          yaw = ease(yaw, goalYaw, phase === "look" ? 1.4 : phase === "open" ? 4 : 11); pitch = ease(pitch, goalPitch, phase === "look" ? 1.4 : 9);
+          const narrow = canvas.clientWidth < canvas.clientHeight; const zoom = phase === "open" ? 1 + 2.6 * Math.min(1, since / 2) ** 2 : 1; fov = (narrow ? 1.45 : 1.2) * zoom * (phase === "look" || phase === "end" ? 1 + .35 * stop : 1);
+          for (let i = 0; i < 2; i++) sway[i] = ease(sway[i], swayGoal[i], 3);
+          const shake = calm ? 0 : phase === "day" ? .0025 * Math.max(0, Math.sin(time * 2.3)) ** 12 * Math.min(1, since / 5) : phase === "look" ? .004 * Math.max(0, 1 - since / 3) : 0;
+          scene.u = { K: spot, yaw: yaw + sway[0] * .07 + (calm ? 0 : Math.sin(time * .31) * .010) + (Math.random() - .5) * shake * 4, pitch: pitch + sway[1] * .035 + (calm ? 0 : Math.sin(time * .53) * .006) + (Math.random() - .5) * shake * 6, fov, E, gx, stop, hot: hover ? 1 : .45, calm: calm ? 1 : 0, door: door() };
+          scene.post = { vhs: calm ? 0 : .22 + .5 * E * (1 - E) * 4, glow: .15 + .07 * E, noise: .12 + .35 * E, white, shake: 0 };
+          return true; // the afternoon keeps going even with motion paused: only the changes are then instant
+        } });
+      if (!scene) return;
+      new IntersectionObserver(e => { seen = e[e.length - 1].intersectionRatio > .45; }, { threshold: [0, .45, .6] }).observe(stage);
+      const aimAt = e => { const r = canvas.getBoundingClientRect(), x = ((e.clientX - r.left) * 2 - r.width) / r.height / fov, y = (1 - (e.clientY - r.top) / r.height * 2) / fov, o = offset(); return Math.hypot(Math.atan(x) - o[0], Math.atan(y) - o[1]) < Math.max(.12, door()[2] * 1.05); };
+      canvas.addEventListener("pointerdown", e => { if (e.button) return; drag = { x: e.clientX, y: e.clientY, yaw: goalYaw, pitch: goalPitch, far: 0 }; try { canvas.setPointerCapture(e.pointerId); } catch (x) {} });
+      canvas.addEventListener("pointermove", e => {
+        const h = canvas.clientHeight; if (drag) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.far = Math.max(drag.far, Math.hypot(dx, dy)); if (phase === "day" || phase === "dark") { goalYaw = drag.yaw - dx / h * 2.6; if (e.pointerType !== "touch") goalPitch = Math.max(-.35, Math.min(.75, drag.pitch + dy / h * 1.8)); } }
+        else if (e.pointerType !== "touch") { const r = canvas.getBoundingClientRect(); swayGoal = [(e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2]; }
+        hover = phase === "dark" && aimAt(e); canvas.style.cursor = hover ? "pointer" : drag ? "grabbing" : "grab"; scene && scene.wake();
+      });
+      canvas.addEventListener("pointerup", e => { if (drag && drag.far < 9 && phase === "dark" && aimAt(e)) open(); drag = null; canvas.style.cursor = "grab"; });
+      ["pointercancel", "lostpointercapture"].forEach(n => canvas.addEventListener(n, () => { drag = null; }));
+      canvas.addEventListener("pointerleave", () => { swayGoal = [0, 0]; hover = false; });
+      canvas.addEventListener("keydown", e => { const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (k) { keys = k; e.preventDefault(); scene && scene.wake(); } else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (!e.repeat) open(); } });
+      ["keyup", "blur"].forEach(n => canvas.addEventListener(n, () => { keys = 0; }));
+    });
+    btn.addEventListener("click", open);
     // The title is drawn very small and enlarged, like the game's own picture
     const c = $("pixelTitle"), g = c.getContext("2d"), font = "800 25px Manrope";
     document.fonts.load(font).finally(() => { g.font = font; g.textBaseline = "alphabetic"; const w = g.measureText("Convergence").width; g.setTransform(194 / w, 0, 0, 1, 1, 0); g.fillText("Convergence", 0, 20);
-      const d = g.getImageData(0, 0, c.width, c.height); for (let i = 0; i < d.data.length; i += 4) { d.data[i] = 34; d.data[i + 1] = 18; d.data[i + 2] = 62; d.data[i + 3] = d.data[i + 3] > 110 ? 255 : 0; } g.putImageData(d, 0, 0); });
+      const d = g.getImageData(0, 0, c.width, c.height); for (let i = 0; i < d.data.length; i += 4) { d.data[i] = 255; d.data[i + 1] = 226; d.data[i + 2] = 168; d.data[i + 3] = d.data[i + 3] > 110 ? 255 : 0; } g.putImageData(d, 0, 0); });
   })();
 })();

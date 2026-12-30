@@ -188,6 +188,51 @@ void main(){vec2 u=(gl_FragCoord.xy*2.-R)/R.y;float j=h2(gl_FragCoord.xy+fract(T
   col=col*exp(-t*.012)+fog;
   O=vec4(min(col*1.5,vec3(20.)),1.);}`;
 
+  /* ------------------------------------------------ The street that never ends (360 degree views rendered inside Convergence) */
+  const TOWN = HEAD + `uniform float yaw,pitch,fov,E,gx,stop,hot,calm;uniform int K;uniform vec3 door;uniform sampler2D day0,day1,day2,other0,other1,other2,mask0,mask1,mask2;
+#define PI 3.14159265
+vec3 day(vec2 u){return K==0?textureLod(day0,u,0.).rgb:K==1?textureLod(day1,u,0.).rgb:textureLod(day2,u,0.).rgb;}
+vec3 other(vec2 u){return K==0?textureLod(other0,u,0.).rgb:K==1?textureLod(other1,u,0.).rgb:textureLod(other2,u,0.).rgb;}
+float sky(vec2 u){return K==0?textureLod(mask0,u,0.).r:K==1?textureLod(mask1,u,0.).r:textureLod(mask2,u,0.).r;}
+float seg(vec2 p,vec2 a,vec2 b,float r0,float r1){vec2 q=p-a,c=b-a;float h=clamp(dot(q,c)/dot(c,c),0.,1.);return length(q-c*h)-mix(r0,r1,h);}
+// A strider in profile: feet at 0, its back at 1
+float strider(vec2 p,float w,float turn){float bob=.006*sin(w*2.);vec2 b=p-vec2(0,.86+bob);float d=(length(b/vec2(mix(.19,.115,turn),mix(.034,.115,turn)))-1.)*.034;
+  d=min(d,(length((b-vec2(0,.02))/vec2(.10,.045))-1.)*.04);d=min(d,seg(b,vec2(.03,.03),vec2(.03,.17),.005,.002));d=min(d,seg(b,vec2(-.05,.03),vec2(-.055,.10),.004,.002));
+  for(int i=0;i<4;i++){float s=i<2?-1.:1.,ph=w+float(i)*1.9,sw=.055*sin(ph),lift=max(0.,cos(ph))*.045;float o=i%2==0?.05:.13;vec2 hip=vec2(s*o,-.01),kn=vec2(s*(o+.055)+sw*.6,-.37+lift*.5),ft=vec2(s*(o+.03)+sw,-.86-bob+lift);d=min(d,seg(b,hip,kn,.013,.009));d=min(d,seg(b,kn,ft,.010,.006));d=min(d,length(b-kn)-.015);}
+  return d;}
+float wrapA(float a){return mod(a+PI,2.*PI)-PI;}
+void main(){float px=max(1.,floor(R.y/330.));vec2 fc=(floor(gl_FragCoord.xy/px)+.5)*px;vec2 u=(fc*2.-R)/R.y;
+  float t=floor(T*15.)/15.;
+  // rows of the picture slip while the light changes
+  float ch=4.*E*(1.-E);u.x+=ch*(1.-calm)*(h2(vec2(floor(fc.y/px/7.),t))-.5)*.16*step(.72,h2(vec2(floor(fc.y/px/7.),t+3.)));
+  vec3 rd=normalize(vec3(u,fov));rd.yz=rot(pitch)*rd.yz;float a=atan(rd.x,rd.z)+yaw,p=asin(clamp(rd.y,-1.,1.));vec2 q=vec2(fract(a/(2.*PI)+.5),p/PI+.5);
+  float isSky=smoothstep(.35,.65,sky(q));vec2 sun=vec2(15.,22.)*PI/180.;float cy=.49-.04*stop;vec2 fs=vec2(wrapA(a-sun.x)*cos(p),p-cy);float r=length(fs);
+  // the shadow arrives tile by tile, from the sun outward
+  vec2 tile=floor(q*vec2(96.,48.));float th=h2(tile+3.)*.42+smoothstep(0.,PI,abs(wrapA(a-sun.x)))*.5;float k=step(th+.02,E*1.0);
+  vec3 D=day(q),N=other(q);D*=D*1.45;N*=N; // to light
+  // ---- afternoon
+  float gray=dot(D,vec3(.3,.6,.1));D=mix(D,vec3(gray)*vec3(1.12,.95,.62),.30)*mix(1.,.72,1.-isSky);
+  vec3 haze=D;
+  for(int i=0;i<5;i++){float f=float(i);float y0=.022*T*(.8+.1*f)*(1.-calm)+f*1.31+2.2;float ga=wrapA(a-(mod(y0,2.*PI)-PI));float hh=.40+.07*sin(f*2.3);vec2 g=vec2(ga*cos(p),p+.01)/hh;if(abs(g.x)<.4&&g.y<1.2){float d=strider(g,T*.5*(1.-calm)+f*2.,0.);haze=mix(haze,D*vec3(.60,.55,.56),smoothstep(.006,-.004,d)*.62);}}
+  D=mix(D,haze,isSky);
+  // ---- the other one
+  float pulse=.85+.15*sin(T*2.1);N*=vec3(1.5,1.35,1.6);
+  vec3 S=mix(vec3(.030,.006,.035),vec3(.20,.018,.022),exp(-max(p,0.)*3.4));float neb=fbm(vec2(a*2.2+T*.01,p*3.4)+fbm(vec2(a*3.,p*4.)-T*.013)*1.6);S+=vec3(.34,.05,.16)*pow(neb,3.)*.9;
+  S+=N*1.15;S+=vec3(.9,.75,.6)*step(.9965,h2(floor(vec2(a,p)*170.)))*step(.05,p)*.6;N=mix(N,S,isSky);
+  // corona round the covered sun
+  float ray=.6+.4*sin(atan(fs.y,fs.x)*9.+T*.3)*sin(atan(fs.y,fs.x)*5.-T*.17);float cor=(.0042/(r*r+.0022)+.028/(r+.05)*ray)*pulse;N+=vec3(1.,.27,.10)*cor*mix(.10,1.,isSky)*(1.+1.6*stop);
+  float dd=length(vec2(wrapA(a-door.x)*cos(p),p-door.y));N+=vec3(.05,.16,.5)*exp(-dd*dd/(door.z*door.z)*1.1)*(.35+.65*hot)*pulse;
+  vec3 col=mix(D,N,k);
+  col+=ch*(1.-calm)*vec3(1.,.25,.1)*step(.93,h2(tile+floor(t*9.)))*.35*step(abs(E-th),.12);
+  // the one that crosses the sun
+  float hh=.60+.95*stop;vec2 g=vec2(wrapA(a-sun.x-gx)*cos(p),p-cy)/hh+vec2(0,.86);float front=max(isSky,smoothstep(.15,.6,stop));if(abs(g.x)<.45&&g.y<1.3){float d=strider(g,(T*.9)*(1.-stop)*(1.-calm)+1.,stop);vec3 body=mix(mix(D,vec3(.20,.13,.10),.72),vec3(.006,.002,.006),max(k,E));col=mix(col,body,smoothstep(.003,-.002,d*hh)*front);
+    if(stop>.01){vec2 e=(g-vec2(0,.86))/.115;float open=smoothstep(.35,1.,stop);float lid=abs(e.y)-(.62*open)*(1.-e.x*e.x*1.35);float eye=smoothstep(.05,-.05,lid)*step(abs(e.x),.86);float rr=length(e);float iris=smoothstep(.52,.46,rr)*(.45+.55*vn(vec2(atan(e.y,e.x)*12.,rr*6.)));float pup=smoothstep(.02,-.02,max(abs(e.x)-.085*(1.-e.y*e.y*3.),abs(e.y)-.42));vec3 ec=vec3(.95,.72,.42)*.35+vec3(1.,.25,.03)*iris*3.2;ec*=1.-pup;col=mix(col,ec*pulse,eye*front);}}
+  // dust, drifting and unlit
+  for(int i=0;i<2;i++){vec2 c=vec2(a*(9.+4.*float(i)),p*(9.+4.*float(i)))+vec2(T*.10,-T*.06*(1.+float(i)));vec2 id=floor(c);float m=step(.80,h2(id+5.*float(i)))*step(length(fract(c)-.2-.6*vec2(h2(id+1.),h2(id+2.))),.022);col=mix(col,mix(vec3(.9,.62,.3),vec3(.8,.1,.12),k),m*.55);}
+  // fifteen-bit colour with the console's dither pattern
+  ivec2 b=ivec2(fc/px)&3;int bi=((b.x^b.y)&1)*8+(b.y&1)*4+(((b.x^b.y)>>1)&1)*2+((b.y>>1)&1);float di=(float(bi)+.5)/16.-.5;
+  vec3 c=sqrt(max(col,0.));c=floor(c*31.+di+.5)/31.;O=vec4(min(c*c,vec3(12.)),1.);}`;
+
   /* ------------------------------------------------ Shared renderer */
   function stage(canvas, frag, opt) {
     const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, depth: false, powerPreference: "high-performance" });
@@ -249,5 +294,5 @@ void main(){vec2 u=(gl_FragCoord.xy*2.-R)/R.y;float j=h2(gl_FragCoord.xy+fract(T
   }
   // Start a scene shortly before it scrolls into view
   function near(el, go) { const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: "2000px 0px" }); io.observe(el); }
-  window.Scenes = { stage, near, LOCK, VOX };
+  window.Scenes = { stage, near, LOCK, VOX, TOWN };
 })();

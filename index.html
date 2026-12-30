@@ -88,7 +88,7 @@
   </div>
   <div class="lock" id="lock">
     <div class="lock-dial">
-      <img src="assets/img/mo-mask.webp" width="742" height="742" loading="lazy" alt="">
+      <img src="assets/img/mo-room.webp" width="720" height="720" loading="lazy" alt="">
       <svg viewBox="0 0 400 400" id="lockSvg" role="group" aria-label="A lock with three rings"></svg>
     </div>
     <canvas id="lockCanvas" aria-hidden="true"></canvas>
@@ -176,9 +176,9 @@
 
 <!-- ================= SANCTUM IGNIS ================= -->
 <section class="game sanctum" id="sanctum" aria-labelledby="sanctum-t">
-  <div class="altar">
-    <img src="assets/img/hero-sanctum.webp" width="1920" height="1080" loading="lazy" alt="A priest faces a horned demon king in a burning cathedral">
-    <div class="altar-copy wrap"><h2 id="sanctum-t">Sanctum Ignis</h2><p class="tag">Her cards bless. Reversed, they burn.</p></div>
+  <div class="stagefilm">
+    <video data-loop muted loop playsinline preload="none" poster="assets/img/sg-battle.webp" aria-label="Gameplay: an exorcism fought with cards on a candlelit table"><source src="assets/video/sanctum-loop.mp4" type="video/mp4"></video>
+    <div class="stagefilm-copy wrap"><h2 id="sanctum-t">Sanctum Ignis</h2><p class="tag">Her cards bless. Reversed, they burn.</p></div>
   </div>
   <div class="wrap duo duo-text">
     <p class="lead">A gothic deck-builder about exorcism. You are Father Elias Vane, and your sister's painted tarot is the only thing the 72 demon kings are afraid of.</p>
@@ -191,30 +191,49 @@
       <div class="wish" data-wish="sanctum" data-name="Sanctum Ignis"></div>
     </div>
   </div>
-  <div class="wrap tarot">
-    <h3>Turn a card</h3>
-    <p id="tarotText" aria-live="polite">Each card holds two rites. Which way up you play it is the whole question.</p>
-    <div class="cards" id="cards"></div>
+  <div class="wrap rite" id="rite">
+    <div class="rite-view">
+      <video id="riteVideo" muted playsinline preload="none" poster="assets/img/sg-table.webp" aria-label="Gameplay of the card you played"></video>
+      <p id="riteText" aria-live="polite">Pick a card. Its top half blesses you, its bottom half burns the demon.</p>
+    </div>
+    <div class="rite-hand" id="riteHand" role="group" aria-label="Your hand"></div>
+  </div>
+  <div class="strip" tabindex="0" role="region" aria-label="Sanctum Ignis screenshots">
+    <img src="assets/img/sg-map.webp" width="1600" height="900" loading="lazy" alt="The way down: a stone path through a forest of spikes, with a demon waiting on it">
+    <img src="assets/img/sg-seals.webp" width="1600" height="900" loading="lazy" alt="Story scene: rows of glowing brass seals in the dark">
+    <img src="assets/img/sg-faces.webp" width="1600" height="900" loading="lazy" alt="A battle on a candlelit table, with a hand of two-faced cards">
+    <img src="assets/img/sg-scream.webp" width="1600" height="900" loading="lazy" alt="Story scene: the table burns red as the demon screams">
   </div>
 </section>
 
 <!-- ================= CONVERGENCE ================= -->
 <section class="game converge" id="convergence" aria-labelledby="convergence-t">
-  <div class="wrap converge-head">
-    <h2 id="convergence-t"><span class="sr">Convergence</span><canvas id="pixelTitle" width="196" height="26" aria-hidden="true"></canvas></h2>
-    <p class="lead">You are ten years old and home alone. Outside, the soldiers have closed every road, and the afternoon refuses to end.</p>
-  </div>
-  <div class="wrap">
-    <div class="sky" id="sky"></div>
-    <div class="sky-ui">
-      <label for="skyRange">Move through the afternoon</label>
-      <input type="range" id="skyRange" min="0" max="6" step="0.01" value="0">
-      <p id="skyText" aria-live="polite">Your parents have just left for the city.</p>
+  <div class="town" id="town">
+    <img src="assets/img/cv-parade.webp" width="1280" height="720" loading="lazy" alt="A Greek street in thick golden haze. Something with very long legs walks behind the rooftops">
+    <canvas id="townCanvas" tabindex="0" role="application" aria-label="A street you can look around. Left and right arrow keys turn your head, Enter opens the door when it is in front of you."></canvas>
+    <div class="town-copy wrap"><h2 id="convergence-t"><span class="sr">Convergence</span><canvas id="pixelTitle" width="196" height="26" aria-hidden="true"></canvas></h2></div>
+    <div class="town-ui wrap">
+      <p id="townText" aria-live="polite">A quiet street. Drag to look around.</p>
+      <button class="btn btn-light" type="button" id="townBtn" disabled>Find the blue door</button>
     </div>
-    <div class="duo duo-text converge-body">
-      <p class="lead">A strange first-person adventure in a Greek neighbourhood that looks like a PS1 game you half remember. Talk to the people who stayed, and find out what is walking on the horizon.</p>
+  </div>
+  <div class="wrap duo duo-text">
+    <p class="lead">You are ten years old and home alone. The soldiers have closed every road, the sky has started to hum, and the afternoon will not end.</p>
+    <div>
+      <ul class="facts">
+        <li>Walk a small Greek neighbourhood that is almost the one you remember</li>
+        <li>Talk to the people who stayed. None of them has a clear face</li>
+        <li>Six events, each stranger than the last. None of them ever stops</li>
+      </ul>
       <div class="wish" data-wish="convergence" data-name="Convergence"></div>
     </div>
+  </div>
+  <div class="strip" tabindex="0" role="region" aria-label="Convergence screenshots">
+    <img src="assets/img/hero-convergence.webp" width="1280" height="720" loading="lazy" alt="Standing between the legs of giants, looking up at a pale sun">
+    <img src="assets/img/cv-face.webp" width="1280" height="720" loading="lazy" alt="A boy whose face is a blur of square blocks">
+    <img src="assets/img/cv-hole.webp" width="1280" height="720" loading="lazy" alt="Pieces of the town float up toward a bright hole in the sky">
+    <img src="assets/img/cv-soldiers.webp" width="1280" height="720" loading="lazy" alt="A row of soldiers in the haze, giants walking behind them">
+    <img src="assets/img/cv-blood.webp" width="1280" height="720" loading="lazy" alt="A red whirlpool turning in the sky">
   </div>
 </section>
 
