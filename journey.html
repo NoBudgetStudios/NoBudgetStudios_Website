@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The playable version | Kostas Klimantakis</title>
-<meta name="description" content="A playable story. Walk through six levels, from Applied Informatics to founding NoBudgetStudios.">
+<meta name="description" content="A playable story. Walk through nine levels, from school in Kozani to founding NoBudgetStudios in Thessaloniki.">
 <meta name="theme-color" content="#04140f">
 <link rel="canonical" href="https://nobudgetstudios.github.io/NoBudgetStudios_Website/journey.html">
 <meta property="og:url" content="https://nobudgetstudios.github.io/NoBudgetStudios_Website/journey.html">
 <meta property="og:image" content="https://nobudgetstudios.github.io/NoBudgetStudios_Website/assets/img/share.jpg">
 <meta property="og:title" content="Kostas Klimantakis, creator of NoBudgetStudios">
-<meta property="og:description" content="A story you can play. Six levels, one party.">
+<meta property="og:description" content="A story you can play. Two cities, nine levels.">
 <link rel="icon" href="assets/img/favicon-48.png?v=3" sizes="48x48" type="image/png">
 <link rel="icon" href="assets/img/favicon.svg?v=3" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png?v=3">
@@ -32,12 +32,13 @@
 
 <main>
 <section class="quest" id="quest" aria-labelledby="who">
-  <canvas id="world" tabindex="0" role="application" aria-label="A playable road through six chapters. Left and right arrows walk, space jumps. The same story is written out below."></canvas>
+  <canvas id="world" tabindex="0" role="application" aria-label="A playable road through nine levels in two cities. Left and right arrows walk, space jumps. The same story is written out below."></canvas>
   <div class="quest-intro wrap" id="intro">
     <h1 id="who">Kostas<br>Klimantakis</h1>
-    <p class="lead">Six levels got me here. Walk them with me.</p>
+    <p class="lead">Two cities and nine levels got me here. Walk them with me.</p>
   </div>
   <p class="toast" id="toast" role="status"></p>
+  <p class="city" id="city" role="status"></p>
   <div class="quest-ui wrap">
     <div class="pad" id="pad"><button type="button" data-k="-1" aria-label="Walk left"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button><button type="button" data-k="1" aria-label="Walk right"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button><button type="button" data-k="0" aria-label="Jump"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button></div>
     <div class="quest-now" id="now"><p class="quest-lv" id="lv"></p><p class="quest-t" id="lvTitle"></p><p id="lvText"></p></div>
@@ -46,6 +47,7 @@
       <p class="quest-skills" id="skills" aria-live="polite"></p>
       <div class="quest-keys"><span class="keys-desk"><kbd>←</kbd><kbd>→</kbd> walk <kbd>Space</kbd> jump</span><button type="button" class="btn btn-line" id="snd" aria-pressed="true">Sound on</button></div>
     </div>
+    <div class="quest-cities" id="cities"><span class="on"><svg viewBox="0 0 16 24" aria-hidden="true"><path d="M8 0v3M6.700 1.300h2.600M6 7V4.500a2 2 0 0 1 4 0V7M3.500 7h9v15.500h-9zM3 13h10"/><circle cx="8" cy="10" r="1.500"/></svg>Kozani</span><span><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M10 0v5M6.500 9V5h7v4M2.500 12V9h2v1.500h2V9h2v1.500h3V9h2v1.500h2V9h2v3zM3.500 12h13v10.500h-13zM10 22.500V19"/></svg>Thessaloniki</span></div>
     <ol class="quest-map" id="map"></ol>
   </div>
 </section>
@@ -54,13 +56,20 @@
   <div class="wrap">
     <h2 id="log-t">Quest log</h2>
     <p class="lead">The same road, for people in a hurry.</p>
-    <ol class="log-list" id="logList">
-      <li><h3>Applied Informatics, BSc</h3><p>Where it started. I learned how software is built, and that I liked building it.</p></li>
-      <li><h3>Educational Robotics</h3><p>I taught with robots made of motors, sensors and plenty of trial and error.</p></li>
-      <li><h3>Artificial Intelligence, MSc</h3><p>A master's in making machines learn. It still decides how my monsters think.</p></li>
-      <li><h3>Unity Instructor</h3><p>I teach people to make their first game, and then a better one.</p></li>
-      <li><h3>Game Developer</h3><p>Escape rooms, horror, archery under an angry sun, cards, board games and bubble wrap.</p></li>
-      <li><h3>Founder of NoBudgetStudios</h3><p>My own studio. Seven games in the making and a name that keeps it honest.</p></li>
+    <h3 class="log-city"><svg viewBox="0 0 16 24" aria-hidden="true"><path d="M8 0v3M6.700 1.300h2.600M6 7V4.500a2 2 0 0 1 4 0V7M3.500 7h9v15.500h-9zM3 13h10"/><circle cx="8" cy="10" r="1.500"/></svg>Kozani</h3>
+    <ol class="log-list">
+      <li><h4>School years</h4><p>I grew up in Kozani, under the clock tower everybody calls Mamatsios.</p></li>
+      <li><h4>Basketball, A.E. Kozanis</h4><p>I played from 7 to 18. It taught me to practise, to lose, and to come back.</p></li>
+      <li><h4>Electric guitar</h4><p>Self-taught, loud, and then on stage with my metal band, Beyond Structure.</p></li>
+    </ol>
+    <h3 class="log-city"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M10 0v5M6.500 9V5h7v4M2.500 12V9h2v1.500h2V9h2v1.500h3V9h2v1.500h2V9h2v3zM3.500 12h13v10.500h-13zM10 22.500V19"/></svg>Thessaloniki</h3>
+    <ol class="log-list" start="4">
+      <li><h4>Applied Informatics, BSc</h4><p>Where the code started. I learned how software is built, and that I liked building it.</p></li>
+      <li><h4>Educational Robotics</h4><p>I taught with robots made of motors, sensors and plenty of trial and error.</p></li>
+      <li><h4>Unity Instructor</h4><p>I teach people to make their first game, and then a better one.</p></li>
+      <li><h4>Artificial Intelligence, MSc</h4><p>A master's in making machines learn. It still decides how my monsters think.</p></li>
+      <li><h4>Game Developer</h4><p>Escape rooms, horror, archery under an angry sun, cards, board games and bubble wrap.</p></li>
+      <li><h4>Founder of NoBudgetStudios</h4><p>My own studio. Eight games in the making and a name that keeps it honest.</p></li>
     </ol>
     <a class="btn btn-red log-go" href="creator.html">Read the full story</a>
   </div>

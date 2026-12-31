@@ -4,6 +4,9 @@
 .quest{position:relative;height:100svh;min-height:560px;overflow:hidden;background:linear-gradient(#0b3b30,#04140f)}
 #world{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;-webkit-user-select:none;user-select:none}
 #world:focus-visible{outline-offset:-6px}
+.quest::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:56%;background:linear-gradient(#0a1c2e80,#0a1c2e40 55%,#0000);pointer-events:none;transition:opacity .8s}
+.quest.going::before{opacity:0}
+.quest-intro{z-index:1}
 .quest::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(#0000,#07060599 55%,#070605e6);pointer-events:none}
 .quest-intro{position:absolute;left:0;right:0;top:clamp(92px,15svh,170px);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 .quest-intro h1{font-weight:800;font-size:clamp(3rem,9.4vw,9rem);line-height:.9;letter-spacing:-.05em}
@@ -21,7 +24,16 @@
 .quest-skills b{color:var(--lv,#35ffa0)}
 .quest-keys{display:flex;align-items:center;gap:18px;font-size:.95rem}
 kbd{font:inherit;font-weight:800;display:inline-grid;place-items:center;min-width:34px;height:32px;padding:0 9px;border-radius:7px;background:#ffffff24;box-shadow:inset 0 -3px 0 #0006;margin:0 3px}
-.quest-map{grid-column:1/-1;list-style:none;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.quest-map,.quest-cities{grid-column:1/-1;list-style:none;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}
+/* The two cities above the level bar: three levels, then six */
+.quest-cities{margin-bottom:-14px;font-weight:800}
+.quest-cities span{grid-column:span 3;display:flex;align-items:center;gap:8px;opacity:.6;transition:opacity .4s}
+.quest-cities span+span{grid-column:span 6}
+.quest-cities .on{opacity:1}
+.quest-cities svg,.log-city svg{height:26px;width:auto;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round}
+.city{position:absolute;z-index:1;left:0;right:0;top:clamp(92px,15svh,170px);padding-inline:var(--pad);font-weight:600;font-size:clamp(1.05rem,1.6vw,1.4rem);text-shadow:0 2px 18px #000a;opacity:0;transition:opacity .7s;pointer-events:none}
+.city b{display:block;font-weight:800;font-size:clamp(3rem,8.5vw,8rem);line-height:1;letter-spacing:-.045em;margin-bottom:8px}
+.city.on{opacity:1}
 .quest-map button{position:relative;width:100%;min-height:44px;padding:16px 0 0;border:0;background:none;text-align:left;font-size:.9rem;font-weight:600;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .quest-map button::before,.quest-map button::after{content:"";position:absolute;left:0;top:6px;height:5px;width:100%;border-radius:3px;background:#ffffff33}
 .quest-map button::after{background:var(--c);transform:scaleX(var(--p,0));transform-origin:left}
@@ -29,15 +41,18 @@ kbd{font:inherit;font-weight:800;display:inline-grid;place-items:center;min-widt
 .toast{position:absolute;z-index:2;left:50%;top:clamp(84px,13svh,130px);translate:-50% 0;padding:12px 24px;border-radius:12px;background:#0c0a09e6;font-weight:800;font-size:clamp(1rem,1.6vw,1.3rem);text-align:center;width:max-content;max-width:calc(100% - 40px);opacity:0;transform:translateY(-14px) scale(.96);transition:.35s cubic-bezier(.2,1.2,.4,1);pointer-events:none}
 .toast.on{opacity:1;transform:none}
 .pad{display:none}
-.nogl .quest-side,.nogl .quest-map,.nogl .pad{display:none}
+.nogl .quest-side,.nogl .quest-map,.nogl .quest-cities,.nogl .pad{display:none}
 
 .log{padding-block:var(--gap);background:linear-gradient(#070605,#1d0a07 40%,var(--ink))}
 .log h2{font-weight:800;font-size:clamp(2.4rem,6vw,5.4rem);letter-spacing:-.035em}
 .log .lead{margin-top:16px}
-.log-list{list-style:none;padding:0;margin-top:clamp(36px,5vw,72px);counter-reset:l;border-top:2px solid #ffffff26}
+.log .wrap{counter-reset:l}
+.log-city{display:flex;align-items:center;gap:14px;margin-top:clamp(40px,5vw,72px);font-weight:800;font-size:clamp(1.5rem,2.6vw,2.4rem);letter-spacing:-.03em}
+.log-city svg{height:42px}
+.log-list{list-style:none;padding:0;margin-top:20px;border-top:2px solid #ffffff26}
 .log-list li{counter-increment:l;display:grid;grid-template-columns:clamp(54px,8vw,120px) minmax(0,1fr) minmax(0,1.2fr);gap:8px 32px;align-items:baseline;padding:26px 0;border-bottom:2px solid #ffffff26}
 .log-list li::before{content:counter(l);font-weight:800;font-size:clamp(2rem,3.6vw,3.4rem);line-height:1;color:var(--c)}
-.log-list h3{font-weight:800;font-size:clamp(1.25rem,2vw,1.8rem);letter-spacing:-.02em}
+.log-list h4{font-weight:800;font-size:clamp(1.25rem,2vw,1.8rem);letter-spacing:-.02em}
 .log-list p{line-height:1.5;max-width:34em}
 .log-go{width:auto;margin-top:48px}
 
@@ -55,6 +70,9 @@ kbd{font:inherit;font-weight:800;display:inline-grid;place-items:center;min-widt
   .quest-side .btn{min-height:44px;padding:6px 14px;font-size:.9rem;white-space:nowrap}
   .quest-side:has(#goal:not([hidden])) .quest-skills{display:none}
   .quest-now p:last-child{font-size:.98rem;min-height:2.9em}
+  .city{top:clamp(130px,19svh,170px)}
+  .quest-cities{margin-bottom:-22px;font-size:.92rem}
+  .quest-map{gap:5px}
   .quest-map button{font-size:0;padding:0}
   .quest-map button::before,.quest-map button::after{top:20px}
   .log-list li{grid-template-columns:48px minmax(0,1fr)}
