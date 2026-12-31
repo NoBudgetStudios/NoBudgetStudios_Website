@@ -9,7 +9,7 @@
     { map: "AI", title: "Artificial Intelligence, MSc", text: "A master's in making machines learn. It still decides how my monsters think.", skills: ["Machine learning", "Neural networks", "Research"], gain: "Your robot can think now", accent: "#ff6bf0", fog: "#2a1268", sky: "#080320", sun: "#a98bff", amb: "#5a3fb0", floor: "#1b0f45", power: 1.2 },
     { map: "Unity", title: "Unity Instructor", text: "I teach people to make their first game, and then a better one. Press Play.", skills: ["C#", "Level design", "Patience"], gain: "Your students follow you", accent: "#6fd0ff", fog: "#8f959c", sky: "#6d747c", sun: "#ffffff", amb: "#8a9099", floor: "#74797f", power: 1.5 },
     { map: "Game dev", title: "Game Developer", text: "Escape rooms, horror, archery under an angry sun, cards, board games and bubble wrap.", skills: ["Atmosphere", "Game feel", "Finishing things"], gain: "Seven games follow you now", accent: "#ffb347", fog: "#e07a45", sky: "#3a1d55", sun: "#ffc58a", amb: "#7a5a90", floor: "#4a2c33", power: 2 },
-    { map: "NBS", title: "Founder of NoBudgetStudios", text: "My own studio. Seven games in the making and a name that keeps it honest.", skills: ["Courage", "Coffee", "Zero budget"], gain: "Journey complete", accent: "#ff5a40", fog: "#ff8a5c", sky: "#7a1a2c", sun: "#ffe0b8", amb: "#a5566a", floor: "#2a1512", power: 2.2 }
+    { map: "NBS", title: "Founder of NoBudgetStudios", text: "My own studio. Eight games in the making and a name that keeps it honest.", skills: ["Courage", "Coffee", "Zero budget"], gain: "Journey complete", accent: "#ff5a40", fog: "#ff8a5c", sky: "#7a1a2c", sun: "#ffe0b8", amb: "#a5566a", floor: "#2a1512", power: 2.2 }
   ];
   const END = LEN * 6 - 6;
 
@@ -108,8 +108,8 @@
     token(3, 11.5, 2.5); token(3, 19.2, 3.9); token(3, 28, 2.2);
   })();
 
-  // 5. Game developer: a few steps through each of the seven games
-  const bubbles = [], GAMES = ["#c8742c", "#e8cf5a", "#ffb12e", "#ff4a1c", "#b69ae8", "#5fd08a", "#5c86ff"];
+  // 5. Game developer: a few steps through the games
+  const bubbles = [], GAMES = ["#c8742c", "#e8cf5a", "#ffb12e", "#ff4a1c", "#b69ae8", "#5fd08a", "#e2574c", "#5c86ff"];
   (function () {
     const x = X(4);
     for (let n = 0; n < 9; n++) { const a = x + 5.6 + (n % 3) * 1.6, z = -2.7 - Math.floor(n / 3) * 1.9; if (n % 2 === 0) { fix(BOX, a, 1.7, z, .75, 3.4, .75, "#d8bd52"); } } fix(BOX, x + 7.2, 3.5, -4.4, 4.8, .15, 5, "#cdb768"); fix(BOX, x + 7.2, 3.4, -3.4, 1.6, .06, .5, "#fff3c4", { e: 5 }); // Vox Ultima
@@ -239,7 +239,7 @@ void main(){vec3 c=textureLod(t,u,0.).rgb;vec3 b=max(bl(2.)-.75,0.)*.35+max(bl(3
     // levels
     level = clamp(Math.floor(me.x / LEN), 0, 5); show(level); for (let i = 0; i < 5; i++) if (me.x > X(i + 1) - 1.4 && !party[i]) gainUpTo(i);
     if (me.x > X(5) + 21 && !done) { done = true; party[5] = 1; toast(LEVELS[5].gain); $("lvText").textContent = "That's the road so far. The next level is one of my games."; $("goal").hidden = false; chord(392, 523, 659, 784, 1046); }
-    if (done && !calm && Math.random() < dt * 2.2) burst(X(5) + 14 + Math.random() * 16, 7 + Math.random() * 4, -5, GAMES[Math.floor(Math.random() * 7)], 34);
+    if (done && !calm && Math.random() < dt * 2.2) burst(X(5) + 14 + Math.random() * 16, 7 + Math.random() * 4, -5, GAMES[Math.floor(Math.random() * GAMES.length)], 34);
     dots.forEach((d, i) => { const p = clamp((me.x - X(i)) / (i === 5 ? 21 : LEN)); if (Math.abs((d._p || 0) - p) > .004) { d._p = p; d.style.setProperty("--p", p.toFixed(3)); } });
     party.forEach((v, i) => pop[i] += (v - pop[i]) * (1 - Math.exp(-dt * 6)));
     if (press) played = calm ? 1 : Math.min(1, played + dt * .42);
@@ -275,7 +275,7 @@ void main(){vec3 c=textureLod(t,u,0.).rgb;vec3 b=max(bl(2.)-.75,0.)*.35+max(bl(3
     [["#2d7be0", "#f0c39e", "#5b3a22"], ["#ffc21f", "#8d5a3c", "#17100e"], ["#2fae5c", "#f5cfae", "#c9822f"]].forEach(([shirt, skin, hair], i) => { const o = { shirt, skin, hair, legs: "#3b4252", shoes: "#f2f2f2", run: 0, walk: 0 }, joined = pop[3], seat = [X(3) + 24 + i * 2, 0, -3.1];
       if (!party[3]) { if (Math.abs(me.x - seat[0]) < 34) person(mul(M(...seat, 0, me.x > seat[0] - 5 && press ? -Math.PI / 2 : -Math.PI / 2, 0), [.74, 0, 0, 0, .74, 0, 0, 0, .74, 0, 0, 0]), { ...o, wave: press && Math.abs(me.x - seat[0]) < 3 }); }
       else { const n = 24 + i * 10, t = trail[n], u = trail[n + 2], sp = clamp(Math.abs(me.vx) / 6), z = mix(-3, -.55 + i * .5, joined), k = .74; person(mul(M(mix(X(3) + 24 + i * 2, t.x, joined), t.y, z, 0, me.face > 0 ? -.4 : .4 - Math.PI, 0), [k, 0, 0, 0, k, 0, 0, 0, k, 0, 0, 0]), { ...o, run: sp, walk: me.walk * 1.3 + i * 2, air: Math.abs(t.y - u.y) > .1 && t.y > .1, wave: done && sp < .1 }); } });
-    if (pop[4] > .02) GAMES.forEach((c, i) => { const a = time * .9 + i * Math.PI * 2 / 7; put(BOX, M(me.x + Math.cos(a) * 1.25, me.y + 1.9 + Math.sin(time * 1.7 + i) * .12, Math.sin(a) * 1.25, .4, time + i, .5), .2 * pop[4], .2 * pop[4], .2 * pop[4], c, 1.2); });
+    if (pop[4] > .02) GAMES.forEach((c, i) => { const a = time * .9 + i * Math.PI * 2 / GAMES.length; put(BOX, M(me.x + Math.cos(a) * 1.25, me.y + 1.9 + Math.sin(time * 1.7 + i) * .12, Math.sin(a) * 1.25, .4, time + i, .5), .2 * pop[4], .2 * pop[4], .2 * pop[4], c, 1.2); });
   }
   function props() {
     const near = (x, r = 30) => Math.abs(cam.x - x) < r;

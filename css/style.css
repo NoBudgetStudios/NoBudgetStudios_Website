@@ -124,8 +124,13 @@ section{scroll-margin-top:0}
 .card dt{font-size:.875rem;opacity:.85}
 .card dd{margin:0;font-weight:800;font-size:1.7rem;line-height:1.1;color:var(--c)}
 
+/* Cards Versus */
+.cards{--from:#150a18;--bg:#1a0f2b;--main:#f6c667;--on:#2a1405}
+.cards .stagefilm video{object-fit:contain}
+.cards h2 img{width:clamp(280px,29vw,470px);height:auto;margin-left:-8px}
+
 /* 1 Million Bubbles */
-.bubbles{--from:#150a18;--bg:#070b16;--main:#ffb81f;--on:#2a1600}
+.bubbles{--from:#1a0f2b;--bg:#070b16;--main:#ffb81f;--on:#2a1600}
 .bubbles h2{font:700 clamp(1.6rem,2.6vw,2.7rem)/1.1 Unbounded,sans-serif}
 .bubbles h2 b{color:#ffb81f}
 .sheet{position:relative}
@@ -331,8 +336,11 @@ section{scroll-margin-top:0}
   .view{min-height:0}
   .filmhead,.stagefilm,.arena-film,.shot{height:auto;aspect-ratio:16/10}
   .filmhead,.stagefilm,.arena-film{aspect-ratio:4/3}
+  .cards .pane{aspect-ratio:16/9}
   .table{padding:16px}
   .hero-games{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;width:100%}
+  .hero-scene::after{inset:14% 0 0;background:linear-gradient(#0000,#14110f99 20%,#14110fb8 45%,#14110fe6 72%,#14110f)}
+  .hero-scene [data-scene=cards]{object-position:71% 50%}
   .wordmark svg+svg{margin-top:9px}
   .motion{top:auto;top:66px}
   .nav{padding-block:10px}

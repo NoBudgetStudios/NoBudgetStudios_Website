@@ -42,13 +42,14 @@
     <img src="assets/img/hero-vox.webp" alt="" data-scene="vox">
     <img src="assets/img/hero-quiver.webp" alt="" data-scene="quiver">
     <img src="assets/img/hero-convergence.webp" alt="" data-scene="convergence">
+    <img src="assets/img/hero-cards.webp" alt="" data-scene="cards">
     <img src="assets/img/hero-bubbles.webp" alt="" data-scene="bubbles">
     <canvas id="heroCanvas"></canvas>
   </div>
   <button class="motion" id="motion" type="button" aria-pressed="false">Pause motion</button>
   <div class="hero-foot">
     <div class="hero-row">
-      <p class="hero-line">We make games about locked rooms under the city, monsters that hear you breathe, an angry sun and a&nbsp;million bubbles.</p>
+      <p class="hero-line">We make games about locked rooms under the city, monsters that hear you breathe, an angry sun, cards that hit back and a&nbsp;million bubbles.</p>
       <div class="hero-games" id="games-nav">
         <a href="#mechanis" data-scene="mechanis" class="on">Mechanis Obscura</a>
         <a href="#sanctum" data-scene="sanctum">Sanctum Ignis</a>
@@ -56,6 +57,7 @@
         <a href="#vox" data-scene="vox">Vox Ultima</a>
         <a href="#quiver" data-scene="quiver">Quiver</a>
         <a href="#convergence" data-scene="convergence">Convergence</a>
+        <a href="#cards" data-scene="cards">Cards Versus</a>
         <a href="#bubbles" data-scene="bubbles">1 Million Bubbles</a>
       </div>
     </div>
@@ -303,6 +305,35 @@
   </div>
 </section>
 
+<!-- ================= CARDS VERSUS ================= -->
+<section class="game cards" id="cards" aria-labelledby="cards-t">
+  <header class="ghead">
+    <div class="wrap cols">
+      <div class="ghead-name">
+        <h2 id="cards-t"><img src="assets/logo/cards-versus.svg" width="6656" height="956" alt="Cards Versus"></h2>
+        <p class="tag">One hero. One bridge. Three bosses.</p>
+      </div>
+      <div class="ghead-text">
+        <p class="lead">Every card is a step, a strike or a shield. Plan your turn, then watch it play out on a narrow bridge where every step is fought for. At the far end waits the Tyrant.</p>
+        <div class="acts">
+          <div class="wish" data-wish="cards" data-name="Cards Versus"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="wrap gallery" data-gallery="Cards Versus">
+  <div class="view">
+  <div class="pane stagefilm" data-label="Film" data-thumb="cards-film"><video data-loop muted loop playsinline preload="none" poster="assets/img/cards-film.webp" aria-label="Gameplay from Cards Versus: battles in several of its lands"><source src="assets/video/cards-loop.mp4" type="video/mp4"></video></div>
+    <img class="pane shot" data-thumb="cards-castle" hidden src="assets/img/cards-castle.webp" width="1600" height="900" loading="lazy" alt="Gameplay: The Knight lands a heavy blow on the Tyrant in front of a castle at sunset">
+    <img class="pane shot" data-thumb="cards-lake" hidden src="assets/img/cards-lake.webp" width="1600" height="900" loading="lazy" alt="Gameplay: The Magician plans a Big Spell by the lake; the bridge shows the three cells it can reach">
+    <img class="pane shot" data-thumb="cards-desert" hidden src="assets/img/cards-desert.webp" width="1600" height="900" loading="lazy" alt="Gameplay: The Ronin has two attack cards planned, with the ruins of a desert city behind">
+    <img class="pane shot" data-thumb="cards-mountains" hidden src="assets/img/cards-mountains.webp" width="1600" height="900" loading="lazy" alt="Gameplay: The Berserker strikes the Warlord under snowy peaks">
+    <img class="pane shot" data-thumb="cards-swamp" hidden src="assets/img/cards-swamp.webp" width="1600" height="900" loading="lazy" alt="Gameplay: The Rogue faces three enemies in a dark swamp">
+    <img class="pane shot" data-thumb="cards-map" hidden src="assets/img/cards-map.webp" width="1600" height="900" loading="lazy" alt="The board map: a pawn walks between battles, camps, upgrades and bosses">
+  </div>
+  </div>
+</section>
+
 <!-- ================= BUBBLES ================= -->
 <section class="game bubbles" id="bubbles" aria-labelledby="bubbles-t">
   <header class="ghead">
@@ -363,6 +394,7 @@
         <label><input type="checkbox" name="tag" value="vox" checked><span>Vox Ultima</span><i>0.00</i></label>
         <label><input type="checkbox" name="tag" value="quiver" checked><span>Quiver</span><i>0.00</i></label>
         <label><input type="checkbox" name="tag" value="convergence" checked><span>Convergence</span><i>0.00</i></label>
+        <label><input type="checkbox" name="tag" value="cards" checked><span>Cards Versus</span><i>0.00</i></label>
         <label><input type="checkbox" name="tag" value="bubbles" checked><span>1 Million Bubbles</span><i>0.00</i></label>
       </fieldset>
       <p class="receipt-total"><span>Total</span><span>€0.00</span></p>

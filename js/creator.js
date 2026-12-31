@@ -82,7 +82,7 @@
     clips.forEach(v => see.observe(v));
   }
 
-  /* ---------- The awards: the spotlight finds the stage, the laurels grow, confetti falls ---------- */
+  /* ---------- The awards: the laurels grow, confetti falls ---------- */
   (function () {
     const hall = $("awards"), cv = $("confetti"), g = cv.getContext("2d"), INK = ["#f5c451", "#ffe7a8", "#ff3b22", "#fff", "#58b7e8"];
     document.querySelectorAll(".laurel svg").forEach(s => { // two branches of leaves, from the stem up

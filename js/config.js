@@ -12,6 +12,7 @@ window.NBS = {
     vox: "",
     quiver: "",
     convergence: "",
+    cards: "",
     bubbles: ""
   },
 
