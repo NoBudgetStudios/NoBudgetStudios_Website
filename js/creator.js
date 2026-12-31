@@ -1,4 +1,4 @@
-/* The Creator page: a basketball shot and a guitar you can play. */
+/* The Creator page: a basketball shot, a guitar you can play and clips of the first games. */
 (function () {
   const $ = id => document.getElementById(id), calm = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -10,14 +10,24 @@
     addEventListener("beforeprint", () => court.classList.remove("wait"));
   }
 
-  /* ---------- Six strings, tuned to an E minor chord ---------- */
-  const box = $("strings"), NOTES = [329.63, 246.94, 196, 164.81, 123.47, 82.41], GAP = 50;
+  /* ---------- The first games: each clip plays once when it comes into view ---------- */
+  const clips = [...document.querySelectorAll(".clip video")], play = v => { v.currentTime = 0; v.play().catch(() => {}); };
+  clips.forEach(v => v.parentNode.addEventListener("click", () => play(v)));
+  if (!calm.matches) {
+    const see = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { see.unobserve(e.target); play(e.target); } }), { threshold: .6 });
+    clips.forEach(v => see.observe(v));
+  }
+
+  /* ---------- Six strings, tuned to an E minor chord ----------
+     Each one runs from the nut (off screen on the left) to the bridge. */
+  const box = $("strings"), wires = $("wires"), NOTES = [329.63, 246.94, 196, 164.81, 123.47, 82.41], NUT = -457, END = 1378;
   const strings = NOTES.map((f, i) => {
-    const el = document.createElementNS("http://www.w3.org/2000/svg", "path"), y = 25 + i * GAP;
-    el.setAttribute("stroke-width", 1.5 + i * .9); box.append(el);
-    const s = { f, y, el, amp: 0, x: 500, t: 0 }; shape(s, 0); return s;
+    const el = document.createElementNS("http://www.w3.org/2000/svg", "path"), k = (i - 2.5) / 2.5;
+    el.setAttribute("stroke-width", 2.5 + i * 1.1); wires.append(el);
+    const s = { f, el, a: 310 + k * 76, b: 310 + k * 100, amp: 0, x: 800, t: 0 }; shape(s, 0); return s;
   });
-  function shape(s, d) { s.el.setAttribute("d", `M0 ${s.y}Q${s.x} ${(s.y + d * 2).toFixed(2)} 1000 ${s.y}`); }
+  function yAt(s, x) { return s.a + (s.b - s.a) * (x - NUT) / (END - NUT); }
+  function shape(s, d) { s.el.setAttribute("d", `M${NUT} ${s.a}Q${s.x.toFixed(0)} ${(yAt(s, s.x) + d * 2).toFixed(2)} ${END} ${s.b}`); }
 
   let running = false;
   function frame(now) {
@@ -55,18 +65,21 @@
   function pluck(s, x, loud) {
     if (loud) sound(s);
     if (calm.matches) return;
-    s.x = Math.max(120, Math.min(880, x)); s.amp = loud ? 15 : 5; s.t = performance.now();
+    s.x = Math.max(200, Math.min(1250, x)); s.amp = loud ? 13 : 4; s.t = performance.now();
     if (!running) { running = true; requestAnimationFrame(frame); }
   }
 
-  const at = e => { const r = box.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 1000, (e.clientY - r.top) / r.height * 300]; };
+  const at = e => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(box.getScreenCTM().inverse()); return [p.x, p.y]; };
   let last = null;
-  box.addEventListener("pointerdown", e => { const [x, y] = at(e); last = y; pluck(strings[Math.max(0, Math.min(5, Math.round((y - 25) / GAP)))], x, true); });
+  box.addEventListener("pointerdown", e => {
+    const [x, y] = at(e), s = strings.reduce((a, b) => Math.abs(yAt(b, x) - y) < Math.abs(yAt(a, x) - y) ? b : a);
+    last = y; if (Math.abs(yAt(s, x) - y) < 45) pluck(s, x, true);
+  });
   box.addEventListener("pointermove", e => {
     const [x, y] = at(e);
-    if (last !== null) strings.forEach(s => { if ((last - s.y) * (y - s.y) < 0) pluck(s, x, e.buttons > 0); });
+    if (last !== null) strings.forEach(s => { const m = yAt(s, x); if ((last - m) * (y - m) < 0) pluck(s, x, e.buttons > 0); });
     last = y;
   });
   box.addEventListener("pointerleave", () => last = null);
-  $("strum").addEventListener("click", () => [...strings].reverse().forEach((s, i) => setTimeout(() => pluck(s, 620, true), i * 45)));
+  $("strum").addEventListener("click", () => [...strings].reverse().forEach((s, i) => setTimeout(() => pluck(s, 1100, true), i * 45)));
 })();

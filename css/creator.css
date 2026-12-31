@@ -44,12 +44,32 @@
 
 .guitar{background:var(--ink);color:#fff;padding-block:clamp(72px,8vw,130px) clamp(56px,6vw,90px)}
 .guitar-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(32px,5vw,80px)}
-.strings{width:100%;height:clamp(220px,34svh,340px);margin-block:clamp(28px,4vw,56px);cursor:pointer;touch-action:pan-y}
-.strings path{fill:none;stroke:#ffb81f;vector-effect:non-scaling-stroke}
+.strings{width:100%;height:clamp(360px,51vw,900px);margin-block:clamp(28px,4vw,56px);cursor:pointer;touch-action:pan-y}
+.strings .body{fill:#d6301c}
+.strings .guard{fill:#f3e8d8}
+.strings .neck{fill:#5a3420}
+.strings .frets{fill:none;stroke:#cfc4b4;stroke-width:5}
+.strings .dots{fill:#f3e8d8}
+.strings .hum,.strings .bridge{fill:#1b1715}
+.strings .pole{fill:#a89d90}
+.strings .knobs{fill:#1b1715;stroke:#a89d90;stroke-width:5}
+#wires path{fill:none;stroke:#fff}
 .strum{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
 
 .learn section{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(32px,5vw,80px);padding-block:clamp(56px,6.5vw,104px)}
 .learn section+section{border-top:2px solid var(--ink)}
+/* The first games */
+.early{grid-column:1/-1;margin:clamp(20px,2.5vw,36px) 0 0}
+.clips{display:grid;grid-template-columns:minmax(0,.633fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,1.4vw,20px)}
+.clip{position:relative;padding:0;border:0;background:var(--ink);border-radius:10px;overflow:hidden;color:#fff;text-align:left}
+.clip video{width:100%;height:100%;object-fit:cover;aspect-ratio:16/9}
+.clip.tall{grid-row:span 2}
+.clip.tall video{position:absolute;inset:0;aspect-ratio:auto}
+.clip>span{position:absolute;left:0;bottom:0;padding:7px 14px 8px;background:var(--ink);border-radius:0 10px 0 0;font-weight:800}
+.clip:hover>span{background:var(--red);color:#1c0400}
+.clip:focus-visible{outline-color:var(--red)}
+.early figcaption{margin-top:14px;font-weight:600}
+.proof{width:min(100%,460px);margin-top:clamp(22px,2.4vw,34px);border:2px solid var(--ink);border-radius:10px}
 .learn .tale>:first-child{margin-top:.4em}
 .learn a,.made-more a,.cv-end p a{text-decoration-color:var(--red);text-decoration-thickness:2px}
 
@@ -93,6 +113,9 @@
   .court-lines{position:static;width:calc(100% - 2*var(--pad));max-width:560px;height:auto;margin:var(--pad) auto 0}
 }
 @media (max-width:560px){
+  .clips{grid-template-columns:minmax(0,1fr)}
+  .clip.tall{grid-row:auto}
+  .clip.tall video{position:static;aspect-ratio:1}
   .made-two{grid-template-columns:1fr}
   .made-big img{aspect-ratio:16/10}
   .cv-end .btn{padding-inline:14px;font-size:.95rem}
@@ -100,7 +123,7 @@
 @media print{
   @page{size:A4;margin:14mm 16mm}
   .cv{font-size:10pt;line-height:1.45}
-  .cv .nav,.skip,.cv-path,.cv-links .btn[href^="#"],.court-lines,.strings,.strum,.cv-end p,.foot,.cv-awards figure,.made img{display:none!important}
+  .cv .nav,.skip,.cv-path,.cv-links .btn[href^="#"],.court-lines,.strings,.strum,.cv-end p,.foot,.cv-awards figure,.made img,.early,.proof{display:none!important}
   .cv section,.cv-hero{background:none!important;color:#000!important;padding-block:3mm!important;min-height:0!important;border:0!important}
   .cv .wrap{padding:0;max-width:none}
   .cv-hero-grid{grid-template-columns:1fr 34mm;gap:8mm;align-items:start}
