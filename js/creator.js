@@ -2,6 +2,9 @@
 (function () {
   const $ = id => document.getElementById(id), calm = matchMedia("(prefers-reduced-motion: reduce)");
 
+  /* ---------- University logos: stamped on when you reach them ---------- */
+  if (!calm.matches) document.querySelectorAll(".uni").forEach(u => { u.classList.add("wait"); new IntersectionObserver((e, o) => { if (e[e.length - 1].isIntersecting) { o.disconnect(); u.classList.remove("wait"); } }, { rootMargin: "0px 0px -18% 0px" }).observe(u); });
+
   /* ---------- The first games: each clip plays once when it comes into view ---------- */
   const clips = [...document.querySelectorAll(".clip video")], play = v => { v.currentTime = 0; v.play().catch(() => {}); };
   clips.forEach(v => v.parentNode.addEventListener("click", () => play(v)));

@@ -47,6 +47,10 @@
 
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px clamp(32px,5vw,80px);align-items:center;padding-block:clamp(44px,4.6vw,72px)}
 .tale .school{margin-top:12px;font-weight:800}
+/* University logos: stamped onto the page when you reach them */
+.tale .uni{width:auto;margin-top:26px}.uni.uom{height:clamp(130px,12vw,176px)}.uni.auth{height:clamp(150px,13vw,196px)}
+.uni.wait{opacity:0;transform:scale(1.7) rotate(-14deg)}
+@media (prefers-reduced-motion:no-preference){.uni{transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .2s}}
 .pair.degree,#papers{align-items:start}
 .tale .tech{margin-top:14px;font-size:.95rem;line-height:1.55;color:#6b625b}
 .papers{list-style:none;margin:0;padding:0}
@@ -142,7 +146,7 @@
 
 .cv-end{background:var(--ink);color:#fff;padding-block:clamp(48px,5vw,80px)}
 .cv-end .btn{overflow-wrap:anywhere}
-.cv-end p{margin-top:28px}
+.cv-end p{margin-top:28px}.cv-end .credit{font-size:.85rem;opacity:.65}
 .cv .foot{max-width:none;background:var(--ink);color:#fff}
 
 @media (max-width:640px){
@@ -180,7 +184,7 @@
 @media print{
   @page{size:A4;margin:14mm 16mm}
   .cv{font-size:10pt;line-height:1.45}
-  .cv .nav,.skip,.foot,.cv-awards figure,.confetti,.laurel svg,.won img,.reel,.made-more,.clips,.clip,.shot-big,.talks,.playme{display:none!important}
+  .cv .nav,.skip,.foot,.cv-awards figure,.confetti,.laurel svg,.won img,.reel,.made-more,.clips,.clip,.shot-big,.uni,.credit,.talks,.playme{display:none!important}
   .cv section,.cv-hero{background:none!important;color:#000!important;padding-block:2.5mm!important;min-height:0!important;border:0!important;break-inside:avoid}
   .cv .wrap{padding:0;max-width:none}
   .cv-hero-grid{display:grid;min-height:0;grid-template-columns:1fr 34mm;gap:8mm;align-items:start}
