@@ -17,10 +17,10 @@ Texts are in `index.html`, colours and layout in `css/style.css`, pictures in `a
 
 ## Put it online with GitHub Pages
 
-1. On github.com, create a **public** repository named `YOUR-USERNAME.github.io`.
-2. Push this folder to it (branch `main`).
-3. In the repository: Settings > Pages > Source "Deploy from a branch", branch `main`, folder `/ (root)`.
-4. After a minute or two the site is at `https://YOUR-USERNAME.github.io`.
+The repository is https://github.com/NoBudgetStudios/NoBudgetStudios_Website (branch `main`).
+
+1. In the repository: Settings > Pages > Source "Deploy from a branch", branch `main`, folder `/ (root)`.
+2. After a minute or two the site is at `https://nobudgetstudios.github.io/NoBudgetStudios_Website/`.
 
 If that address is not `https://nobudgetstudios.github.io/NoBudgetStudios_Website/`, replace it in the first lines of `index.html`, `creator.html` and `journey.html` (3 places each). Link previews in Discord and on social media need it.
 
