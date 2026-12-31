@@ -25,11 +25,15 @@
 
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px clamp(32px,5vw,80px);align-items:center;padding-block:clamp(44px,4.6vw,72px)}
 .tale .school{margin-top:12px;font-weight:800}
-.skills h3{font-size:1.15rem;letter-spacing:-.01em;margin:0 0 10px}
-.skills dl{margin:0;font-size:clamp(1.02rem,1.15vw,1.14rem);line-height:1.5}
-.skills dl div{display:grid;grid-template-columns:6.2em minmax(0,1fr);padding-block:5px}
-.skills dt{color:#5c544d}
-.skills dd{margin:0}
+.pair.degree,#papers{align-items:start}
+.tale .tech{margin-top:14px;font-size:.95rem;line-height:1.55;color:#6b625b}
+.papers{list-style:none;margin:0;padding:0}
+.papers li{padding-block:11px}
+.papers li:first-child{padding-top:0}
+.papers li+li{border-top:1px solid #14110f1f}
+.papers a{display:block;width:fit-content;font-weight:700;line-height:1.4;text-decoration:none}
+.papers a:hover,.papers a:focus-visible{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.papers li>span{display:block;font-size:.95rem;color:#6b625b}
 .learn .pair+.pair{border-top:2px solid var(--ink)}
 .made h3+p{font-size:clamp(1.06rem,1.15vw,1.2rem)}
 .learn a,.made-more a{text-decoration-color:var(--red);text-decoration-thickness:2px}
