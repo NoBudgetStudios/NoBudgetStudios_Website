@@ -25,11 +25,11 @@
 
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px clamp(32px,5vw,80px);align-items:center;padding-block:clamp(44px,4.6vw,72px)}
 .tale .school{margin-top:12px;font-weight:800}
-.skills{margin:0}
-.skills div{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px clamp(16px,1.9vw,30px);padding-block:clamp(14px,1.5vw,22px)}
-.skills div+div{border-top:1px solid #14110f33}
-.skills dt{flex:0 0 100%;color:#5c544d;font-weight:600}
-.skills dd{margin:0;font-weight:800;font-size:clamp(1.35rem,2.1vw,2.1rem);letter-spacing:-.025em;line-height:1.25}
+.skills h3{font-size:1.15rem;letter-spacing:-.01em;margin:0 0 10px}
+.skills dl{margin:0;font-size:clamp(1.02rem,1.15vw,1.14rem);line-height:1.5}
+.skills dl div{display:grid;grid-template-columns:6.2em minmax(0,1fr);padding-block:5px}
+.skills dt{color:#5c544d}
+.skills dd{margin:0}
 .learn .pair+.pair{border-top:2px solid var(--ink)}
 .made h3+p{font-size:clamp(1.06rem,1.15vw,1.2rem)}
 .learn a,.made-more a{text-decoration-color:var(--red);text-decoration-thickness:2px}
