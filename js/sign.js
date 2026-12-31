@@ -4,6 +4,7 @@
 (function () {
   const sign = document.getElementById("sign"); if (!sign) return;
   const { Motion, Hero } = window, X0 = 164, Y0 = 668, W = 1640, H = 712; // the units of the original artwork
+  const at = e => { const r = sign.getBoundingClientRect(); return { x: 174 + (e.x - r.left) / r.width * 1579, y: 678 + (e.y - r.top) / r.height * 617 }; }; // screen to artwork
   const PATHS = {"B":"M7.5 7.5H58a17.5 17.5 0 0 1 17.5 17.5V37a17.5 17.5 0 0 1-17.5 17.5a17.5 17.5 0 0 1 17.5 17.5V84a17.5 17.5 0 0 1-17.5 17.5H7.5ZM7.5 54.5H58","D":"M7.5 7.5H58a17.5 17.5 0 0 1 17.5 17.5V84a17.5 17.5 0 0 1-17.5 17.5H7.5Z","E":"M71.5 7.5H7.5V101.5H71.5M7.5 54.5H64","G":"M75.5 28V25a17.5 17.5 0 0 0-17.5-17.5H25a17.5 17.5 0 0 0-17.5 17.5V84a17.5 17.5 0 0 0 17.5 17.5H58a17.5 17.5 0 0 0 17.5-17.5V54.5H47","I":"M11 7.5H72M11 101.5H72M41.5 7.5V101.5","N":"M7.5 101.5V7.5H13L68 50.5M75.5 7.5V101.5","O":"M25 7.5H58a17.5 17.5 0 0 1 17.5 17.5V84a17.5 17.5 0 0 1-17.5 17.5H25a17.5 17.5 0 0 1-17.5-17.5V25a17.5 17.5 0 0 1 17.5-17.5Z","S":"M75.5 27V25a17.5 17.5 0 0 0-17.5-17.5H25a17.5 17.5 0 0 0-17.5 17.5V37a17.5 17.5 0 0 0 17.5 17.5H58a17.5 17.5 0 0 1 17.5 17.5V84a17.5 17.5 0 0 1-17.5 17.5H25a17.5 17.5 0 0 1-17.5-17.5V82","T":"M7.5 7.5H75.5M41.5 7.5V101.5","U":"M7.5 7.5V84a17.5 17.5 0 0 0 17.5 17.5H58a17.5 17.5 0 0 0 17.5-17.5V7.5"};
   const letters = [["NO", 749], ["BUDGET", 904], ["STUDIOS", 1058]].flatMap(([word, y]) =>
     [...word].map((c, i) => ({ path: new Path2D(PATHS[c]), x: 288 + i * 108, y, solid: !i, cut: word === "NO" && i === 1, heat: 0, lit: -1e9 })));
@@ -41,28 +42,28 @@
   const spring = (s, d) => ({ x: 0, v: 0, step(to) { this.v = (this.v + (to - this.x) * s) * d; this.x += this.v; } });
   const rx = spring(.05, .8), ry = spring(.05, .8), lift = spring(.07, .8), roll = spring(.12, .86), tx = spring(.045, .9), ty = spring(.045, .9);
 
-  let mouse = null, over = false, box = null, before = 0;
+  let mouse = null, over = false, before = 0;
   const hero = document.getElementById("hero");
   hero.addEventListener("pointermove", e => { if (e.pointerType !== "touch") { mouse = { x: e.clientX, y: e.clientY }; wake(); } });
   hero.addEventListener("pointerleave", () => { mouse = null; over = false; wake(); });
 
   function frame(now) {
     raf = 0; if (!k) return;
-    const live = Motion.on; box = sign.getBoundingClientRect();
+    const live = Motion.on;
     // The mouse in the units of the artwork
-    const p = mouse && { x: X0 + (mouse.x - box.left) / box.width * W, y: Y0 + (mouse.y - box.top) / box.height * H };
+    const p = mouse && at(mouse);
     over = !!p && p.x > X0 - 40 && p.x < X0 + W + 40 && p.y > Y0 - 40 && p.y < Y0 + H + 40;
 
     /* Light */
     if (color.some((c, i) => Math.abs(c - goal[i]) > 1)) { color = color.map((c, i) => c + (goal[i] - c) * (live ? .14 : 1)); glow = null; }
     if (!glow) makeGlow();
-    const at = (now - wave) / 1100 * 1300 + 150; // a light that runs over the letters when the game changes
+    const front = (now - wave) / 1100 * 1300 + 150; // a light that runs over the letters when the game changes
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, canvas.width, canvas.height);
     let busy = false;
     letters.forEach((l, i) => {
       const cx = l.x + 41, cy = l.y + 54;
       let t = p ? Math.min(1, 1.35 * Math.exp(-((Math.hypot(p.x - cx, p.y - cy) / 105) ** 2))) : 0;
-      if (live) t = Math.max(t, Math.exp(-(((cx + (cy - 900) * .5 - at) / 110) ** 2)));
+      if (live) t = Math.max(t, Math.exp(-(((cx + (cy - 900) * .5 - front) / 110) ** 2)));
       if (t > .55 && l.heat < .12) l.lit = now;
       l.heat += (t - l.heat) * (t > l.heat ? .4 : live ? .035 : .2);
       if (l.heat < .004) l.heat = 0; else busy = true;
@@ -93,7 +94,7 @@
     shade.style.opacity = Math.min(1, lift.x * 1.6).toFixed(3);
     const a = tx.x, b = ty.x;
     cable.setAttribute("d", `M1556 855C1575 833 1592 826 1611 826C${1655 + a * .2} ${828 + b * .2} ${1675 + a * .4} ${882 + b * .5} ${1721 + a * .6} ${883 + b * .7}C${1745 + a * .8} ${882 + b * .9} ${1760 + a} ${866 + b} ${1771 + a} ${849 + b}`);
-    sign.style.setProperty("--x", p ? ((p.x - X0) / W * 100).toFixed(1) + "%" : "30%"); sign.style.setProperty("--y", p ? ((p.y - Y0) / H * 100).toFixed(1) + "%" : "0%");
+    sign.style.setProperty("--x", p ? ((p.x - 174) / 15.79).toFixed(1) + "%" : "30%"); sign.style.setProperty("--y", p ? ((p.y - 678) / 6.17).toFixed(1) + "%" : "0%");
     sign.style.setProperty("--l", over ? 1 : 0);
 
     /* Buttons on the pad: the closer the mouse, the brighter */
@@ -112,7 +113,7 @@
     const next = b.dataset.go === "1", mine = keys.filter(q => (q.el.dataset.key === "prev") !== next);
     let hit = mine;
     if (next) { // light the round button that was pressed, or the first one from the keyboard
-      const x = X0 + (e.clientX - sign.getBoundingClientRect().left) / sign.clientWidth * W, y = Y0 + (e.clientY - sign.getBoundingClientRect().top) / sign.clientHeight * H;
+      const { x, y } = at({ x: e.clientX, y: e.clientY });
       hit = [e.detail ? mine.reduce((m, q) => Math.hypot(q.x - x, q.y - y) < Math.hypot(m.x - x, m.y - y) ? q : m) : mine[0]];
     }
     hit.forEach(q => q.press = 1);
