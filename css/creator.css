@@ -107,13 +107,44 @@
 .made-row a:hover h3{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--red)}
 .made-more{margin-top:28px;font-weight:800}
 
-.cv-awards{background:var(--red);color:#1c0400}
-.cv-awards-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);align-items:center;padding-block:clamp(44px,4.6vw,72px)}
-.cv-awards img{width:100%;border-radius:10px}
-.cv-awards figcaption{margin-top:12px;font-weight:600}
-.cv-awards h2{margin-bottom:26px}
-.cv-awards h3{font-size:clamp(1.6rem,2.3vw,2.4rem);line-height:1.1;margin-bottom:16px}
-
+/* The awards: a dark stage, one spotlight, gold laurels */
+.cv-awards{--gold:#f5c451;position:relative;overflow:hidden;background:radial-gradient(90% 70% at 62% 34%,#4a0d10,#1b0507 75%);color:#fff}
+.cv-awards::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(#14110f00,var(--ink))}
+.cv-awards::before{content:"";position:absolute;inset:0 0 auto;height:90px;z-index:1;background:linear-gradient(var(--ink),#14110f00)}
+.confetti{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.stage{position:relative;display:grid;align-items:center;min-height:clamp(460px,68svh,700px)}
+.stage figure{position:absolute;inset:0 0 0 auto;width:72%;overflow:hidden;-webkit-mask:linear-gradient(90deg,#0000,#000 38%),linear-gradient(#000 72%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 38%),linear-gradient(#000 72%,#0000);mask-composite:intersect}
+.stage img{width:100%;height:100%;object-fit:cover;object-position:50% 34%}
+.stage figure::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 17% 50% at 42.5% 42%,#0000 45%,#12030599 100%)}
+.beam{position:absolute;z-index:1;left:42.5%;top:-6%;width:36%;height:112%;margin-left:-18%;mix-blend-mode:screen;transform-origin:50% 0;filter:blur(9px)}
+.beam::before{content:"";position:absolute;inset:0;background:linear-gradient(#fff2c9a6,#ffe6a640 55%,#ffe6a600 92%);clip-path:polygon(45% 0,55% 0,96% 100%,4% 100%)}
+.stage figcaption{position:absolute;z-index:2;right:var(--pad);bottom:20%;font-size:.95rem;color:#ffffffd9;text-shadow:0 1px 6px #000}
+.stage .wrap{position:relative;z-index:2}
+.speech{max-width:min(35em,42%);padding-block:clamp(56px,6vw,90px)}
+.speech h2{font-size:clamp(2.4rem,4.6vw,4.6rem)}
+.speech .lead{margin:24px 0 30px}
+.cv-awards a{text-decoration-color:var(--gold);text-decoration-thickness:2px}
+.cv-awards .btn-gold{background:var(--gold);color:#241300}
+.cv-awards .btn-gold:hover{background:#ffe09a}
+.laurels{position:relative;z-index:2;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,36px);align-items:center;padding-bottom:clamp(48px,5vw,80px)}
+.laurel{display:grid;justify-items:center;text-align:center}
+.laurel>*{grid-column:1}
+.laurel svg{grid-row:1;width:100%;max-width:360px;overflow:visible;fill:var(--gold)}
+.laurel h3{grid-row:1;align-self:center;max-width:7.2em;font-size:clamp(1.35rem,1.9vw,1.95rem);line-height:1.08;text-wrap:balance}
+.laurel p{margin-top:10px;max-width:19em;color:#ffffffd9;text-wrap:balance}
+.laurels .ticket img{width:100%;border-radius:10px}
+/* Before the lights go on */
+.cv-awards.wait .beam{opacity:0;transform:rotate(38deg)}
+.cv-awards.wait .stage img{filter:brightness(.35)}
+.cv-awards.wait .laurel path{opacity:0;transform:scale(.2)}
+.cv-awards.wait .laurel h3,.cv-awards.wait .laurel p,.cv-awards.wait .ticket{opacity:0;transform:translateY(14px)}
+@media (prefers-reduced-motion:no-preference){
+  .beam{transition:transform 1.5s cubic-bezier(.3,1.25,.5,1),opacity .4s}
+  .stage img{transition:filter 1.2s .5s}
+  .laurel path{transform-box:fill-box;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .25s;transition-delay:calc(var(--n)*.35s + var(--i)*45ms)}
+  .laurel h3,.laurel p,.laurels .ticket{transition:transform .6s,opacity .6s;transition-delay:calc(var(--n)*.35s + .35s)}
+}
+.laurels>*{--n:0}.laurels>:nth-child(2){--n:1}.laurels>:nth-child(3){--n:2}.laurels>:nth-child(4){--n:3}
 
 .cv-end{background:var(--ink);color:#fff;padding-block:clamp(48px,5vw,80px)}
 .cv-end .btn{overflow-wrap:anywhere}
@@ -141,7 +172,15 @@
   .guitar .tale{align-self:end;padding-left:0}
 }
 @media (max-width:900px){
-  .cv-hero-grid,.cv-awards-grid,.pair{grid-template-columns:minmax(0,1fr)}
+  .cv-hero-grid,.pair{grid-template-columns:minmax(0,1fr)}
+  .stage{display:block;min-height:0}
+  .stage figure{position:relative;width:100%;aspect-ratio:1;-webkit-mask:linear-gradient(#000 70%,#0000);mask:linear-gradient(#000 70%,#0000)}
+  .stage img{object-position:34% 50%}
+  .stage figure::after{background:radial-gradient(ellipse 27% 44% at 44% 42%,#0000 45%,#12030599 100%)}
+  .beam{left:44%;width:54%;margin-left:-27%}
+  .stage figcaption{bottom:19%}
+  .speech{max-width:36em;padding-block:14px 40px}
+  .laurels{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}
   .cv-hero-grid{gap:0}
   .cv-photo{width:calc(100% + 2*var(--pad));max-width:none;margin-inline:calc(-1*var(--pad));height:92vw;max-height:620px;min-height:0;object-position:50% 34%}
   .made-row{grid-template-columns:minmax(0,1fr)}
@@ -152,6 +191,9 @@
   .band-photo figcaption{font-size:.9rem;padding:5px 12px 6px}
 }
 @media (max-width:560px){
+  .laurels{gap:28px 14px}
+  .laurel h3{font-size:1.12rem}
+  .laurel p{font-size:.95rem}
   .talks figcaption{font-size:.9rem}
   .clips{grid-template-columns:repeat(2,minmax(0,1fr))}
   .clip.tall{grid-column:1/-1;grid-row:auto}
@@ -162,16 +204,17 @@
 @media print{
   @page{size:A4;margin:14mm 16mm}
   .cv{font-size:10pt;line-height:1.45}
-  .cv .nav,.skip,.court-play,.strings,#strum,#shoot,.score,.foot,.cv-awards figure,.made img,.made-more,.clips,.clip,.band,.shot-big,.talks,.cv-end [href="journey.html"]{display:none!important}
+  .cv .nav,.skip,.court-play,.strings,#strum,#shoot,.score,.foot,.cv-awards figure,.confetti,.laurel svg,.laurels .ticket,#applause,.made img,.made-more,.clips,.clip,.band,.shot-big,.talks,.cv-end [href="journey.html"]{display:none!important}
   .cv section,.cv-hero{background:none!important;color:#000!important;padding-block:2.5mm!important;min-height:0!important;border:0!important;break-inside:avoid}
   .cv .wrap{padding:0;max-width:none}
   .cv-hero-grid{grid-template-columns:1fr 34mm;gap:8mm;align-items:start}
   .cv-photo{width:34mm;height:44mm;min-height:0;margin:0}
-  .cv-intro,.cv-awards-grid{padding-block:0}
+  .cv-intro,.speech{padding-block:0}
+  .stage,.laurels{display:block;min-height:0;padding:0!important}.speech{max-width:none}.laurel{display:block;text-align:left}.laurel h3,.laurel p{max-width:none;color:#000;opacity:1!important}
   .cv h1{font-size:26pt}.cv h2{font-size:14pt;letter-spacing:-.02em;margin:0 0 1mm}.cv h3{font-size:11pt;margin:2mm 0 0}
   .cv p,.cv .lead{font-size:10pt!important}
   .tale{max-width:none}.tale>*+*{margin-top:1.5mm}
   .cv .split{aspect-ratio:auto;border-radius:0;background:none;container-type:normal}.split>section,.split .tale,.guitar .tale{position:static;width:auto;clip-path:none}
-  .pair,.cv-awards-grid{display:block}
+  .pair{display:block}
   .cv-links .btn{all:unset;font-weight:600;margin-right:6mm}
 }

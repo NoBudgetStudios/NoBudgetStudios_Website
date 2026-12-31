@@ -82,6 +82,38 @@
     clips.forEach(v => see.observe(v));
   }
 
+  /* ---------- The awards: the spotlight finds the stage, the laurels grow, confetti falls ---------- */
+  (function () {
+    const hall = $("awards"), cv = $("confetti"), g = cv.getContext("2d"), INK = ["#f5c451", "#ffe7a8", "#ff3b22", "#fff", "#58b7e8"];
+    document.querySelectorAll(".laurel svg").forEach(s => { // two branches of leaves, from the stem up
+      for (const side of [-1, 1]) for (let i = 0; i < 10; i++) for (const out of [1, -1]) {
+        const a = (99 + i * 14) * Math.PI / 180, x = 170 + side * -Math.cos(a) * 138, y = 128 + Math.sin(a) * 118, L = 40 - i * 1.5, turn = Math.atan2(side * Math.sin(a) * 1.17, -Math.cos(a)) * 180 / Math.PI + side * out * 30;
+        const gr = document.createElementNS("http://www.w3.org/2000/svg", "g"), p = document.createElementNS("http://www.w3.org/2000/svg", "path"); gr.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn.toFixed(1)})`);
+        p.setAttribute("d", `M0 0C${-L * .34} ${-L * .3} ${-L * .26} ${-L * .7} 0 ${-L}C${L * .26} ${-L * .7} ${L * .34} ${-L * .3} 0 0Z`); p.style.setProperty("--i", i); gr.append(p); s.append(gr);
+      }
+    });
+    let bits = [], last = 0, raf = 0;
+    function confetti() {
+      if (calm.matches) return; const k = Math.min(devicePixelRatio || 1, 1.5), w = hall.clientWidth, h = hall.clientHeight; cv.width = w * k; cv.height = h * k; g.setTransform(k, 0, 0, k, 0, 0);
+      const top = Math.max(0, -hall.getBoundingClientRect().top), n = w < 700 ? 70 : 150; for (let i = 0; i < n; i++) bits.push({ x: Math.random() * w, y: top - 20 - Math.random() * 420, v: 130 + Math.random() * 130, s: 5 + Math.random() * 6, a: Math.random() * 6, w: 2 + Math.random() * 4, c: INK[i % 5], end: top + innerHeight });
+      if (!raf) { last = performance.now(); raf = requestAnimationFrame(fall); }
+    }
+    function fall(now) {
+      const dt = Math.min(.05, (now - last) / 1000); last = now; g.clearRect(0, 0, cv.width, cv.height);
+      bits = bits.filter(b => b.y < b.end); for (const b of bits) { b.y += b.v * dt; b.a += b.w * dt; b.x += Math.sin(b.a) * 40 * dt; g.globalAlpha = Math.min(1, (b.end - b.y) / 160); g.fillStyle = b.c; g.save(); g.translate(b.x, b.y); g.rotate(b.a); g.scale(1, Math.cos(b.a * 1.7)); g.fillRect(-b.s / 2, -b.s / 2, b.s, b.s * .6); g.restore(); }
+      raf = bits.length ? requestAnimationFrame(fall) : 0;
+    }
+    let ctx = null, until = 0;
+    function clap() { // a hall of people: hundreds of short claps, swelling and dying away
+      ctx = ctx || new AudioContext(); ctx.resume(); if (ctx.currentTime < until) return; const len = 4.6, sr = ctx.sampleRate, buf = ctx.createBuffer(2, sr * len, sr); until = ctx.currentTime + len * .8;
+      for (let c = 0; c < 2; c++) { const d = buf.getChannelData(c); for (let i = 0; i < 620; i++) { const t = Math.pow(Math.random(), 1.25) * (len - .3), at = Math.floor(t * sr), amp = (.12 + Math.random() * .3) * Math.min(1, t * 3 + .25) * Math.pow(1 - t / len, .8), n = Math.floor(sr * (.012 + Math.random() * .02)); for (let k = 0; k < n * 3 && at + k < d.length; k++) d[at + k] += (Math.random() * 2 - 1) * amp * Math.exp(-k / n * 2.2); } }
+      const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), v = ctx.createGain(); s.buffer = buf; f.type = "bandpass"; f.frequency.value = 1300; f.Q.value = .6; v.gain.value = .5; s.connect(f).connect(v).connect(ctx.destination); s.start();
+    }
+    $("applause").addEventListener("click", () => { clap(); confetti(); });
+    if (calm.matches) return;
+    hall.classList.add("wait"); new IntersectionObserver((e, o) => { if (!e[e.length - 1].isIntersecting) return; o.disconnect(); hall.classList.remove("wait"); setTimeout(confetti, 900); }, { rootMargin: "0px 0px -45% 0px" }).observe(hall);
+  })();
+
   /* ---------- Six strings, tuned to an E minor chord ----------
      Each one runs from the nut (off screen on the left) to the bridge. */
   const wires = $("wires"), NOTES = [329.63, 246.94, 196, 164.81, 123.47, 82.41], NUT = -457, END = 1378;

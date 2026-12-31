@@ -46,12 +46,12 @@
   <section class="court" id="basketball" aria-labelledby="basketball-t">
     <svg class="court-play" id="court" viewBox="0 0 1440 860" aria-hidden="true">
       <circle class="spot" cx="800" cy="240" r="250"/>
+      <g id="aim"></g>
+      <g id="ball"><circle r="25"/><path d="M-25 0H25M0-25V25M-18-17Q-4 0-18 17M18-17Q4 0 18 17"/></g>
       <path class="pole" d="M905 150V900M862 180H905"/>
       <path class="board" d="M864 96V262"/>
       <path class="net" id="net" d="M757 228L776 306M843 228L824 306M786 228L812 306M814 228L788 306M765 262H835M773 292H827"/>
       <path class="rim" d="M754 226H862"/>
-      <g id="aim"></g>
-      <g id="ball"><circle r="25"/><path d="M-25 0H25M0-25V25M-18-17Q-4 0-18 17M18-17Q4 0 18 17"/></g>
       <circle class="grab" id="grab" r="78"/>
     </svg>
     <div class="tale">
@@ -113,7 +113,7 @@
       <p>Our university team won first place in Greece in 2017 and went to the World Robot Olympiad in Costa Rica. We came sixteenth in the world.</p>
       <p>I also taught robotics to children and adults.</p>
     </div>
-    <img class="shot-big" src="assets/img/about-robots.webp" width="972" height="647" loading="lazy" alt="Three teammates around a competition field, watching their robot next to a tower of coloured bricks">
+    <img class="shot-big" src="assets/img/about-robots.webp" width="972" height="480" loading="lazy" alt="Three teammates around a competition field, watching their robot next to a tower of coloured bricks">
   </section>
   <section class="pair" id="ar" aria-labelledby="freelance-t">
     <div class="tale">
@@ -150,24 +150,27 @@
 </section>
 
 <section class="cv-awards" id="awards" aria-labelledby="awards-t">
-  <div class="wrap cv-awards-grid">
+  <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+  <div class="stage">
     <figure>
       <img src="assets/img/creator-stage.webp" width="1920" height="1280" loading="lazy" alt="Four people on the Gameathlon main stage. Kostas Klimantakis, second from left, holds a blue trophy">
-      <figcaption>On stage at Gameathlon in Athens. Photo: Gameathlon</figcaption>
+      <span class="beam" aria-hidden="true"></span>
+      <figcaption>Gameathlon, Athens. Photo: Gameathlon</figcaption>
     </figure>
-    <div>
-      <h2 id="awards-t">Then they called my name. Twice.</h2>
-      <p class="lead">At the Hellenic Game Awards 2025, <a href="https://store.steampowered.com/app/4018410/?utm_source=website" target="_blank" rel="noopener">Mechanis Obscura<span class="sr"> on Steam (opens a new tab)</span></a> won Best Game and Audience Choice in the Day Zero category.</p>
-    </div>
-    <figure>
-      <img src="assets/img/award-demo.webp" width="1080" height="979" loading="lazy" alt="Award card: Most Promising Demo, Mechanis Obscura, NoBudget Studios, Greece. Behind the text, a hooded player wears the Mechanis mask">
-      <figcaption>Crit &amp; Cutscene Awards 2026</figcaption>
-    </figure>
-    <div>
-      <h3>Most Promising Demo</h3>
-      <p class="lead">In 2026 the Mechanis Obscura demo also won at the first ever <a href="https://critandcutscene.com" target="_blank" rel="noopener">Crit&nbsp;&amp;&nbsp;Cutscene<span class="sr"> (opens a new tab)</span></a> Awards.</p>
+    <div class="wrap">
+      <div class="speech">
+        <h2 id="awards-t">Then they called my name. Twice.</h2>
+        <p class="lead">I walked on stage with <a href="https://store.steampowered.com/app/4018410/?utm_source=website" target="_blank" rel="noopener">Mechanis Obscura<span class="sr"> on Steam (opens a new tab)</span></a>, a game I made alone, and walked off with two trophies. A third award followed in 2026.</p>
+        <button class="btn btn-gold" type="button" id="applause">Hear the applause</button>
+      </div>
     </div>
   </div>
+  <ul class="laurels wrap">
+    <li class="laurel"><svg viewBox="0 0 340 270" aria-hidden="true"></svg><h3>Grand Prix</h3><p>Day Zero, Hellenic Game Awards 2025</p></li>
+    <li class="laurel"><svg viewBox="0 0 340 270" aria-hidden="true"></svg><h3>Audience Choice</h3><p>Day Zero, Hellenic Game Awards 2025</p></li>
+    <li class="laurel"><svg viewBox="0 0 340 270" aria-hidden="true"></svg><h3>Most Promising Demo</h3><p><a href="https://critandcutscene.com" target="_blank" rel="noopener">Crit&nbsp;&amp;&nbsp;Cutscene<span class="sr"> (opens a new tab)</span></a> Awards 2026</p></li>
+    <li class="ticket"><img src="assets/img/award-demo.webp" width="1080" height="979" loading="lazy" alt="Award card from Crit &amp; Cutscene: Most Promising Demo, Mechanis Obscura, NoBudget Studios, Greece"></li>
+  </ul>
 </section>
 
 <section class="cv-end">

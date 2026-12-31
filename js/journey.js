@@ -45,9 +45,9 @@
   function put(g, m, sx, sy, sz, c, e = 0, k = 0) { const d = moving[g]; if (d.n >= 900) return; write(d.a, d.n++ * F, m, sx, sy, sz, col(c), e, k); }
   function fix(g, x, y, z, sx, sy, sz, c, o = {}) { const a = new Float32Array(F); write(a, 0, M(x, y, z, o.rx, o.ry, o.rz), sx, sy, sz, col(c), o.e || 0, o.k || 0); still[g].push(a); }
   const rod = (p, q, r) => { const d = q.map((v, i) => v - p[i]), l = Math.hypot(...d), y = d.map(v => v / l), h = Math.abs(y[1]) > .95 ? [1, 0, 0] : [0, 1, 0]; let x = [y[1] * h[2] - y[2] * h[1], y[2] * h[0] - y[0] * h[2], y[0] * h[1] - y[1] * h[0]]; const n = Math.hypot(...x); x = x.map(v => v / n); const z = [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]]; return [[...x, ...y, ...z, ...p.map((v, i) => (v + q[i]) / 2)], r, l, r]; };
-  const plats = [], tokens = []; // standing surfaces; skills to pick up
-  const plat = (x0, x1, y, o = {}) => { const p = { x0, x1, y, ...o }; plats.push(p); return p; };
-  const slab = (x, y, w, c, o = {}) => { fix(BOX, x, y / 2 + (o.up || 0) / 2, o.z || 0, w, y - (o.up || 0), o.d || 2.6, c, o); plat(x - w / 2, x + w / 2, y, { solid: !o.up }); };
+  const plats = [], tokens = []; // solid blocks (left, right, top, thick: from the ground up unless given); skills to pick up
+  const plat = (x0, x1, y, o = {}) => { const p = { x0, x1, y, rise: 0, ...o }; plats.push(p); return p; };
+  const slab = (x, y, w, c, o = {}) => { fix(BOX, x, y / 2 + (o.up || 0) / 2, o.z || 0, w, y - (o.up || 0), o.d || 2.6, c, o); plat(x - w / 2, x + w / 2, y, o.up ? { thick: y - o.up } : {}); };
   const FONT = { A: "0111010001111111000110001", B: "1111010001111101000111110", C: "0111110000100001000001111", G: "0111110000101111000101111", I: "1111100100001000010011111", M: "1000111011101011000110001", N: "1000111001101011001110001", O: "0111010001100011000101110", R: "1111010001111101001010001", S: "0111110000011100000111110", T: "1111100100001000010000100", U: "1000110001100011000101110", Y: "1000101010001000010000100", E: "1111110000111101000011111" };
   function word(t, x, y, z, s, c, o = {}) { [...t].forEach((ch, i) => [...FONT[ch]].forEach((b, n) => { if (b === "1") fix(BOX, x + (i * 6 + n % 5) * s, y + (4.5 - Math.floor(n / 5)) * s, z, s * .97, s * .97, s, c, o); })); }
 
@@ -79,16 +79,16 @@
     const brick = (bx, by, bz, w, h, d, c) => { fix(BOX, bx, by + h / 2, bz, w, h, d, c); for (let a = 0; a < w / .6 - .5; a++) for (let b = 0; b < d / .6 - .5; b++) fix(CYL, bx - w / 2 + .3 + a * .6, by + h + .06, bz - d / 2 + .3 + b * .6, .34, .13, .34, c); };
     for (let n = 0; n < 20; n++) { const h = 1 + Math.floor(rnd(n + 40) * 4); for (let r = 0; r < h; r++) brick(x + 1 + n * 1.75, r * .9, -7.4 - rnd(n + r) * .5, 1.8, .9, 1.2, C[Math.floor(rnd(n * 7 + r * 3) * 5)]); }
     word("ROBOTS", x + 5.4, .1, -4.9, .56, "#223247");
-    [[x + 7, 1.2, 0], [x + 9.4, 1.2, 1]].forEach(([bx, h, c], n) => { brick(bx, 0, 0, 1.8, h + n * .9, 1.8, C[c]); plat(bx - .9, bx + .9, h + n * .9 + .1, { solid: true }); });
-    lift = plat(x + 14.4, x + 17.2, 1, { move: true });
-    brick(x + 20.6, 0, 0, 2.4, 3.3, 1.8, C[2]); plat(x + 19.4, x + 21.8, 3.4, { solid: true }); brick(x + 24, 0, 0, 1.8, 1.8, 1.8, C[3]); plat(x + 23.1, x + 24.9, 1.9, { solid: true });
-    token(1, 9.4, 3.4); token(1, 15.8, 5.6); token(1, 20.6, 4.7);
+    [[x + 7, 1.2, 0], [x + 8.8, 1.2, 1]].forEach(([bx, h, c], n) => { brick(bx, 0, 0, 1.8, h + n * .9, 1.8, C[c]); plat(bx - .9, bx + .9, h + n * .9 + .1); });
+    lift = plat(x + 14.4, x + 17.2, 1, { move: true, thick: .4, t: 0 });
+    brick(x + 20.6, 0, 0, 2.4, 3.3, 1.8, C[2]); plat(x + 19.4, x + 21.8, 3.4); brick(x + 24, 0, 0, 1.8, 1.8, 1.8, C[3]); plat(x + 23.1, x + 24.9, 1.9);
+    token(1, 8.8, 3.4); token(1, 15.8, 5.6); token(1, 20.6, 4.7);
   })();
 
   // 3. Artificial Intelligence: cross a neural network, layer by layer
   const net = [], wires = [], steps = [];
   (function () {
-    const x = X(2), H = [.3, 1.1, .5, 1.1]; for (let L = 0; L < 4; L++) { const lx = x + 8 + L * 5, s = plat(lx - 1.35, lx + 1.35, H[L], { node: L }); steps.push({ x: lx, y: H[L], lit: 0, p: s }); const layer = [[lx, H[L] - .15, 0]]; for (let n = 0; n < 4; n++) layer.push([lx + (rnd(L * 9 + n) - .5) * .8, -1 + n * 2.1 + rnd(L + n * 5), -4.2 - rnd(L * 3 + n) * 4]); net.push(layer); }
+    const x = X(2), H = [.3, 1.1, .5, 1.1]; for (let L = 0; L < 4; L++) { const lx = x + 8 + L * 5, s = plat(lx - 1.35, lx + 1.35, H[L], { node: L, thick: .3 }); steps.push({ x: lx, y: H[L], lit: 0, p: s }); const layer = [[lx, H[L] - .15, 0]]; for (let n = 0; n < 4; n++) layer.push([lx + (rnd(L * 9 + n) - .5) * .8, -1 + n * 2.1 + rnd(L + n * 5), -4.2 - rnd(L * 3 + n) * 4]); net.push(layer); }
     for (let L = 0; L < 3; L++) net[L].forEach((a, i) => net[L + 1].forEach((b, j) => { if (!i || !j || rnd(L * 41 + i * 7 + j) > .35) wires.push([a, b, L, rnd(i * 13 + j * 3 + L)]); }));
     word("AI", x + 10.5, 1.2, -13, 1.2, "#6b35ff", { e: .8 }); for (let n = 0; n < 70; n++) fix(BALL, x - 4 + rnd(n) * 44, -5 + rnd(n + 100) * 16, -9 - rnd(n + 200) * 12, .1, .1, .1, n % 3 ? "#8f7bff" : "#ff6bf0", { e: 2.2 });
     token(2, 13, 2.5); token(2, 20.5, 3.1); token(2, 30, 1.2);
@@ -192,7 +192,7 @@ void main(){vec3 c=textureLod(t,u,0.).rgb;vec3 b=max(bl(2.)-.75,0.)*.35+max(bl(3
   function mul4(a, b) { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]; return o; }
 
   /* ---------- Playing ---------- */
-  const me = { x: 1, y: 0, vx: 0, vy: 0, face: 1, yaw: 0, air: false, walk: 0, squash: 0, safe: 1, far: 0 }, input = { l: 0, r: 0, pad: 0 };
+  const me = { x: 1, y: 0, vx: 0, vy: 0, face: 1, yaw: 0, air: false, walk: 0, squash: 0, safe: 1, far: 0, dy: 0 }, input = { l: 0, r: 0, pad: 0 };
   const cam = { x: 3, y: 2.6, px: 0, py: 0, far: 0 }, party = [0, 0, 0, 0, 0, 0], pop = [0, 0, 0, 0, 0, 0], trail = [], sparks = [];
   let time = 0, level = 0, done = false, going = false, goal = null, seen = true, raf = 0, last = 0, flash = 0, ready = false, coyote = 0, wish = 0;
   for (let i = 0; i < 90; i++) trail.push({ x: me.x - i * .12, y: 0 });
@@ -200,22 +200,40 @@ void main(){vec3 c=textureLod(t,u,0.).rgb;vec3 b=max(bl(2.)-.75,0.)*.35+max(bl(3
   function jump() { wish = .14; start(); wake(); }
   function start() { if (!going) { going = true; quest.classList.add("going"); } }
   function gainUpTo(i, quiet) { for (let k = 0; k <= i; k++) if (!party[k]) { party[k] = 1; if (!quiet) { toast(LEVELS[k].gain); chord(392, 523, 659, 784); burst(me.x, me.y + 1, 0, LEVELS[k].accent, 40); } } }
-  function jumpTo(i) { start(); gainUpTo(i - 1, true); if (i > 3) { played = 1; press = 1; } me.x = me.safe = X(i) + 1.6; me.y = 0; me.vx = me.vy = 0; goal = null; cam.x = me.x + 2; trail.forEach((t, k) => { t.x = me.x - k * .12; t.y = 0; }); flash = calmQ.matches ? 0 : .6; canvas.focus({ preventScroll: true }); wake(); }
-  function floorAt(x, from) { let best = -99, hit = null; for (const p of plats) if (x > p.x0 - .18 && x < p.x1 + .18 && p.y <= from + .001 && p.y > best) { best = p.y; hit = p; } return [best, hit]; }
+  function jumpTo(i) { start(); gainUpTo(i - 1, true); if (i > 3) { played = 1; press = 1; } me.x = me.safe = X(i) + 1.6; me.y = me.dy = 0; me.air = me.lock = false; me.on = null; me.vx = me.vy = 0; goal = null; cam.x = me.x + 2; trail.forEach((t, k) => { t.x = me.x - k * .12; t.y = 0; }); flash = calmQ.matches ? 0 : .6; canvas.focus({ preventScroll: true }); wake(); }
+  // Colliders. The body is a box: WIDE to each side of me.x, TALL high. Up to CLIMB is walked up, anything higher is a wall.
+  const WIDE = .3, TALL = 1.75, CLIMB = .62, EDGE = .18;
+  const under = p => p.thick ? p.y - p.thick : p.y > 0 ? 0 : -2;
+  const beside = (p, tol) => me.y < p.y - tol && me.y + TALL > under(p) + .001;
+  function floorAt(x, from) { let best = -99, hit = null; for (const p of plats) if (x > p.x0 - EDGE && x < p.x1 + EDGE && p.y <= from + Math.max(0, p.rise) + .001 && p.y > best) { best = p.y; hit = p; } return [best, hit]; }
+  function walls(ox, dt) { // stop at the side of a block; if already inside one, slide out the short way
+    for (const p of plats) { const l = p.x0 - WIDE, r = p.x1 + WIDE; if (me.x <= l || me.x >= r || !beside(p, me.air ? .02 : CLIMB)) continue;
+      if (me.air && me.vy <= 0 && p.y - me.y < .3 && (ox <= l + .001 || ox >= r - .001)) { me.dy += me.y - p.y; me.y = p.y; me.vy = 0; me.x = ox <= l + .001 ? p.x0 - EDGE + .02 : p.x1 + EDGE - .02; continue; } // a near miss still makes it onto the edge
+      if (ox <= l + .001) { me.x = l; me.vx = Math.min(0, me.vx); } else if (ox >= r - .001) { me.x = r; me.vx = Math.max(0, me.vx); }
+      else { const left = me.x - l < r - me.x; me.x = left ? Math.max(l, Math.min(me.x, ox) - 5 * dt) : Math.min(r, Math.max(me.x, ox) + 5 * dt); me.vx = 0; } }
+  }
+  function moveLift(dt) { // it waits rather than come down on somebody's head
+    const y = 2.35 + Math.sin((lift.t + dt) * .9) * 1.85, old = lift.y, head = me.x > lift.x0 - WIDE && me.x < lift.x1 + WIDE && me.y < old - .3;
+    lift.rise = 0; if (y < old && head && y - lift.thick < me.y + TALL + .05) return; lift.t += dt; lift.y = y; lift.rise = y - old;
+  }
   function step(dt) {
-    time += dt; const calm = calmQ.matches, ly = lift.y; lift.y = 2.35 + Math.sin(time * .9) * 1.85;
+    time += dt; const calm = calmQ.matches; moveLift(dt);
     let dir = me.lock ? 0 : clamp(input.r - input.l + input.pad, -1, 1); if (dir) goal = null; else if (goal !== null) { const d = goal - me.x; if (Math.abs(d) < .15) goal = null; else dir = Math.sign(d); } if (dir) { start(); me.face = dir; }
     me.vx += (dir * 6.3 - me.vx) * (1 - Math.exp(-dt * (me.air ? 6 : 13))); const ox = me.x; me.x = clamp(me.x + me.vx * dt, -3, END);
-    for (const p of plats) if (p.solid && me.y < p.y - .62 && me.x > p.x0 - .3 && me.x < p.x1 + .3) { me.x = ox < (p.x0 + p.x1) / 2 ? p.x0 - .3 : p.x1 + .3; me.vx = 0; }
-    // small steps are climbed, anything higher needs a jump
-    const [top, on] = floorAt(me.x, me.y + (me.air ? .05 : .62)); if (!me.air && on === lift) me.y += lift.y - ly;
-    wish -= dt; coyote = me.air ? coyote - dt : .1; if (wish > 0 && coyote > 0) { me.vy = 9.2; me.air = true; wish = coyote = 0; me.squash = -.25; note(280, .14, "sine", .06); note(420, .12, "sine", .04, .05); }
-    if (me.air) { const py = me.y; me.vy -= 21 * dt; me.y += me.vy * dt; const [t2, h2] = floorAt(me.x, py + .02); if (me.vy <= 0 && h2 && me.y <= t2) { me.y = t2; me.air = false; me.lock = false; me.squash = Math.min(.3, -me.vy * .025); land(h2); me.vy = 0; } }
-    else if (!on || top < me.y - .08 && on !== lift) { if (on && me.y - top < .62) me.y = mix(me.y, top, 1 - Math.exp(-dt * 25)); else { me.air = true; me.vy = 0; } } else { me.y = on === lift ? lift.y : mix(me.y, top, 1 - Math.exp(-dt * 22)); if (on.x || on.node !== undefined) land(on, true); }
+    if (!me.air && me.on === lift) me.y = lift.y;
+    walls(ox, dt);
+    // me.y is always exact; me.dy only smooths what is drawn when a step is walked up or down
+    let [top, on] = floorAt(me.x, me.y + (me.air ? .02 : CLIMB)); wish -= dt; coyote = me.air ? coyote - dt : .1;
+    if (!me.air) { if (on && me.y - top < CLIMB) { me.dy += me.y - top; me.y = top; if (on.x || on.node !== undefined) land(on, true); } else { me.air = true; me.vy = 0; } }
+    if (wish > 0 && coyote > 0) { me.vy = 9.2; me.air = true; wish = coyote = 0; me.squash = -.25; note(280, .14, "sine", .06); note(420, .12, "sine", .04, .05); }
+    if (me.air) { const py = me.y; me.vy = Math.max(-24, me.vy - 21 * dt); me.y += me.vy * dt; on = null;
+      if (me.vy > 0) for (const p of plats) { const u = under(p); if (me.x > p.x0 - WIDE + .01 && me.x < p.x1 + WIDE - .01 && py + TALL <= u + .02 && me.y + TALL > u) { me.y = u - TALL; me.vy = 0; note(150, .06, "square", .02); } }
+      const [t2, h2] = floorAt(me.x, py + .02); if (me.vy <= 0 && h2 && me.y <= t2) { me.y = t2; on = h2; me.air = false; me.lock = false; me.squash = Math.min(.3, -me.vy * .025); land(h2); me.vy = 0; } }
+    me.on = me.air ? null : on; me.dy *= Math.exp(-dt * 20);
     if (!me.air && on && !on.move) { me.safe = on.x1 - on.x0 < 4 ? (on.x0 + on.x1) / 2 : clamp(me.x, on.x0 + 1.5, on.x1 - 1.5); me.safeY = on.y; }
     if (me.y < -7) { me.x = me.safe; me.y = (me.safeY || 0) + 2.4; me.lock = true; me.vy = me.vx = 0; me.air = true; goal = null; flash = calm ? 0 : .12; note(140, .3, "sawtooth", .03); }
     me.walk += Math.abs(me.vx) * dt * 2.1; me.squash *= Math.exp(-dt * 9); me.yaw += ((me.face > 0 ? .5 : Math.PI - .5) - me.yaw) * (1 - Math.exp(-dt * 13));
-    const h = trail[0]; if (Math.abs(me.x - h.x) > .12) { trail.unshift({ x: me.x, y: me.y }); trail.length = 90; }
+    const h = trail[0]; if (Math.abs(me.x - h.x) > .12) { trail.unshift({ x: me.x, y: me.y + me.dy }); trail.length = 90; }
     // skills
     tokens.forEach((t, n) => { if (!t.got && Math.abs(t.x - me.x) < .75 && Math.abs(t.y - me.y - .9) < 1.15) { t.got = true; toast(LEVELS[t.i].skills[n % 3]); note(660, .1); note(990, .25, "triangle", .05, .08); burst(t.x, t.y, 0, LEVELS[t.i].accent); if (t.i === shown) skillText(); if (tokens.every(q => q.got)) setTimeout(() => toast("All 18 skills found"), 2700); } });
     // levels
@@ -244,7 +262,7 @@ void main(){vec3 c=textureLod(t,u,0.).rgb;vec3 b=max(bl(2.)-.75,0.)*.35+max(bl(3
     return at;
   }
   function actors() {
-    const run = clamp(Math.abs(me.vx) / 6), s = me.squash, B = mul(M(me.x, me.y, 0, 0, -me.yaw, 0), [1 + s * .5, 0, 0, 0, 1 - s, 0, 0, 0, 1 + s * .5, 0, 0, 0]);
+    const run = clamp(Math.abs(me.vx) / 6), s = me.squash, B = mul(M(me.x, me.y + me.dy, 0, 0, -me.yaw, 0), [1 + s * .5, 0, 0, 0, 1 - s, 0, 0, 0, 1 + s * .5, 0, 0, 0]);
     const at = person(B, { walk: me.walk, run, air: me.air, shirt: "#ff3b22", skin: "#e8b08c", hair: "#2a1a14", legs: "#28324a", shoes: "#f6f1ea", wave: !going || done && run < .1 });
     if (pop[0] > .02) { const p = pop[0]; put(BOX, at(-.31, .98, 0), .2 * p, .5 * p, .42 * p, "#1f3a34"); put(BOX, at(-.42, 1, 0), .03, .3 * p, .34 * p, "#35ffa0", 1.6); }
     if (pop[5] > .02) put(BOX, at(-.3, .78, 0, -.35 - run * .7 + Math.sin(time * 7) * .06), .05, 1.05 * pop[5], .62, "#ffc21f");
@@ -308,7 +326,7 @@ void main(){vec3 c=textureLod(t,u,0.).rgb;vec3 b=max(bl(2.)-.75,0.)*.35+max(bl(3
     if (real < 200) { slow = real > 26 ? slow + 1 : Math.max(0, slow - .5); if (slow > 30 && qual > .45) { qual *= .82; slow = 0; } }
     const n = Math.max(1, Math.ceil(dt / .017)); for (let i = 0; i < n; i++) step(dt / n); draw(); raf = requestAnimationFrame(frame);
   }
-  const game = window.CreatorGame = { me, frames: 0, jumpTo, info: () => ({ W, H, qual, n: geo.map(g => g.n), level, party: [...party], got: tokens.filter(t => t.got).length, done, played }), input };
+  const game = window.CreatorGame = { me, frames: 0, jumpTo, step, jump, plats, tokens, info: () => ({ W, H, qual, n: geo.map(g => g.n), level, party: [...party], got: tokens.filter(t => t.got).length, done, played }), input };
 
   /* ---------- Controls ---------- */
   const hot = e => seen && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && scrollY < innerHeight * .6;
