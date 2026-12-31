@@ -15,7 +15,7 @@
       const demo = /^\d+$/.test(d) ? `<a class="btn btn-second" href="https://store.steampowered.com/app/${d}/?${from}" target="_blank" rel="noopener">Play the free demo<span class="sr"> (${name}, opens a new tab)</span></a>` : "";
       el.innerHTML = `<a class="btn btn-main" href="https://store.steampowered.com/app/${id}/?${from}" target="_blank" rel="noopener">${STEAM}Wishlist on Steam<span class="sr"> (${name}, opens a new tab)</span></a>${demo}`;
     } else {
-      el.innerHTML = `<a class="btn btn-main" href="#newsletter">Tell me when it's on Steam<span class="sr">: ${name}</span></a><p class="wish-note">In development for Windows. The Steam page isn't open yet.</p>`;
+      el.innerHTML = `<a class="btn btn-main" href="#newsletter">Tell me when it's on Steam<span class="sr">: ${name}</span></a>`;
       el.querySelector("a").addEventListener("click", () => {
         document.querySelectorAll('#newsForm [name="tag"]').forEach(b => b.checked = b.value === key);
         setTimeout(() => $("email").focus({ preventScroll: true }), window.Motion.on ? 700 : 0);
@@ -23,23 +23,17 @@
     }
   });
 
-  document.querySelectorAll("[data-steam]").forEach(el => {
-    const key = el.dataset.steam, id = String(C.steam[key] || "").trim(); if (!/^\d+$/.test(id)) return el.remove();
-    el.innerHTML = `<iframe src="https://store.steampowered.com/widget/${id}/?utm_source=website&utm_campaign=${key}" title="${el.dataset.name} on Steam" loading="lazy" width="646" height="190"></iframe>`;
-  });
-
-  /* ---------- Screenshot rows: previous and next buttons ---------- */
-  document.querySelectorAll(".strip").forEach(row => {
-    const bar = document.createElement("div"), name = row.getAttribute("aria-label"); bar.className = "strip-nav wrap";
-    bar.innerHTML = ["Previous", "Next"].map(t => `<button type="button" aria-label="${t}: ${name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5.500 4.500 12 11 18.500"/></svg></button>`).join(""); row.after(bar);
-    const [back, next] = bar.children, imgs = [...row.children], edge = () => parseFloat(getComputedStyle(row).paddingLeft);
-    const ends = () => { back.disabled = row.scrollLeft < 8; next.disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 8; };
-    const go = d => { // bring the next picture to the left edge of the page grid
-      const at = imgs.map(i => i.offsetLeft - row.offsetLeft - edge()), x = row.scrollLeft, to = d > 0 ? at.find(v => v > x + 12) : at.filter(v => v < x - 12).pop();
-      row.scrollTo({ left: to ?? (d > 0 ? row.scrollWidth : 0), behavior: window.Motion && !window.Motion.on ? "auto" : "smooth" });
-    };
-    back.addEventListener("click", () => go(-1)); next.addEventListener("click", () => go(1));
-    row.addEventListener("scroll", ends, { passive: true }); new ResizeObserver(ends).observe(row); ends();
+  /* ---------- One viewer per game: pick what it shows with the small pictures ---------- */
+  document.querySelectorAll("[data-gallery]").forEach(g => {
+    const panes = [...g.querySelectorAll(".pane")], bar = document.createElement("div"); let shot = 0;
+    bar.className = "thumbs"; bar.setAttribute("role", "group"); bar.setAttribute("aria-label", g.dataset.gallery + ": choose what to see");
+    panes.forEach((p, i) => {
+      const b = document.createElement("button"), label = p.dataset.label; b.type = "button"; b.setAttribute("aria-pressed", !p.hidden);
+      b.innerHTML = `<img src="assets/img/thumb/${p.dataset.thumb}.webp" width="320" height="180" loading="lazy" alt="">` + (label ? `<span>${label === "Film" ? '<i class="play" aria-hidden="true"></i>' : ""}${label}</span>` : `<span class="sr">Screenshot ${++shot}</span>`);
+      b.addEventListener("click", () => { panes.forEach((q, k) => { q.hidden = k !== i; bar.children[k].setAttribute("aria-pressed", k === i); }); if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: b.offsetLeft - bar.offsetLeft - bar.clientWidth / 2 + b.offsetWidth / 2, behavior: window.Motion.on ? "smooth" : "auto" }); });
+      bar.append(b);
+    });
+    g.append(bar);
   });
 
   /* ---------- Newsletter ----------

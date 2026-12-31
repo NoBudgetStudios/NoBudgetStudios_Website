@@ -24,8 +24,7 @@
 <header class="nav" id="nav">
   <a class="nav-mark" href="index.html" aria-label="NoBudgetStudios, home"><svg data-word="NBS" data-stroke="5" viewBox="0 0 84 30" aria-hidden="true"></svg></a>
   <nav aria-label="Main">
-    <a href="index.html#games">Games</a>
-    <a href="index.html#workshop">Workshop</a>
+    <a href="index.html#portfolio">Portfolio</a>
     <a href="creator.html" aria-current="page">AboutMe</a>
     <a class="nav-cta" href="index.html#newsletter">Newsletter</a>
   </nav>
@@ -84,6 +83,17 @@
   </section>
 </div></div>
 
+<section class="band" id="band" aria-labelledby="band-t">
+  <div class="wrap band-grid">
+    <figure class="band-film">
+      <video id="riff" src="assets/video/about-guitar.mp4" poster="assets/img/about-guitar.webp" width="608" height="1080" muted loop playsinline preload="none" aria-label="Kostas playing a riff on the electric guitar"></video>
+      <button class="btn btn-light" type="button" id="riffSound" aria-pressed="false">Play with sound</button>
+    </figure>
+    <h2 id="band-t"><img src="assets/img/about-band-logo.webp" width="960" height="284" loading="lazy" alt="Beyond Structure"></h2>
+    <figure class="band-photo"><img src="assets/img/about-band.webp" width="1360" height="670" loading="lazy" alt="Beyond Structure rehearsing: a singer with raised arms, two guitarists, a bassist and a drummer in a small studio"><figcaption>Rehearsing with Beyond Structure</figcaption></figure>
+  </div>
+</section>
+
 <div class="learn wrap">
   <section class="pair" id="code" aria-labelledby="code-t">
     <div class="tale">
@@ -103,23 +113,29 @@
       <h2 id="robots-t">Robots</h2>
       <p>Our university team won first place in Greece in 2017 and went to the World Robot Olympiad in Costa Rica. We came sixteenth in the world.</p>
       <p>I also taught robotics to children and adults.</p>
+      <img class="proof" src="assets/img/creator-costarica.webp" width="1100" height="914" loading="lazy" alt="Certificate of Excellence, World Robot Olympiad, Costa Rica 2017, awarded to Konstantinos Klimantakis for the Advanced Robotics Challenge">
     </div>
-    <img class="proof" src="assets/img/creator-costarica.webp" width="1100" height="914" loading="lazy" alt="Certificate of Excellence, World Robot Olympiad, Costa Rica 2017, awarded to Konstantinos Klimantakis for the Advanced Robotics Challenge">
+    <img class="shot-big" src="assets/img/about-robots.webp" width="972" height="647" loading="lazy" alt="Three teammates around a competition field, watching their robot next to a tower of coloured bricks">
   </section>
-  <div class="three">
-    <section id="ai" aria-labelledby="ai-t">
-      <h2 id="ai-t">Artificial intelligence</h2>
-      <p>During my master’s I worked on a game that records how people behave while they play, to help detect ADHD. It led to <a href="https://intelligence.csd.auth.gr/publication/serious-game-for-adhd-diagnosis/" target="_blank" rel="noopener">a published paper<span class="sr"> (opens a new tab)</span></a> and planted the seed of <a href="https://store.steampowered.com/app/4018410/?utm_source=website" target="_blank" rel="noopener">Mechanis Obscura<span class="sr"> on Steam (opens a new tab)</span></a>.</p>
-    </section>
-    <section id="teaching" aria-labelledby="teaching-t">
-      <h2 id="teaching-t">Teaching Unity</h2>
-      <p>As a Unity instructor I helped other people make their first game.</p>
-    </section>
-    <section id="freelance" aria-labelledby="freelance-t">
+  <section class="pair" id="ar" aria-labelledby="freelance-t">
+    <div class="tale">
       <h2 id="freelance-t">Freelancing</h2>
       <p>In 2021 I went out on my own, delivering Unity projects for Windows and Android, from games to virtual and augmented reality.</p>
-    </section>
-  </div>
+      <h3 id="ai">Artificial intelligence</h3>
+      <p>During my master’s I worked on a game that records how people behave while they play, to help detect ADHD. It led to <a href="https://intelligence.csd.auth.gr/publication/serious-game-for-adhd-diagnosis/" target="_blank" rel="noopener">a published paper<span class="sr"> (opens a new tab)</span></a> and planted the seed of <a href="https://store.steampowered.com/app/4018410/?utm_source=website" target="_blank" rel="noopener">Mechanis Obscura<span class="sr"> on Steam (opens a new tab)</span></a>.</p>
+    </div>
+    <button type="button" class="clip"><video src="assets/video/about-ar.mp4" poster="assets/img/about-ar.webp" width="664" height="374" muted playsinline preload="none" aria-hidden="true"></video><span>A forest on the carpet, in augmented reality<span class="sr">, play the clip</span></span></button>
+  </section>
+  <section class="pair" id="talks" aria-labelledby="talks-t">
+    <div class="tale">
+      <h2 id="talks-t">Teaching and talks</h2>
+      <p>As a Unity instructor I helped other people make their first game. I also get on stage to talk about making mine.</p>
+    </div>
+    <div class="talks">
+      <figure><img src="assets/img/about-talk.webp" width="1000" height="1200" loading="lazy" alt="Kostas speaking into a microphone in front of a slide with games from 2018 to 2026"><figcaption>The road from first projects to today</figcaption></figure>
+      <figure><img src="assets/img/about-panel.webp" width="797" height="956" loading="lazy" alt="Kostas on a game development panel, wearing a Mechanis Obscura shirt, with the audience in front"><figcaption>On a game dev panel</figcaption></figure>
+    </div>
+  </section>
 </div>
 
 <section class="made" id="games" aria-labelledby="games-t">
@@ -131,7 +147,7 @@
       <a href="index.html#sanctum"><img src="assets/img/sg-battle.webp" loading="lazy" alt="A card battle in Sanctum Ignis"><h3>Sanctum Ignis</h3><p>A card game played by candlelight.</p></a>
       <a href="index.html#nexus"><img src="assets/img/hero-nexus.webp" width="1920" height="804" loading="lazy" alt="The enchanted forest board of Nexus Mortis, with a glowing-eyed tree behind it"><h3>Nexus Mortis</h3><p>A board game that fights back.</p></a>
     </div>
-    <p class="made-more"><a href="index.html#games">See all my games</a></p>
+    <p class="made-more"><a href="index.html#portfolio">See all my games</a></p>
   </div>
 </section>
 

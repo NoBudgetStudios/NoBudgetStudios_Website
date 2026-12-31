@@ -68,13 +68,26 @@
 #wires path{fill:none;stroke:#fff}
 
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px clamp(32px,5vw,80px);align-items:center;padding-block:clamp(44px,4.6vw,72px)}
-#robots{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
-.learn .pair+.pair,.three{border-top:2px solid var(--ink)}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(28px,4vw,64px);padding-block:clamp(44px,4.6vw,72px)}
-.three p,.made h3+p{font-size:clamp(1.06rem,1.15vw,1.2rem)}
-.three h2{font-size:clamp(1.5rem,2vw,1.9rem);line-height:1.1;letter-spacing:-.03em;margin-bottom:12px}
+.learn .pair+.pair{border-top:2px solid var(--ink)}
+.made h3+p{font-size:clamp(1.06rem,1.15vw,1.2rem)}
 .learn a,.made-more a{text-decoration-color:var(--red);text-decoration-thickness:2px}
-.proof{width:100%;border:2px solid var(--ink);border-radius:10px}
+.proof{width:min(62%,250px);border:2px solid var(--ink);border-radius:10px}
+.tale h3{font-size:clamp(1.4rem,1.8vw,1.8rem);line-height:1.15;margin-top:36px}
+.shot-big{width:100%;border-radius:10px}
+.pair>.clip{width:100%}
+.talks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.talks img{width:100%;aspect-ratio:5/6;object-fit:cover;border-radius:10px}
+.talks figcaption{margin-top:10px;font-weight:600}
+/* The band: one tall film beside the logo and the rehearsal, all ending on the same line */
+.band{background:var(--ink);color:#fff;padding-block:clamp(44px,4.6vw,72px)}
+.band-grid{display:grid;grid-template-columns:minmax(0,475fr) minmax(0,1073fr);grid-template-rows:auto auto;gap:12px}
+.band-film{grid-row:1/3;position:relative;border-radius:10px;overflow:hidden;background:#0a0807}
+.band-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band-film .btn{position:absolute;left:16px;bottom:16px}
+.band h2 img{width:100%;border-radius:10px}
+.band-photo{position:relative}
+.band-photo img{width:100%;border-radius:10px}
+.band-photo figcaption{position:absolute;left:0;bottom:0;padding:8px 16px 9px;background:var(--ink);border-radius:0 10px 0 0;font-weight:800}
 .clips{display:grid;grid-template-columns:minmax(0,.633fr) minmax(0,1fr) minmax(0,1fr);gap:12px}
 .clip{position:relative;padding:0;border:0;background:var(--ink);border-radius:10px;overflow:hidden;color:#fff;text-align:left}
 .clip video{width:100%;height:100%;object-fit:cover;aspect-ratio:16/9}
@@ -126,12 +139,18 @@
   .guitar .tale{align-self:end;padding-left:0}
 }
 @media (max-width:900px){
-  .cv-hero-grid,.cv-awards-grid,.pair,#robots,.three{grid-template-columns:minmax(0,1fr)}
+  .cv-hero-grid,.cv-awards-grid,.pair{grid-template-columns:minmax(0,1fr)}
   .cv-hero-grid{gap:0}
   .cv-photo{width:calc(100% + 2*var(--pad));max-width:none;margin-inline:calc(-1*var(--pad));height:92vw;max-height:620px;min-height:0;object-position:50% 34%}
   .made-row{grid-template-columns:minmax(0,1fr)}
 }
+@media (max-width:700px){
+  .band-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .band-film{grid-row:3;aspect-ratio:4/5}
+  .band-photo figcaption{font-size:.9rem;padding:5px 12px 6px}
+}
 @media (max-width:560px){
+  .talks figcaption{font-size:.9rem}
   .clips{grid-template-columns:repeat(2,minmax(0,1fr))}
   .clip.tall{grid-column:1/-1;grid-row:auto}
   .clip.tall video{position:static;aspect-ratio:16/10}
@@ -141,8 +160,8 @@
 @media print{
   @page{size:A4;margin:14mm 16mm}
   .cv{font-size:10pt;line-height:1.45}
-  .cv .nav,.skip,.court-play,.strings,#strum,#shoot,.score,.foot,.cv-awards figure,.made img,.made-more,.clips,.proof,.cv-end [href="journey.html"]{display:none!important}
-  .cv section,.cv-hero,.three{background:none!important;color:#000!important;padding-block:2.5mm!important;min-height:0!important;border:0!important;break-inside:avoid}
+  .cv .nav,.skip,.court-play,.strings,#strum,#shoot,.score,.foot,.cv-awards figure,.made img,.made-more,.clips,.clip,.band,.shot-big,.talks,.proof,.cv-end [href="journey.html"]{display:none!important}
+  .cv section,.cv-hero{background:none!important;color:#000!important;padding-block:2.5mm!important;min-height:0!important;border:0!important;break-inside:avoid}
   .cv .wrap{padding:0;max-width:none}
   .cv-hero-grid{grid-template-columns:1fr 34mm;gap:8mm;align-items:start}
   .cv-photo{width:34mm;height:44mm;min-height:0;margin:0}
@@ -151,6 +170,6 @@
   .cv p,.cv .lead{font-size:10pt!important}
   .tale{max-width:none}.tale>*+*{margin-top:1.5mm}
   .cv .split{aspect-ratio:auto;border-radius:0;background:none;container-type:normal}.split>section,.split .tale,.guitar .tale{position:static;width:auto;clip-path:none}
-  .pair,.three,.cv-awards-grid{display:block}
+  .pair,.cv-awards-grid{display:block}
   .cv-links .btn{all:unset;font-weight:600;margin-right:6mm}
 }

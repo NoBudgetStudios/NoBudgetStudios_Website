@@ -82,6 +82,15 @@
     clips.forEach(v => see.observe(v));
   }
 
+  /* ---------- The riff: plays silently while it is on screen, with sound when asked ---------- */
+  (function () {
+    const v = $("riff"), b = $("riffSound"); let on = false, loud = false;
+    const sync = () => { if (on && (loud || !calm.matches)) v.play().catch(() => {}); else v.pause(); };
+    const set = l => { loud = l; v.muted = !l; b.textContent = l ? "Turn sound off" : "Play with sound"; b.setAttribute("aria-pressed", l); };
+    new IntersectionObserver(e => { on = e[e.length - 1].isIntersecting; if (!on && loud) set(false); sync(); }, { threshold: .15 }).observe(v);
+    b.addEventListener("click", () => { set(!loud); if (loud) v.currentTime = 0; sync(); });
+  })();
+
   /* ---------- Six strings, tuned to an E minor chord ----------
      Each one runs from the nut (off screen on the left) to the bridge. */
   const wires = $("wires"), NOTES = [329.63, 246.94, 196, 164.81, 123.47, 82.41], NUT = -457, END = 1378;
