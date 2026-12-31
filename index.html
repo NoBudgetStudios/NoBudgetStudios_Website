@@ -193,20 +193,25 @@
   <header class="ghead">
     <div class="wrap cols">
       <div class="ghead-name">
-        <h2 id="vox-t">Vox Ultima</h2>
+        <h2 id="vox-t"><img src="assets/logo/vox-ultima.svg" width="919" height="236" alt="Vox Ultima"></h2>
         <p class="tag">It hears you. It says your words back.</p>
       </div>
       <div class="ghead-text">
         <p class="lead">A short horror game set in the Backrooms. The Hollow comes when the lights die, and it hunts by sound. Turn on your microphone, if you dare, and it hunts by yours.</p>
         <div class="acts">
           <div class="wish" data-wish="vox" data-name="Vox Ultima"></div>
+          <button class="btn btn-line" type="button" data-film="vox-trailer" data-title="Vox Ultima trailer"><span class="play" aria-hidden="true"></span>Watch the trailer</button>
+          <small class="flash">Contains flashing lights</small>
         </div>
       </div>
     </div>
   </header>
   <div class="wrap gallery" data-gallery="Vox Ultima">
   <div class="view">
-  <div class="pane walk" data-label="Play" data-thumb="vox-exit" id="walk">
+  <div class="pane stagefilm" data-label="Film" data-thumb="vox-film">
+    <video data-loop muted loop playsinline preload="none" poster="assets/img/vox-film.webp" aria-label="The Hollow walks the yellow offices and stops at a locker to listen"><source src="assets/video/vox-loop.mp4" type="video/mp4"></video>
+  </div>
+  <div class="pane walk" data-label="Play" data-thumb="vox-exit" hidden id="walk">
     <img class="walk-hall" id="walkHall" src="assets/img/vox-exit.webp" width="1600" height="900" loading="lazy" alt="An empty yellow office with one bright open exit door">
     <img class="walk-hollow" src="assets/img/vox-hollow.webp" width="1600" height="900" loading="lazy" alt="">
     <div class="walk-dark" aria-hidden="true"></div>

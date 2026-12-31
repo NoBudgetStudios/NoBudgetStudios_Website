@@ -220,7 +220,8 @@ section{scroll-margin-top:0}
 .walk-tape{display:none;position:absolute;z-index:2;right:var(--in);bottom:var(--in);text-align:right;font:700 clamp(1rem,1.4vw,1.35rem)/1.25 "Courier New",Courier,monospace;text-shadow:2px 0 #ff2a1ab3,-2px 0 #2ad4ffb3}
 .gl .walk-tape{display:block}
 .walk-ui{position:absolute;z-index:2;left:var(--in);right:var(--in)}
-.vox h2{font:700 clamp(2.5rem,4.3vw,4.4rem)/1 "Courier New",Courier,monospace;letter-spacing:-.07em;text-shadow:3px 0 #ff2a1ab3,-3px 0 #2ad4ffb3}
+.vox h2 img{width:clamp(270px,27vw,430px);height:auto;margin-left:-6px}
+.flash{color:#ffffffa6;font-size:.95rem}
 .walk-ui{bottom:var(--in)}
 .walk-ui p{font-weight:600;font-size:clamp(1.05rem,1.5vw,1.3rem);margin-bottom:16px;max-width:46em}
 .walk-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}

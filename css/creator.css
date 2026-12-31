@@ -71,19 +71,20 @@
 .learn .pair+.pair{border-top:2px solid var(--ink)}
 .made h3+p{font-size:clamp(1.06rem,1.15vw,1.2rem)}
 .learn a,.made-more a{text-decoration-color:var(--red);text-decoration-thickness:2px}
-.proof{width:min(62%,250px);border:2px solid var(--ink);border-radius:10px}
 .tale h3{font-size:clamp(1.4rem,1.8vw,1.8rem);line-height:1.15;margin-top:36px}
 .shot-big{width:100%;border-radius:10px}
 .pair>.clip{width:100%}
 .talks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .talks img{width:100%;aspect-ratio:5/6;object-fit:cover;border-radius:10px}
-.talks figcaption{margin-top:10px;font-weight:600}
-/* The band: one tall film beside the logo and the rehearsal, all ending on the same line */
+.talks figcaption{margin-top:12px;line-height:1.45}
+.talks figcaption>*{display:block}
+.talks strong{font-weight:800;font-size:1.12em;margin-bottom:2px}
+.talks a{width:fit-content;margin-top:8px;font-weight:700;text-underline-offset:3px}
+/* The band: one tall photo beside the logo and the rehearsal, all ending on the same line */
 .band{background:var(--ink);color:#fff;padding-block:clamp(44px,4.6vw,72px)}
 .band-grid{display:grid;grid-template-columns:minmax(0,475fr) minmax(0,1073fr);grid-template-rows:auto auto;gap:12px}
 .band-film{grid-row:1/3;position:relative;border-radius:10px;overflow:hidden;background:#0a0807}
-.band-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.band-film .btn{position:absolute;left:16px;bottom:16px}
+.band-film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .band h2 img{width:100%;border-radius:10px}
 .band-photo{position:relative}
 .band-photo img{width:100%;border-radius:10px}
@@ -160,7 +161,7 @@
 @media print{
   @page{size:A4;margin:14mm 16mm}
   .cv{font-size:10pt;line-height:1.45}
-  .cv .nav,.skip,.court-play,.strings,#strum,#shoot,.score,.foot,.cv-awards figure,.made img,.made-more,.clips,.clip,.band,.shot-big,.talks,.proof,.cv-end [href="journey.html"]{display:none!important}
+  .cv .nav,.skip,.court-play,.strings,#strum,#shoot,.score,.foot,.cv-awards figure,.made img,.made-more,.clips,.clip,.band,.shot-big,.talks,.cv-end [href="journey.html"]{display:none!important}
   .cv section,.cv-hero{background:none!important;color:#000!important;padding-block:2.5mm!important;min-height:0!important;border:0!important;break-inside:avoid}
   .cv .wrap{padding:0;max-width:none}
   .cv-hero-grid{grid-template-columns:1fr 34mm;gap:8mm;align-items:start}
