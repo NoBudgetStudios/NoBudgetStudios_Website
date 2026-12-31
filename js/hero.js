@@ -1,4 +1,4 @@
-/* Hero: the stretching wordmark and the scene that changes behind it. */
+/* Hero: the scene that changes behind the studio sign (js/sign.js). */
 (function () {
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const Motion = window.Motion = { on: !calm.matches, subs: [], set(v) { this.on = v; this.subs.forEach(s => s(v)); } };
@@ -6,63 +6,9 @@
   let visible = true;
   new IntersectionObserver(e => { visible = e[0].isIntersecting; if (visible) wake(); }).observe(hero);
 
-  /* ---------- Wordmark: every row has a fixed budget of width ---------- */
-  const mark = document.getElementById("wordmark"), { glyph, NS } = window.Lettering;
-  let rows = [], pointer = null, stretch = 0;
-  function build() {
-    mark.querySelectorAll("svg").forEach(s => s.remove());
-    const W = mark.clientWidth, narrow = W < 700;
-    const words = narrow ? ["NO", "BUDGET", "STUDIOS"] : ["NOBUDGETSTUDIOS"];
-    const H = narrow ? Math.min(W * .2, innerHeight * .105) : Math.min(W * .15, innerHeight * .3);
-    const t = narrow ? H * .17 : Math.min(W * .0125, H * .125), gap = t * .85;
-    rows = words.map(word => {
-      const svg = document.createElementNS(NS, "svg");
-      svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("aria-hidden", "true");
-      svg.style.height = H + "px";
-      // As in the logo: N, B and S are solid, the other letters are outlines (a white stroke with its inside cut away)
-      const el = (n, to, a = {}) => { const o = document.createElementNS(NS, n); for (const k in a) o.setAttribute(k, a[k]); to.append(o); return o; };
-      const line = Math.max(1.6, t * .15), id = "hollow" + word, mask = el("mask", svg, { id, maskUnits: "userSpaceOnUse", x: 0, y: 0, width: W, height: H });
-      el("rect", mask, { width: W, height: H, fill: "#fff" }); const hollow = el("g", svg, { mask: `url(#${id})` });
-      const letters = [...word].map((c, i) => {
-        const solid = word.length < 8 ? !i : i === 0 || i === 2 || i === 8;
-        return { c, k: 1, v: 0, x: 0, line, p: el("path", solid ? svg : hollow, { "stroke-width": t }), in: solid ? null : el("path", mask, { "stroke-width": t - 2 * line, class: "in" }) };
-      });
-      mark.append(svg);
-      const free = W - letters.length * t - gap * (letters.length - 1);
-      return { svg, letters, W, H, t, gap, free };
-    });
-    draw(0, true);
-  }
-  function draw(time, settle) {
-    for (const r of rows) {
-      const box = pointer && r.svg.getBoundingClientRect();
-      const reach = r.W * .09;
-      const near = box && pointer.y > box.top - 180;
-      r.letters.forEach((l, i) => {
-        if (l.c === "I") return;
-        const own = l.c === "N" ? 1.25 : l.c === "T" ? .85 : 1; let goal = own;
-        const mid = l.x + l.k / sum(r) * r.free / 2;
-        if (near) goal += 2.1 * Math.exp(-(((pointer.x - box.left - mid) / reach) ** 2));
-        else if (Motion.on) goal += .75 * Math.max(0, Math.sin(time / 1500 - i * .42)) ** 3;
-        if (settle) { l.k = Motion.on ? goal : own; return; }
-        l.v = (l.v + (goal - l.k) * .035) * .82; l.k += l.v;
-      });
-      const total = sum(r); let x = r.t / 2;
-      for (const l of r.letters) {
-        const w = l.c === "I" ? 0 : l.k / total * r.free;
-        l.x = x;
-        l.p.setAttribute("d", glyph(l.c, w, r.H - r.t, r.t));
-        const at = `translate(${x.toFixed(2)} ${(r.t / 2).toFixed(2)})`; l.p.setAttribute("transform", at);
-        if (l.in) { l.in.setAttribute("d", glyph(l.c, w, r.H - r.t, r.t, l.line)); l.in.setAttribute("transform", at); }
-        x += w + r.t + r.gap;
-      }
-    }
-  }
-  const sum = r => r.letters.reduce((a, l) => a + (l.c === "I" ? 0 : l.k), 0);
+  let pointer = null;
   hero.addEventListener("pointermove", e => { if (e.pointerType !== "touch" && Motion.on) { pointer = { x: e.clientX, y: e.clientY }; wake(); } });
   hero.addEventListener("pointerleave", () => pointer = null);
-  let lastW = 0;
-  new ResizeObserver(() => { if (mark.clientWidth !== lastW) { lastW = mark.clientWidth; build(); } }).observe(mark);
 
   /* ---------- Scenes: WebGL stretch, with a plain cross-fade as fallback ---------- */
   const imgs = [...hero.querySelectorAll(".hero-scene img")], links = [...hero.querySelectorAll(".hero-games a")];
@@ -75,8 +21,10 @@
     prev = cur; cur = i; start = since = performance.now();
     imgs.forEach((m, n) => m.classList.toggle("on", n === i));
     links.forEach((a, n) => a.classList.toggle("on", n === i));
+    Hero.onScene.forEach(f => f(imgs[i].dataset.scene));
     wake();
   }
+  const Hero = window.Hero = { onScene: [], step(d) { go((cur + d + imgs.length) % imgs.length); } };
   links.forEach((a, i) => {
     a.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") { hold = true; go(i); } });
     a.addEventListener("focus", () => { hold = true; go(i); });
@@ -143,7 +91,7 @@
     raf = 0;
     if (Motion.on && !hold && now - since > STAY) go((cur + 1) % imgs.length);
     links[cur].style.setProperty("--p", Motion.on && !hold ? Math.min(1, (now - since) / STAY) : 1);
-    draw(now, !Motion.on); scene(now);
+    scene(now);
     if (visible && Motion.on) wake();
   }
   initGL();
@@ -155,5 +103,5 @@
   btn.addEventListener("click", () => Motion.set(!Motion.on));
   calm.addEventListener("change", () => Motion.set(!calm.matches));
   label(Motion.on);
-  build(); wake();
+  wake();
 })();

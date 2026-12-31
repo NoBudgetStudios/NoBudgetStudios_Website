@@ -25,7 +25,7 @@ h1,h2,h3,h4{line-height:1.05;text-wrap:balance}
 .skip:focus{top:16px}
 .lead{font-size:clamp(1.15rem,1.55vw,1.5rem);line-height:1.5;max-width:36em;text-wrap:pretty}
 svg[data-word=QUIVER]{overflow:visible}
-svg[data-word] path,.wordmark path{fill:none;stroke:currentColor;stroke-linejoin:miter;stroke-miterlimit:3}
+svg[data-word] path{fill:none;stroke:currentColor;stroke-linejoin:miter;stroke-miterlimit:3}
 section{scroll-margin-top:0}
 
 /* Buttons */
@@ -63,18 +63,28 @@ section{scroll-margin-top:0}
 .hero-scene canvas{opacity:0}
 .hero-scene canvas.on{opacity:1}
 .hero-scene::after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(#0000,#14110fa8 52%,#14110fe6 80%,#14110f)}
-.hero-foot{position:relative;width:100%;padding:0 var(--pad) clamp(20px,3vw,44px)}
-.hero-row{display:flex;flex-direction:column;align-items:flex-start;gap:18px;margin-bottom:clamp(20px,3vw,40px)}
-.hero-line{font-size:clamp(1.2rem,1.9vw,1.8rem);line-height:1.35;font-weight:600;max-width:26em;text-wrap:balance}
-.hero-games{display:flex;gap:clamp(12px,2.2vw,36px)}
+.hero-foot{position:relative;width:100%;padding:0 var(--pad) clamp(24px,3.4vw,52px);display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(32px,5vw,88px);align-items:center}
+.hero-row{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.hero-line{font-size:clamp(1.2rem,1.9vw,1.8rem);line-height:1.35;font-weight:600;max-width:26em;text-wrap:balance;text-shadow:0 1px 16px #000a}
+.hero-games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,2.4vw,40px);width:100%;max-width:34em}
 .hero-games a{position:relative;padding:12px 0;font-weight:600;text-decoration:none;white-space:nowrap;opacity:.78;transition:opacity .2s}
 .hero-games a::before,.hero-games a::after{content:"";position:absolute;left:0;bottom:4px;height:3px;width:100%;background:#ffffff4d}
 .hero-games a::after{background:#fff;transform:scaleX(0);transform-origin:left}
 .hero-games a.on,.hero-games a:hover{opacity:1}
 .hero-games a.on::after{transform:scaleX(var(--p,1))}
-.wordmark{position:relative}
-.wordmark .in{stroke:#000}
-.wordmark svg{width:100%;overflow:hidden}
+.sign{position:relative;perspective:1100px;aspect-ratio:1640/712;--x:30%;--y:0%;--l:0}
+.sign-tilt,.sign-pad{position:absolute;inset:0;transform-style:preserve-3d}
+.sign-tilt{will-change:transform}
+.sign-tilt>img,.sign canvas,.sign svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sign-light{position:absolute;left:.6%;top:1.4%;width:96.3%;height:86.7%;background:radial-gradient(38% 75% at var(--x) var(--y),#ffffff1f,#fff0);opacity:var(--l);transition:opacity .5s;pointer-events:none}
+.sign-shade{fill:#000;filter:blur(9px);opacity:0;clip-path:inset(-10% -10% -10% 61.9%)}
+.sign-pad{transform-origin:59.6% 38%;will-change:transform}
+.sign-cable{fill:none;stroke:#fff;stroke-width:47;stroke-linecap:round}
+.sign [data-key]{fill:#0b0908;transform-box:fill-box;transform-origin:center}
+.sign-cross{stroke:#0b0908;stroke-width:5;stroke-linejoin:round}
+.sign button{position:absolute;padding:0;border:0;background:none;cursor:pointer;border-radius:50%}
+.sign [data-go="-1"]{left:65.5%;top:16%;width:15%;height:25%}
+.sign [data-go="1"]{left:78.5%;top:41%;width:15%;height:31%}
 .motion{position:absolute;z-index:21;left:calc(var(--pad) - 12px);top:16px;background:none;border:0;padding:10px 12px;font-weight:600;border-radius:8px}
 .motion:hover{background:#ffffff26;opacity:1}
 
@@ -319,7 +329,6 @@ section{scroll-margin-top:0}
 .still *,.still *::before,.still *::after{animation:none!important;transition-duration:.01ms!important}
 
 @media (min-width:861px) and (max-width:1560px){.acts{gap:10px}.acts .btn{padding-inline:clamp(12px,1.25vw,20px);font-size:clamp(.92rem,1.1vw,1.0625rem);gap:8px;white-space:nowrap}}
-@media (max-width:1020px){.hero-games{flex-wrap:wrap;gap:0 24px}}
 @media (max-width:1000px){
   .game{--view:clamp(400px,56vw,560px)}
   .gallery{grid-template-columns:minmax(0,1fr)}
@@ -340,10 +349,10 @@ section{scroll-margin-top:0}
   .filmhead,.stagefilm,.arena-film{aspect-ratio:4/3}
   .cards .pane{aspect-ratio:16/9}
   .table{padding:16px}
-  .hero-games{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;width:100%}
+  .hero-foot{grid-template-columns:minmax(0,1fr);gap:22px}
+  .sign{max-width:460px;width:100%}
   .hero-scene::after{inset:14% 0 0;background:linear-gradient(#0000,#14110f99 20%,#14110fb8 45%,#14110fe6 72%,#14110f)}
   .hero-scene [data-scene=cards]{object-position:71% 50%}
-  .wordmark svg+svg{margin-top:9px}
   .motion{top:auto;top:66px}
   .nav{padding-block:10px}
   .nav-mark{width:42px}

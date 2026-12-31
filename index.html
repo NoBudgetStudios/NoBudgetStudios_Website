@@ -50,6 +50,20 @@
   </div>
   <button class="motion" id="motion" type="button" aria-pressed="false">Pause motion</button>
   <div class="hero-foot">
+    <div class="sign" id="sign">
+      <h1 class="sr">NoBudgetStudios</h1>
+      <div class="sign-tilt">
+        <img src="assets/logo/nbs-sign.svg" width="1640" height="712" alt="">
+        <canvas aria-hidden="true"></canvas>
+        <div class="sign-light" aria-hidden="true"></div>
+        <svg class="sign-shade" viewBox="164 668 1640 712" aria-hidden="true"><path d="M1154 824L1235 764C1310 708 1420 708 1500 773C1515 786 1530 802 1552 825L1585 859L1648 922C1725 998 1727 1110 1665 1193L1565 1326C1532 1370 1478 1382 1430 1357C1380 1331 1355 1281 1373 1223L1400 1143Q1401 1138 1397 1134L1293 1031Q1289 1027 1284 1029L1205 1055C1185 1062 1170 1062 1154 1060Z"/></svg>
+        <div class="sign-pad">
+          <svg viewBox="164 668 1640 712" aria-hidden="true"><path class="sign-cable" d="M1556 855C1575 833 1592 826 1611 826C1655 828 1675 882 1721 883C1745 882 1760 866 1771 849"/><path fill="#fff" d="M1154 824L1235 764C1310 708 1420 708 1500 773C1515 786 1530 802 1552 825L1585 859L1648 922C1725 998 1727 1110 1665 1193L1565 1326C1532 1370 1478 1382 1430 1357C1380 1331 1355 1281 1373 1223L1400 1143Q1401 1138 1397 1134L1293 1031Q1289 1027 1284 1029L1205 1055C1185 1062 1170 1062 1154 1060Z"/><path class="sign-cross" data-key="prev" data-x="1361" data-y="868" d="M1328 803L1361 835L1394 802L1427 835L1394 868L1427 901L1394 934L1361 901L1328 934L1295 901L1328 868L1295 835Z"/><circle data-key="next" data-x="1516" data-y="1023" cx="1516" cy="1023" r="31"/><circle data-key="next" data-x="1605" data-y="1023" cx="1605" cy="1023" r="31"/><circle data-key="next" data-x="1516" data-y="1111" cx="1516" cy="1111" r="31"/><circle data-key="next" data-x="1605" data-y="1111" cx="1605" cy="1111" r="31"/></svg>
+          <button type="button" data-go="-1" aria-label="Previous game"></button>
+          <button type="button" data-go="1" aria-label="Next game"></button>
+        </div>
+      </div>
+    </div>
     <div class="hero-row">
       <p class="hero-line">We make games about locked rooms under the city, monsters that hear you breathe, an angry sun, cards that hit back and a&nbsp;million bubbles.</p>
       <div class="hero-games" id="games-nav">
@@ -63,7 +77,6 @@
         <a href="#convergence" data-scene="convergence">Convergence</a>
       </div>
     </div>
-    <h1 class="wordmark" id="wordmark"><span class="sr">NoBudgetStudios</span></h1>
   </div>
 </section>
 
@@ -89,8 +102,8 @@
   </header>
   <div class="wrap gallery" data-gallery="Mechanis Obscura">
   <div class="view">
-  <div class="pane filmhead" data-label="Film" data-thumb="mo-gears">
-    <video data-loop muted loop playsinline preload="none" poster="assets/img/mo-gears.webp" aria-hidden="true"><source src="assets/video/mechanis-loop.mp4" type="video/mp4"></video>
+  <div class="pane filmhead" data-label="Film" data-thumb="mo-keyart">
+    <video data-loop muted loop playsinline preload="none" poster="assets/img/mo-keyart.webp" aria-hidden="true"><source src="assets/video/mechanis-loop.mp4" type="video/mp4"></video>
   </div>
   <div class="pane lock" data-label="Play" data-thumb="play-lock" hidden id="lock">
     <div class="lock-dial">
@@ -103,11 +116,13 @@
       <button class="btn btn-light" type="button" id="lockReset" hidden>Lock it again</button>
     </div>
   </div>
-    <img class="pane shot" data-thumb="mo-keypad" hidden src="assets/img/mo-keypad.webp" width="1280" height="720" loading="lazy" alt="Gameplay: trying a four-digit combination on a lock">
-    <img class="pane shot" data-thumb="mo-command" hidden src="assets/img/mo-command.webp" width="1280" height="720" loading="lazy" alt="Two panels of gears under the words: I command, and I obey">
-    <img class="pane shot" data-thumb="mo-board" hidden src="assets/img/mo-board.webp" width="1600" height="900" loading="lazy" alt="A study with a blackboard that says: what's behind it might be ahead of you">
-    <img class="pane shot" data-thumb="mo-wire" hidden src="assets/img/mo-wire.webp" width="1600" height="900" loading="lazy" alt="A dark maze of fences and barbed wire with red lights">
-    <img class="pane shot" data-thumb="mo-hall" hidden src="assets/img/mo-hall.webp" width="1600" height="900" loading="lazy" alt="A long wood-panelled hall with stained glass and iron bars">
+    <img class="pane shot" data-thumb="mo-library" hidden src="assets/img/mo-library.webp" width="1600" height="900" loading="lazy" alt="The wood-panelled library, with a red glowing gear in the foreground">
+    <img class="pane shot" data-thumb="mo-catwalk" hidden src="assets/img/mo-catwalk.webp" width="1600" height="900" loading="lazy" alt="A catwalk between giant gears, lit by lanterns">
+    <img class="pane shot" data-thumb="mo-keypad" hidden src="assets/img/mo-keypad.webp" width="1600" height="900" loading="lazy" alt="Gameplay: trying a four-digit combination on a lock">
+    <img class="pane shot" data-thumb="mo-command" hidden src="assets/img/mo-command.webp" width="1600" height="900" loading="lazy" alt="Two panels of gears under the words: I command, and I obey">
+    <img class="pane shot" data-thumb="mo-study" hidden src="assets/img/mo-study.webp" width="1600" height="900" loading="lazy" alt="A barred study with a green lamp, a telephone and a blackboard full of clues">
+    <img class="pane shot" data-thumb="mo-cages" hidden src="assets/img/mo-cages.webp" width="1600" height="900" loading="lazy" alt="A dark maze of cages with red lights on the floor">
+    <img class="pane shot" data-thumb="mo-radio" hidden src="assets/img/mo-radio.webp" width="1600" height="900" loading="lazy" alt="Gameplay: tuning an old radio">
   </div>
   </div>
 </section>
@@ -424,6 +439,7 @@
 <script src="js/config.js"></script>
 <script src="js/lettering.js"></script>
 <script src="js/hero.js"></script>
+<script src="js/sign.js"></script>
 <script src="js/scenes.js"></script>
 <script src="js/games.js"></script>
 <script src="js/site.js"></script>
