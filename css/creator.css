@@ -23,24 +23,40 @@
 .tale p{font-size:clamp(1.1rem,1.3vw,1.28rem);text-wrap:pretty}
 
 
-/* Basketball and guitar: text on the left, something to watch or play on the right */
-.scene{position:relative;overflow:hidden;min-height:clamp(400px,34vw,520px);display:flex;align-items:center}
-.scene .wrap{position:relative;padding-block:48px;pointer-events:none}
-.scene .tale{max-width:min(27em,36%);pointer-events:auto}
-.court{background:#dc8142;color:#1f0d02}
-.court-lines{position:absolute;right:max(var(--pad),calc(50vw - 720px + var(--pad)));top:6%;height:88%;width:auto;fill:none;stroke:#fff3e2;stroke-width:9}
-.court .paint{fill:#b9501f;stroke:none}
-.court .hoop{stroke:#1f0d02}
-.court .shot{stroke:#1f0d02;stroke-width:7;stroke-dasharray:1;stroke-dashoffset:0}
-.court .ball{fill:#1f0d02;stroke:#fff3e2;stroke-width:6;offset-path:path("M470 1130C560 640 980 480 1242 750");offset-distance:100%}
-.court-lines.wait .shot{stroke-dashoffset:1}
-.court-lines.wait .ball{offset-distance:0%}
-.court-lines.go .shot{transition:stroke-dashoffset 1.5s cubic-bezier(.35,.1,.6,1)}
-.court-lines.go .ball{transition:offset-distance 1.5s cubic-bezier(.35,.1,.6,1)}
+/* Basketball and guitar share one rectangle, split from corner to corner */
+.split-wrap{padding-block:clamp(44px,4.6vw,72px)}
+.cv .split{display:block;position:relative;max-width:1500px;margin:0 auto;padding:0;aspect-ratio:1440/860;border-radius:16px;overflow:hidden;container-type:inline-size;background:#dc8142}
+.split>section{position:absolute;inset:0}
+.split .tale{position:absolute;width:27.5%}
+.split .tale p{font-size:clamp(1rem,1.42cqw,1.28rem);line-height:1.45}
+.split .tale>*+*{margin-top:clamp(10px,1.15cqw,18px)}
+.split h2{font-size:clamp(2rem,3.7cqw,3.5rem)}
+.court{color:#1f0d02}
+.court .tale{left:4.2%;top:6.5%}
+.court .score{font-weight:800;min-height:2.9em}
+.btn-dark{background:#1f0d02;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
+.btn-dark:hover{background:#472008}
+.btn-dark:active{background:#fff3e2;color:#1f0d02}
+.court-play,.strings{position:absolute;inset:0;width:100%;height:100%}
+.court-play{touch-action:pan-y;overflow:visible}
+.court-play path{fill:none;stroke-linecap:round}
+.court-play .spot{fill:#c9692f}
+.court-play .pole{stroke:#1f0d02;stroke-width:14}
+.court-play .board{stroke:#fff3e2;stroke-width:12}
+.court-play .rim{stroke:#1f0d02;stroke-width:9}
+.court-play .net{stroke:#fff3e2;stroke-width:4;transform-origin:800px 228px}
+.court-play .net.swish{animation:swish .5s}
+@keyframes swish{25%{transform:scale(.8,1.35)}55%{transform:scale(1.08,.86)}}
+#ball circle{fill:#8f2f0c;stroke:#1f0d02;stroke-width:4}
+#ball path{stroke:#1f0d02;stroke-width:3.5}
+#aim circle{fill:#1f0d02}
+.grab{fill:#0000;cursor:grab;touch-action:none}
+.grab.held{cursor:grabbing}
 
-
-.guitar{background:var(--ink);color:#fff}
-.strings{position:absolute;right:0;top:5%;width:58%;height:90%;cursor:pointer;touch-action:pan-y;-webkit-mask:linear-gradient(90deg,#0000,#000 14%);mask:linear-gradient(90deg,#0000,#000 14%)}
+.guitar{background:var(--ink);color:#fff;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.guitar .tale{right:3.2%;bottom:5%;width:27.5%}
+.strings{cursor:pointer;touch-action:pan-y}
+.strings .nut{stroke:#f3e8d8;stroke-width:14}
 .strings .body{fill:#d6301c}
 .strings .guard{fill:#f3e8d8}
 .strings .neck{fill:#5a3420}
@@ -87,15 +103,30 @@
 .cv-end p{margin-top:28px}
 .cv .foot{max-width:none;background:var(--ink);color:#fff}
 
+@media (max-width:1180px){
+  .cv .split{aspect-ratio:auto;--cut:24cqw}
+  .split>section{position:relative;inset:auto}
+  .split .tale,.guitar .tale{position:relative;inset:auto;width:auto;max-width:36em;padding:clamp(24px,6cqw,48px)}
+  .split .tale p{font-size:1.1rem}
+  .court{display:flex;flex-direction:column-reverse}
+  .court .tale{padding-bottom:0}
+  .court .score{min-height:0}
+  .court-play,.strings{position:static;display:block;height:auto}
+  .court-play{aspect-ratio:600/480}
+  .strings{aspect-ratio:800/590}
+  .guitar{margin-top:calc(-1*var(--cut));clip-path:polygon(0 24cqw,100% 0,100% 100%,0 100%)}
+  .guitar .tale{padding-top:12px}
+}
+@media (min-width:860px) and (max-width:1180px){
+  .court,.guitar{display:grid;grid-template-columns:2fr 3fr;align-items:center}
+  .court .tale{order:-1;align-self:start;padding-right:0}
+  .guitar{grid-template-columns:3fr 2fr}
+  .guitar .tale{align-self:end;padding-left:0}
+}
 @media (max-width:900px){
   .cv-hero-grid,.cv-awards-grid,.pair,.three{grid-template-columns:minmax(0,1fr)}
   .cv-hero-grid{gap:0}
   .cv-photo{width:calc(100% + 2*var(--pad));max-width:none;margin-inline:calc(-1*var(--pad));height:92vw;max-height:620px;min-height:0;object-position:50% 34%}
-  .scene{display:flex;flex-direction:column-reverse;align-items:stretch;min-height:0}
-  .scene .tale{max-width:36em}
-  .scene .wrap{padding-block:36px 28px}
-  .court-lines{position:static;height:auto;width:min(62vw,340px);margin:0 auto 32px}
-  .strings{position:static;width:100%;height:clamp(240px,58vw,420px);margin-bottom:36px;-webkit-mask:none;mask:none}
   .made-row{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:560px){
@@ -108,15 +139,16 @@
 @media print{
   @page{size:A4;margin:14mm 16mm}
   .cv{font-size:10pt;line-height:1.45}
-  .cv .nav,.skip,.court-lines,.strings,#strum,#strum+p,.foot,.cv-awards figure,.made img,.made-more,.clips,.proof,.cv-end [href="journey.html"]{display:none!important}
+  .cv .nav,.skip,.court-play,.strings,#strum,#shoot,.score,.foot,.cv-awards figure,.made img,.made-more,.clips,.proof,.cv-end [href="journey.html"]{display:none!important}
   .cv section,.cv-hero,.three{background:none!important;color:#000!important;padding-block:2.5mm!important;min-height:0!important;border:0!important;break-inside:avoid}
-  .cv .wrap,.scene .wrap{padding:0;max-width:none}
+  .cv .wrap{padding:0;max-width:none}
   .cv-hero-grid{grid-template-columns:1fr 34mm;gap:8mm;align-items:start}
   .cv-photo{width:34mm;height:44mm;min-height:0;margin:0}
   .cv-intro,.cv-awards-grid{padding-block:0}
   .cv h1{font-size:26pt}.cv h2{font-size:14pt;letter-spacing:-.02em;margin:0 0 1mm}.cv h3{font-size:11pt;margin:2mm 0 0}
   .cv p,.cv .lead{font-size:10pt!important}
-  .tale,.scene .tale{max-width:none}.tale>*+*{margin-top:1.5mm}
-  .scene,.pair,.three,.cv-awards-grid{display:block}
+  .tale{max-width:none}.tale>*+*{margin-top:1.5mm}
+  .cv .split{aspect-ratio:auto;border-radius:0;background:none;container-type:normal}.split>section,.split .tale,.guitar .tale{position:static;width:auto;clip-path:none}
+  .pair,.three,.cv-awards-grid{display:block}
   .cv-links .btn{all:unset;font-weight:600;margin-right:6mm}
 }

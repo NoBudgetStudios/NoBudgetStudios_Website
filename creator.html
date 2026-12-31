@@ -43,40 +43,46 @@
   </div>
 </section>
 
-<section class="scene court" id="basketball" aria-labelledby="basketball-t">
-  <svg class="court-lines" id="court" viewBox="0 0 1400 1500" aria-hidden="true">
-    <rect class="paint" x="820" y="505" width="580" height="490"/>
-    <path d="M6 6H1394V1494H6ZM0 570A180 180 0 0 1 0 930M1400 505H820V995H1400M820 570A180 180 0 0 0 820 930M1400 90H1101A675 675 0 0 0 1101 1410H1400M1280 660V840M1280 750H1266"/>
-    <circle class="hoop" cx="1242" cy="750" r="26"/>
-    <path class="shot" pathLength="1" d="M470 1130C560 640 980 480 1242 750"/>
-    <circle class="ball" r="30"/>
-  </svg>
-  <div class="wrap"><div class="tale">
-    <h2 id="basketball-t">Basketball</h2>
-    <p>I played for A.E. Kozanis from the age of seven until I was eighteen. It taught me discipline and teamwork.</p>
-  </div></div>
-</section>
-
-<section class="scene guitar" id="guitar" aria-labelledby="guitar-t">
-  <svg class="strings" id="strings" viewBox="0 -96 1600 822" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">
-    <path class="body" d="M772 196C772 120 742 84 686 74C628 64 610 22 648 -8C730 -70 850 -92 960 -62C1050 -36 1090 22 1190 22C1300 22 1370 -90 1520 -90H1900V720H1540C1390 720 1320 600 1200 600C1080 600 1010 700 850 700C700 700 560 640 520 580C490 530 540 496 600 508C700 526 772 500 772 424Z"/>
-    <path class="guard" d="M866 188V60C866 20 900 0 950 10C1030 28 1080 78 1180 78C1270 78 1330 40 1390 44C1450 50 1470 110 1436 150C1410 180 1330 176 1312 206V432H866Z"/>
-    <path class="neck" d="M-900 233L866 188V432L-900 387Z"/>
-    <path class="frets" d="M-355 219V401M-259 217V403M-168 214V406M-82 212V408M-1 210V410M75 208V412M147 206V414M215 204V416M280 203V417M340 201V419M397 200V420M452 198V422M502 197V423M551 196V424M596 195V425M639 194V426M679 193V427M718 192V428M754 191V429M788 190V430M820 189V431M850 188V432"/>
-    <g class="dots"><circle cx="-213" cy="310" r="11"/><circle cx="-42" cy="310" r="11"/><circle cx="111" cy="310" r="11"/><circle cx="247" cy="310" r="11"/><circle cx="424" cy="250" r="11"/><circle cx="424" cy="370" r="11"/><circle cx="573" cy="310" r="11"/><circle cx="659" cy="310" r="11"/><circle cx="736" cy="310" r="11"/><circle cx="804" cy="310" r="11"/></g>
-    <rect class="hum" x="905" y="188" width="100" height="244" rx="10"/><circle class="pole" cx="933" cy="216" r="7"/><circle class="pole" cx="933" cy="254" r="7"/><circle class="pole" cx="933" cy="291" r="7"/><circle class="pole" cx="933" cy="329" r="7"/><circle class="pole" cx="933" cy="366" r="7"/><circle class="pole" cx="933" cy="404" r="7"/>
-    <rect class="hum" x="1180" y="188" width="100" height="244" rx="10"/><circle class="pole" cx="1208" cy="212" r="7"/><circle class="pole" cx="1208" cy="251" r="7"/><circle class="pole" cx="1208" cy="290" r="7"/><circle class="pole" cx="1208" cy="330" r="7"/><circle class="pole" cx="1208" cy="369" r="7"/><circle class="pole" cx="1208" cy="408" r="7"/>
-    <rect class="bridge" x="1344" y="196" width="66" height="228" rx="10"/>
-    <g class="knobs"><circle cx="1290" cy="118" r="34"/><circle cx="1392" cy="100" r="34"/></g>
-    <g id="wires"></g>
-  </svg>
-  <div class="wrap"><div class="tale">
-    <h2 id="guitar-t">Electric guitar</h2>
-    <p>I taught myself, then played in several bands. My favourite is <strong>Beyond Structure</strong>.</p>
-    <button class="btn btn-light" type="button" id="strum">Strum the guitar</button>
-    <p>Or pluck the strings yourself.</p>
-  </div></div>
-</section>
+<div class="wrap split-wrap"><div class="split">
+  <section class="court" id="basketball" aria-labelledby="basketball-t">
+    <svg class="court-play" id="court" viewBox="0 0 1440 860" aria-hidden="true">
+      <circle class="spot" cx="800" cy="240" r="250"/>
+      <path class="pole" d="M905 150V900M862 180H905"/>
+      <path class="board" d="M864 96V262"/>
+      <path class="net" id="net" d="M757 228L776 306M843 228L824 306M786 228L812 306M814 228L788 306M765 262H835M773 292H827"/>
+      <path class="rim" d="M754 226H862"/>
+      <g id="aim"></g>
+      <g id="ball"><circle r="25"/><path d="M-25 0H25M0-25V25M-18-17Q-4 0-18 17M18-17Q4 0 18 17"/></g>
+      <circle class="grab" id="grab" r="78"/>
+    </svg>
+    <div class="tale">
+      <h2 id="basketball-t">Basketball</h2>
+      <p>I played for A.E. Kozanis from the age of seven until I was eighteen. It taught me discipline and teamwork.</p>
+      <button class="btn btn-dark" type="button" id="shoot">Hold, then let go to shoot</button>
+      <p class="score" id="score" aria-live="polite">Or pull the ball back and let it fly.</p>
+    </div>
+  </section>
+  <section class="guitar" id="guitar" aria-labelledby="guitar-t">
+    <svg class="strings" id="strings" viewBox="0 0 1440 860" aria-hidden="true"><g transform="translate(734 607) rotate(149.15) scale(.62) translate(-866 -310)">
+      <path class="body" d="M772 196C772 120 742 84 686 74C628 64 610 22 648 -8C730 -70 850 -92 960 -62C1050 -36 1090 22 1190 22C1300 22 1370 -90 1520 -90H1900V720H1540C1390 720 1320 600 1200 600C1080 600 1010 700 850 700C700 700 560 640 520 580C490 530 540 496 600 508C700 526 772 500 772 424Z"/>
+      <path class="guard" d="M866 188V60C866 20 900 0 950 10C1030 28 1080 78 1180 78C1270 78 1330 40 1390 44C1450 50 1470 110 1436 150C1410 180 1330 176 1312 206V432H866Z"/>
+      <path class="neck" d="M-900 233L866 188V432L-900 387Z"/>
+      <path class="frets" d="M-355 219V401M-259 217V403M-168 214V406M-82 212V408M-1 210V410M75 208V412M147 206V414M215 204V416M280 203V417M340 201V419M397 200V420M452 198V422M502 197V423M551 196V424M596 195V425M639 194V426M679 193V427M718 192V428M754 191V429M788 190V430M820 189V431M850 188V432"/>
+      <g class="dots"><circle cx="-213" cy="310" r="11"/><circle cx="-42" cy="310" r="11"/><circle cx="111" cy="310" r="11"/><circle cx="247" cy="310" r="11"/><circle cx="424" cy="250" r="11"/><circle cx="424" cy="370" r="11"/><circle cx="573" cy="310" r="11"/><circle cx="659" cy="310" r="11"/><circle cx="736" cy="310" r="11"/><circle cx="804" cy="310" r="11"/></g>
+      <path class="nut" d="M-463 224V396"/>
+      <rect class="hum" x="905" y="188" width="100" height="244" rx="10"/><circle class="pole" cx="933" cy="216" r="7"/><circle class="pole" cx="933" cy="254" r="7"/><circle class="pole" cx="933" cy="291" r="7"/><circle class="pole" cx="933" cy="329" r="7"/><circle class="pole" cx="933" cy="366" r="7"/><circle class="pole" cx="933" cy="404" r="7"/>
+      <rect class="hum" x="1180" y="188" width="100" height="244" rx="10"/><circle class="pole" cx="1208" cy="212" r="7"/><circle class="pole" cx="1208" cy="251" r="7"/><circle class="pole" cx="1208" cy="290" r="7"/><circle class="pole" cx="1208" cy="330" r="7"/><circle class="pole" cx="1208" cy="369" r="7"/><circle class="pole" cx="1208" cy="408" r="7"/>
+      <rect class="bridge" x="1344" y="196" width="66" height="228" rx="10"/>
+      <g class="knobs"><circle cx="1290" cy="118" r="34"/><circle cx="1392" cy="100" r="34"/></g>
+      <g id="wires"></g>
+    </g></svg>
+    <div class="tale">
+      <h2 id="guitar-t">Electric guitar</h2>
+      <p>I taught myself, then played in several bands. My favourite is <strong>Beyond Structure</strong>. Drag across the strings to play.</p>
+      <button class="btn btn-light" type="button" id="strum">Strum the guitar</button>
+    </div>
+  </section>
+</div></div>
 
 <div class="learn wrap">
   <section class="pair" id="code" aria-labelledby="code-t">
@@ -103,7 +109,7 @@
   <div class="three">
     <section id="ai" aria-labelledby="ai-t">
       <h2 id="ai-t">Artificial intelligence</h2>
-      <p>For my master’s I made a game that looks for signs of ADHD while you play. It became <a href="https://intelligence.csd.auth.gr/publication/serious-game-for-adhd-diagnosis/" target="_blank" rel="noopener">a published paper<span class="sr"> (opens a new tab)</span></a> and the start of Mechanis Obscura.</p>
+      <p>During my master’s I worked on a game that records how people behave while they play, to help detect ADHD. It led to <a href="https://intelligence.csd.auth.gr/publication/serious-game-for-adhd-diagnosis/" target="_blank" rel="noopener">a published paper<span class="sr"> (opens a new tab)</span></a> and planted the seed of <a href="https://store.steampowered.com/app/4018410/?utm_source=website" target="_blank" rel="noopener">Mechanis Obscura<span class="sr"> on Steam (opens a new tab)</span></a>.</p>
     </section>
     <section id="teaching" aria-labelledby="teaching-t">
       <h2 id="teaching-t">Teaching Unity</h2>
@@ -123,7 +129,7 @@
     <div class="made-row">
       <a href="index.html#mechanis"><img src="assets/img/mo-board.webp" width="1600" height="900" loading="lazy" alt="A dim study in Mechanis Obscura. A blackboard reads: What is behind it might be ahead of you"><h3>Mechanis Obscura</h3><p>An escape-room thriller I developed alone.</p></a>
       <a href="index.html#sanctum"><img src="assets/img/sg-battle.webp" loading="lazy" alt="A card battle in Sanctum Ignis"><h3>Sanctum Ignis</h3><p>A card game played by candlelight.</p></a>
-      <a href="index.html#arena"><img src="assets/img/hero-arena.webp" width="1920" height="804" loading="lazy" alt="The enchanted forest board of Arena, with a glowing-eyed tree behind it"><h3>Arena</h3><p>A board game that fights back.</p></a>
+      <a href="index.html#nexus"><img src="assets/img/hero-nexus.webp" width="1920" height="804" loading="lazy" alt="The enchanted forest board of Nexus Mortis, with a glowing-eyed tree behind it"><h3>Nexus Mortis</h3><p>A board game that fights back.</p></a>
     </div>
     <p class="made-more"><a href="index.html#games">See all my games</a></p>
   </div>
@@ -137,7 +143,7 @@
     </figure>
     <div>
       <h2 id="awards-t">Then they called my name. Twice.</h2>
-      <p class="lead">At the Hellenic Game Awards 2025, Mechanis Obscura won Best Game and Audience Choice in the Day Zero category.</p>
+      <p class="lead">At the Hellenic Game Awards 2025, <a href="https://store.steampowered.com/app/4018410/?utm_source=website" target="_blank" rel="noopener">Mechanis Obscura<span class="sr"> on Steam (opens a new tab)</span></a> won Best Game and Audience Choice in the Day Zero category.</p>
     </div>
   </div>
 </section>

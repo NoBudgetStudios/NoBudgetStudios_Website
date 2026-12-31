@@ -8,7 +8,7 @@ window.NBS = {
   steam: {
     mechanis: "4018410",
     sanctum: "",
-    arena: "",
+    nexus: "",
     vox: "",
     quiver: "",
     convergence: "",

@@ -102,11 +102,11 @@ section{scroll-margin-top:0}
 .strip{display:flex;gap:16px;overflow-x:auto;padding:0 var(--pad) 18px;margin-bottom:0;scroll-snap-type:x proximity;scroll-padding-inline:var(--pad);scrollbar-color:var(--main) #0000}
 .strip img{height:clamp(240px,34vw,520px);width:auto;max-width:none;border-radius:16px;scroll-snap-align:start}
 
-/* Arena */
+/* Nexus Mortis */
 .arena{--from:#170603;--bg:#1c1238;--main:#ffb81f;--on:#2a1600}
 .arena-film{position:relative;height:var(--stage);min-height:440px;max-height:900px;overflow:hidden}
 .arena-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.arena h2{font:700 clamp(3.6rem,9vw,8rem)/.85 Cinzel,serif;color:#ffd98a;text-shadow:0 4px 40px #1c1238}
+.arena h2{font:700 clamp(2.7rem,7.2vw,6.8rem)/.92 Cinzel,serif;color:#ffd98a;text-shadow:0 4px 40px #1c1238}
 .arena-body{padding-top:40px}
 .table{padding-block:var(--gap);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px)}
 .table-head{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:16px 36px}

@@ -49,7 +49,7 @@
     film.addEventListener("close", () => { v.pause(); sync(); });
   })();
 
-  /* ---------- Arena: dice and monsters ---------- */
+  /* ---------- Nexus Mortis: dice and monsters ---------- */
   (function () {
     // Numbers from the game's own rules file
     const M = [
