@@ -7,11 +7,11 @@ window.NBS = {
   // Once you add it, the wishlist button and the official Steam widget appear.
   steam: {
     mechanis: "4018410",
+    sanctum: "",
+    arena: "",
     vox: "",
     quiver: "",
-    sanctum: "",
     convergence: "",
-    arena: "",
     bubbles: ""
   },
 

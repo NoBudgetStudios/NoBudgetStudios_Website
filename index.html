@@ -38,11 +38,11 @@
 <section class="hero" id="hero" aria-label="NoBudgetStudios">
   <div class="hero-scene" aria-hidden="true">
     <img src="assets/img/hero-mechanis.webp" alt="" data-scene="mechanis" class="on">
+    <img src="assets/img/hero-sanctum.webp" alt="" data-scene="sanctum">
+    <img src="assets/img/hero-arena.webp" alt="" data-scene="arena">
     <img src="assets/img/hero-vox.webp" alt="" data-scene="vox">
     <img src="assets/img/hero-quiver.webp" alt="" data-scene="quiver">
-    <img src="assets/img/hero-sanctum.webp" alt="" data-scene="sanctum">
     <img src="assets/img/hero-convergence.webp" alt="" data-scene="convergence">
-    <img src="assets/img/hero-arena.webp" alt="" data-scene="arena">
     <img src="assets/img/hero-bubbles.webp" alt="" data-scene="bubbles">
     <canvas id="heroCanvas"></canvas>
   </div>
@@ -52,11 +52,11 @@
       <p class="hero-line">We make games about locked rooms under the city, monsters that hear you breathe, an angry sun and a&nbsp;million bubbles.</p>
       <div class="hero-games" id="games-nav">
         <a href="#mechanis" data-scene="mechanis" class="on">Mechanis Obscura</a>
+        <a href="#sanctum" data-scene="sanctum">Sanctum Ignis</a>
+        <a href="#arena" data-scene="arena">Arena</a>
         <a href="#vox" data-scene="vox">Vox Ultima</a>
         <a href="#quiver" data-scene="quiver">Quiver</a>
-        <a href="#sanctum" data-scene="sanctum">Sanctum Ignis</a>
         <a href="#convergence" data-scene="convergence">Convergence</a>
-        <a href="#arena" data-scene="arena">Arena</a>
         <a href="#bubbles" data-scene="bubbles">1 Million Bubbles</a>
       </div>
     </div>
@@ -78,7 +78,7 @@
     </div>
   </header>
   <div class="filmhead">
-    <video data-loop muted loop playsinline preload="none" poster="assets/img/hero-mechanis.webp" aria-hidden="true"><source src="assets/video/mechanis-loop.mp4" type="video/mp4"></video>
+    <video data-loop muted loop playsinline preload="none" poster="assets/img/mo-gears.webp" aria-hidden="true"><source src="assets/video/mechanis-loop.mp4" type="video/mp4"></video>
   </div>
   <div class="wrap duo duo-text">
     <div>
@@ -107,6 +107,77 @@
     <img src="assets/img/mo-hall.webp" width="1600" height="900" loading="lazy" alt="A long wood-panelled hall with stained glass and iron bars">
     <img src="assets/img/mo-wire.webp" width="1600" height="900" loading="lazy" alt="A dark maze of fences and barbed wire with red lights">
     <img src="assets/img/mo-desk.webp" width="1600" height="900" loading="lazy" alt="A desk with a green lamp beside a blackboard about four-digit locks">
+  </div>
+</section>
+
+<!-- ================= SANCTUM IGNIS ================= -->
+<section class="game sanctum" id="sanctum" aria-labelledby="sanctum-t">
+  <header class="ghead">
+    <div class="wrap">
+      <h2 id="sanctum-t" class="sigil"><canvas id="sigilFire" aria-hidden="true"></canvas><img src="assets/logo/sanctum-ignis.webp" width="1400" height="717" alt="Sanctum Ignis"></h2>
+      <div class="ghead-side">
+        <p class="tag">Her cards bless. Reversed, they burn.</p>
+      </div>
+    </div>
+  </header>
+  <div class="stagefilm">
+    <video data-loop muted loop playsinline preload="none" poster="assets/img/sg-battle.webp" aria-label="Gameplay: an exorcism fought with cards on a candlelit table"><source src="assets/video/sanctum-loop.mp4" type="video/mp4"></video>
+  </div>
+  <div class="wrap duo duo-text">
+    <p class="lead">A gothic deck-builder about exorcism. You are Father Elias Vane, and your sister's painted tarot is the only thing the 72 demon kings are afraid of.</p>
+    <div>
+      <ul class="facts">
+        <li>Nine Circles to descend, with a king waiting at the end of each</li>
+        <li>Cast a demon out, or gamble on binding it for its power</li>
+        <li>Every demon wears a person. Set them free</li>
+      </ul>
+      <div class="wish" data-wish="sanctum" data-name="Sanctum Ignis"></div>
+    </div>
+  </div>
+  <div class="wrap rite" id="rite">
+    <div class="rite-view">
+      <video id="riteVideo" muted playsinline preload="none" poster="assets/img/sg-table.webp" aria-label="Gameplay of the card you played"></video>
+      <p id="riteText" aria-live="polite">Pick a card. Its top half blesses you, its bottom half burns the demon.</p>
+    </div>
+    <div class="rite-hand" id="riteHand" role="group" aria-label="Your hand"></div>
+  </div>
+  <div class="strip" tabindex="0" role="region" aria-label="Sanctum Ignis screenshots">
+    <img src="assets/img/sg-map.webp" width="1600" height="900" loading="lazy" alt="The way down: a stone path through a forest of spikes, with a demon waiting on it">
+    <img src="assets/img/sg-seals.webp" width="1600" height="900" loading="lazy" alt="Story scene: rows of glowing brass seals in the dark">
+    <img src="assets/img/sg-faces.webp" width="1600" height="900" loading="lazy" alt="A battle on a candlelit table, with a hand of two-faced cards">
+    <img src="assets/img/sg-scream.webp" width="1600" height="900" loading="lazy" alt="Story scene: the table burns red as the demon screams">
+  </div>
+</section>
+
+<!-- ================= ARENA ================= -->
+<section class="game arena" id="arena" aria-labelledby="arena-t">
+  <header class="ghead">
+    <div class="wrap">
+      <h2 id="arena-t">Arena</h2>
+      <div class="ghead-side">
+        <p class="tag">Two dice. One Nexus.</p>
+        <button class="btn btn-light" type="button" data-film="arena-trailer" data-title="Arena trailer"><span class="play" aria-hidden="true"></span>Watch the trailer</button>
+      </div>
+    </div>
+  </header>
+  <div class="arena-film">
+    <video data-loop muted loop playsinline preload="none" poster="assets/img/arena-poster.webp" aria-hidden="true"><source src="assets/video/arena-loop.mp4" type="video/mp4"></video>
+  </div>
+  <div class="wrap arena-body">
+    <p class="lead">A board game that fights back. Roll two dice, spend the sum on summoning, moving and attacking, and break the enemy Nexus before yours falls.</p>
+    <div class="wish" data-wish="arena" data-name="Arena"></div>
+  </div>
+  <div class="wrap table" id="table">
+    <div class="table-head">
+      <h3>Roll for your first turn</h3>
+      <div class="dice">
+        <span class="die" data-n="4" aria-hidden="true"></span><span class="die" data-n="4" aria-hidden="true"></span>
+        <button class="btn btn-gold" type="button" id="roll">Roll dice</button>
+      </div>
+      <p id="rollText" aria-live="polite">Your roll decides which monsters you can afford.</p>
+    </div>
+    <div class="squad" id="squad" role="group" aria-label="Choose a monster"></div>
+    <div class="card" id="card" aria-live="polite"></div>
   </div>
 </section>
 
@@ -190,45 +261,6 @@
   </div>
 </section>
 
-<!-- ================= SANCTUM IGNIS ================= -->
-<section class="game sanctum" id="sanctum" aria-labelledby="sanctum-t">
-  <header class="ghead">
-    <div class="wrap">
-      <h2 id="sanctum-t" class="sigil"><canvas id="sigilFire" aria-hidden="true"></canvas><img src="assets/logo/sanctum-ignis.webp" width="1400" height="717" alt="Sanctum Ignis"></h2>
-      <div class="ghead-side">
-        <p class="tag">Her cards bless. Reversed, they burn.</p>
-      </div>
-    </div>
-  </header>
-  <div class="stagefilm">
-    <video data-loop muted loop playsinline preload="none" poster="assets/img/sg-battle.webp" aria-label="Gameplay: an exorcism fought with cards on a candlelit table"><source src="assets/video/sanctum-loop.mp4" type="video/mp4"></video>
-  </div>
-  <div class="wrap duo duo-text">
-    <p class="lead">A gothic deck-builder about exorcism. You are Father Elias Vane, and your sister's painted tarot is the only thing the 72 demon kings are afraid of.</p>
-    <div>
-      <ul class="facts">
-        <li>Nine Circles to descend, with a king waiting at the end of each</li>
-        <li>Cast a demon out, or gamble on binding it for its power</li>
-        <li>Every demon wears a person. Set them free</li>
-      </ul>
-      <div class="wish" data-wish="sanctum" data-name="Sanctum Ignis"></div>
-    </div>
-  </div>
-  <div class="wrap rite" id="rite">
-    <div class="rite-view">
-      <video id="riteVideo" muted playsinline preload="none" poster="assets/img/sg-table.webp" aria-label="Gameplay of the card you played"></video>
-      <p id="riteText" aria-live="polite">Pick a card. Its top half blesses you, its bottom half burns the demon.</p>
-    </div>
-    <div class="rite-hand" id="riteHand" role="group" aria-label="Your hand"></div>
-  </div>
-  <div class="strip" tabindex="0" role="region" aria-label="Sanctum Ignis screenshots">
-    <img src="assets/img/sg-map.webp" width="1600" height="900" loading="lazy" alt="The way down: a stone path through a forest of spikes, with a demon waiting on it">
-    <img src="assets/img/sg-seals.webp" width="1600" height="900" loading="lazy" alt="Story scene: rows of glowing brass seals in the dark">
-    <img src="assets/img/sg-faces.webp" width="1600" height="900" loading="lazy" alt="A battle on a candlelit table, with a hand of two-faced cards">
-    <img src="assets/img/sg-scream.webp" width="1600" height="900" loading="lazy" alt="Story scene: the table burns red as the demon screams">
-  </div>
-</section>
-
 <!-- ================= CONVERGENCE ================= -->
 <section class="game converge" id="convergence" aria-labelledby="convergence-t">
   <header class="ghead">
@@ -264,38 +296,6 @@
     <img src="assets/img/cv-hole.webp" width="1280" height="720" loading="lazy" alt="Pieces of the town float up toward a bright hole in the sky">
     <img src="assets/img/cv-soldiers.webp" width="1280" height="720" loading="lazy" alt="A row of soldiers in the haze, giants walking behind them">
     <img src="assets/img/cv-blood.webp" width="1280" height="720" loading="lazy" alt="A red whirlpool turning in the sky">
-  </div>
-</section>
-
-<!-- ================= ARENA ================= -->
-<section class="game arena" id="arena" aria-labelledby="arena-t">
-  <header class="ghead">
-    <div class="wrap">
-      <h2 id="arena-t">Arena</h2>
-      <div class="ghead-side">
-        <p class="tag">Two dice. One Nexus.</p>
-        <button class="btn btn-light" type="button" data-film="arena-trailer" data-title="Arena trailer"><span class="play" aria-hidden="true"></span>Watch the trailer</button>
-      </div>
-    </div>
-  </header>
-  <div class="arena-film">
-    <video data-loop muted loop playsinline preload="none" poster="assets/img/arena-poster.webp" aria-hidden="true"><source src="assets/video/arena-loop.mp4" type="video/mp4"></video>
-  </div>
-  <div class="wrap arena-body">
-    <p class="lead">A board game that fights back. Roll two dice, spend the sum on summoning, moving and attacking, and break the enemy Nexus before yours falls.</p>
-    <div class="wish" data-wish="arena" data-name="Arena"></div>
-  </div>
-  <div class="wrap table" id="table">
-    <div class="table-head">
-      <h3>Roll for your first turn</h3>
-      <div class="dice">
-        <span class="die" data-n="4" aria-hidden="true"></span><span class="die" data-n="4" aria-hidden="true"></span>
-        <button class="btn btn-gold" type="button" id="roll">Roll dice</button>
-      </div>
-      <p id="rollText" aria-live="polite">Your roll decides which monsters you can afford.</p>
-    </div>
-    <div class="squad" id="squad" role="group" aria-label="Choose a monster"></div>
-    <div class="card" id="card" aria-live="polite"></div>
   </div>
 </section>
 
@@ -363,11 +363,11 @@
       <fieldset>
         <legend>Which games should we write to you about?</legend>
         <label><input type="checkbox" name="tag" value="mechanis" checked><span>Mechanis Obscura</span><i>0.00</i></label>
+        <label><input type="checkbox" name="tag" value="sanctum" checked><span>Sanctum Ignis</span><i>0.00</i></label>
+        <label><input type="checkbox" name="tag" value="arena" checked><span>Arena</span><i>0.00</i></label>
         <label><input type="checkbox" name="tag" value="vox" checked><span>Vox Ultima</span><i>0.00</i></label>
         <label><input type="checkbox" name="tag" value="quiver" checked><span>Quiver</span><i>0.00</i></label>
-        <label><input type="checkbox" name="tag" value="sanctum" checked><span>Sanctum Ignis</span><i>0.00</i></label>
         <label><input type="checkbox" name="tag" value="convergence" checked><span>Convergence</span><i>0.00</i></label>
-        <label><input type="checkbox" name="tag" value="arena" checked><span>Arena</span><i>0.00</i></label>
         <label><input type="checkbox" name="tag" value="bubbles" checked><span>1 Million Bubbles</span><i>0.00</i></label>
       </fieldset>
       <p class="receipt-total"><span>Total</span><span>€0.00</span></p>
