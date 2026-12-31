@@ -78,3 +78,4 @@ kbd{font:inherit;font-weight:800;display:inline-grid;place-items:center;min-widt
   .log-list li{grid-template-columns:48px minmax(0,1fr)}
   .log-list p{grid-column:2}
 }
+.log-note{margin-top:28px;font-size:.9rem;opacity:.7}
