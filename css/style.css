@@ -47,7 +47,7 @@ section{scroll-margin-top:0}
 .nav::before{content:"";position:absolute;inset:0 0 -50px;z-index:-1;background:linear-gradient(#0009,#0000);pointer-events:none;transition:opacity .3s}
 .nav.solid{background:#14110ff2}
 .nav.solid::before{opacity:0}
-.nav-mark{width:76px;padding:8px 0;opacity:0;visibility:hidden;transition:.3s}
+.nav-mark{width:104px;padding:0;opacity:0;visibility:hidden;transition:.3s}
 .nav.solid .nav-mark{opacity:1;visibility:visible}
 .nav nav{display:flex;gap:clamp(4px,1.4vw,20px);align-items:center;font-weight:600}
 .nav nav a{text-decoration:none;padding:10px 12px;border-radius:8px}
@@ -73,6 +73,7 @@ section{scroll-margin-top:0}
 .hero-games a.on,.hero-games a:hover{opacity:1}
 .hero-games a.on::after{transform:scaleX(var(--p,1))}
 .wordmark{position:relative}
+.wordmark .in{stroke:#000}
 .wordmark svg{width:100%;overflow:hidden}
 .motion{position:absolute;z-index:21;left:calc(var(--pad) - 12px);top:16px;background:none;border:0;padding:10px 12px;font-weight:600;border-radius:8px}
 .motion:hover{background:#ffffff26;opacity:1}
@@ -291,7 +292,7 @@ section{scroll-margin-top:0}
 .receipt{background:#fff;color:var(--ink);padding:44px 30px 48px;filter:drop-shadow(0 18px 30px #7a120040);
   clip-path:polygon(0 9px,2.5% 0,5% 9px,7.5% 0,10% 9px,12.5% 0,15% 9px,17.5% 0,20% 9px,22.5% 0,25% 9px,27.5% 0,30% 9px,32.5% 0,35% 9px,37.5% 0,40% 9px,42.5% 0,45% 9px,47.5% 0,50% 9px,52.5% 0,55% 9px,57.5% 0,60% 9px,62.5% 0,65% 9px,67.5% 0,70% 9px,72.5% 0,75% 9px,77.5% 0,80% 9px,82.5% 0,85% 9px,87.5% 0,90% 9px,92.5% 0,95% 9px,97.5% 0,100% 9px,100% calc(100% - 9px),97.5% 100%,95% calc(100% - 9px),92.5% 100%,90% calc(100% - 9px),87.5% 100%,85% calc(100% - 9px),82.5% 100%,80% calc(100% - 9px),77.5% 100%,75% calc(100% - 9px),72.5% 100%,70% calc(100% - 9px),67.5% 100%,65% calc(100% - 9px),62.5% 100%,60% calc(100% - 9px),57.5% 100%,55% calc(100% - 9px),52.5% 100%,50% calc(100% - 9px),47.5% 100%,45% calc(100% - 9px),42.5% 100%,40% calc(100% - 9px),37.5% 100%,35% calc(100% - 9px),32.5% 100%,30% calc(100% - 9px),27.5% 100%,25% calc(100% - 9px),22.5% 100%,20% calc(100% - 9px),17.5% 100%,15% calc(100% - 9px),12.5% 100%,10% calc(100% - 9px),7.5% 100%,5% calc(100% - 9px),2.5% 100%,0 calc(100% - 9px))}
 .receipt-top{display:flex;justify-content:space-between;align-items:center;font-weight:800}
-.receipt-top svg{width:92px}
+.receipt-top img{width:104px;height:auto}
 .receipt fieldset{border:0;padding:0;margin-top:26px}
 .receipt legend{font-weight:600;margin-bottom:8px;padding:0}
 .receipt fieldset label{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}
@@ -306,6 +307,7 @@ section{scroll-margin-top:0}
 .receipt-note.say{font-weight:800}
 
 .foot{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between;padding-block:32px;font-weight:600}
+.foot-logo img{display:block;width:clamp(270px,27vw,400px);height:auto;margin-bottom:14px}
 .foot nav{display:flex;flex-wrap:wrap;gap:8px 24px}
 .foot a{padding-block:10px}
 
@@ -344,7 +346,7 @@ section{scroll-margin-top:0}
   .wordmark svg+svg{margin-top:9px}
   .motion{top:auto;top:66px}
   .nav{padding-block:10px}
-  .nav-mark{width:56px}
+  .nav-mark{width:42px}
   .nav nav{gap:0;font-size:.95rem}
   .nav nav a{padding-inline:8px}
   .nav nav .nav-cta{padding-inline:11px;margin-left:4px}

@@ -188,3 +188,42 @@
   box.addEventListener("pointerleave", () => last = null);
   $("strum").addEventListener("click", () => [...strings].reverse().forEach((s, i) => setTimeout(() => pluck(s, 1100, true), i * 45)));
 })();
+
+/* ---------- Game pictures: on hover or focus they fade from one to the next, then back to the first ---------- */
+(function () {
+  const calm = matchMedia("(prefers-reduced-motion: reduce)"), touch = matchMedia("(hover: none)");
+  const FADE = 700, FIRST = 450, STAY = 2100;
+  const reels = [...document.querySelectorAll(".reel")].map(box => {
+    const imgs = [...box.children], pips = document.createElement("span");
+    pips.className = "pips"; imgs.forEach(() => pips.append(document.createElement("i"))); box.append(pips);
+    let cur = 0, next = 0, drop = 0;
+    const mark = () => [...pips.children].forEach((p, i) => p.classList.toggle("on", i === cur));
+    function show(i) { // the first picture always lies underneath, so going back to it is a plain fade-out
+      const old = cur; cur = i; clearTimeout(drop);
+      imgs.forEach((m, n) => m.classList.toggle("on", n === i || (i > 0 && n === old)));
+      drop = setTimeout(() => imgs.forEach((m, n) => m.classList.toggle("on", n === cur)), FADE);
+      mark();
+    }
+    function step() {
+      const i = (cur + 1) % imgs.length, ready = imgs[i].complete && imgs[i].naturalWidth;
+      if (ready) show(i); else imgs[i].loading = "eager";
+      next = setTimeout(step, ready ? STAY : 200);
+    }
+    mark();
+    return { box, play() { clearTimeout(next); box.classList.add("reel-on"); next = setTimeout(step, FIRST); },
+      stop() { clearTimeout(next); box.classList.remove("reel-on"); if (cur) show(0); } };
+  });
+  reels.forEach(r => {
+    const a = r.box.closest("a");
+    a.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") r.play(); });
+    a.addEventListener("pointerleave", e => { if (e.pointerType !== "touch" && !a.matches(":focus-visible")) r.stop(); });
+    a.addEventListener("focus", () => { if (a.matches(":focus-visible")) r.play(); });
+    a.addEventListener("blur", () => r.stop());
+  });
+  // Touch screens cannot hover: the picture in the middle of the screen plays instead
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!touch.matches || calm.matches) return;
+    const r = reels.find(r => r.box === e.target); e.isIntersecting ? r.play() : r.stop();
+  }), { rootMargin: "-49% 0px -49% 0px" });
+  reels.forEach(r => io.observe(r.box));
+})();

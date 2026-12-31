@@ -12,24 +12,24 @@
     A: (w, h, k, r) => `M0 ${f(h + k)}V${f(r)}Q0 0 ${f(r)} 0H${f(w - r)}Q${f(w)} 0 ${f(w)} ${f(r)}V${f(h + k)}M0 ${f(h * .58)}H${f(w)}`,
     I: (w, h, k) => `M0 ${f(-k)}V${f(h + k)}`,
     T: (w, h, k) => `M${f(-k)} 0H${f(w + k)}M${f(w / 2)} 0V${f(h + k)}`,
-    E: (w, h, k) => `M${f(w + k)} 0H0V${f(h)}H${f(w + k)}M0 ${f(h / 2)}H${f(w * .88)}`,
+    E: (w, h, k, r, e = 0) => `M${f(w + k)} 0H0V${f(h)}H${f(w + k)}M0 ${f(h / 2)}H${f(w * .88 - e)}`,
     V: (w, h) => `M0 0L${f(w / 2)} ${f(h)}L${f(w)} 0`,
     U: (w, h, k, r) => `M0 ${f(-k)}V${f(h - r)}Q0 ${f(h)} ${f(r)} ${f(h)}H${f(w - r)}Q${f(w)} ${f(h)} ${f(w)} ${f(h - r)}V${f(-k)}`,
     O: (w, h, k, r) => `M${f(r)} 0H${f(w - r)}Q${f(w)} 0 ${f(w)} ${f(r)}V${f(h - r)}Q${f(w)} ${f(h)} ${f(w - r)} ${f(h)}H${f(r)}Q0 ${f(h)} 0 ${f(h - r)}V${f(r)}Q0 0 ${f(r)} 0Z`,
     D: (w, h, k, r) => `M0 0H${f(w - r)}Q${f(w)} 0 ${f(w)} ${f(r)}V${f(h - r)}Q${f(w)} ${f(h)} ${f(w - r)} ${f(h)}H0Z`,
     B: (w, h, k, r) => { const m = h * .48, q = Math.min(r, m / 2), v = w * .94;
       return `M0 0H${f(v - q)}Q${f(v)} 0 ${f(v)} ${f(q)}V${f(m - q)}Q${f(v)} ${f(m)} ${f(v - q)} ${f(m)}H0M${f(v - q)} ${f(m)}H${f(w - q)}Q${f(w)} ${f(m)} ${f(w)} ${f(m + q)}V${f(h - q)}Q${f(w)} ${f(h)} ${f(w - q)} ${f(h)}H0V${f(-k)}`; },
-    G: (w, h, k, r) => `M${f(w)} ${f(h * .27)}V${f(r)}Q${f(w)} 0 ${f(w - r)} 0H${f(r)}Q0 0 0 ${f(r)}V${f(h - r)}Q0 ${f(h)} ${f(r)} ${f(h)}H${f(w - r)}Q${f(w)} ${f(h)} ${f(w)} ${f(h - r)}V${f(h * .52)}H${f(w * .5)}`,
-    S: (w, h, k, r) => { const m = h / 2, q = Math.min(r, m / 2);
-      return `M${f(w)} ${f(h * .25)}V${f(q)}Q${f(w)} 0 ${f(w - q)} 0H${f(q)}Q0 0 0 ${f(q)}V${f(m - q)}Q0 ${f(m)} ${f(q)} ${f(m)}H${f(w - q)}Q${f(w)} ${f(m)} ${f(w)} ${f(m + q)}V${f(h - q)}Q${f(w)} ${f(h)} ${f(w - q)} ${f(h)}H${f(q)}Q0 ${f(h)} 0 ${f(h - q)}V${f(h * .75)}`; },
+    G: (w, h, k, r, e = 0) => `M${f(w)} ${f(h * .27 - e)}V${f(r)}Q${f(w)} 0 ${f(w - r)} 0H${f(r)}Q0 0 0 ${f(r)}V${f(h - r)}Q0 ${f(h)} ${f(r)} ${f(h)}H${f(w - r)}Q${f(w)} ${f(h)} ${f(w)} ${f(h - r)}V${f(h * .52)}H${f(w * .5 + e)}`,
+    S: (w, h, k, r, e = 0) => { const m = h / 2, q = Math.min(r, m / 2);
+      return `M${f(w)} ${f(h * .25 - e)}V${f(q)}Q${f(w)} 0 ${f(w - q)} 0H${f(q)}Q0 0 0 ${f(q)}V${f(m - q)}Q0 ${f(m)} ${f(q)} ${f(m)}H${f(w - q)}Q${f(w)} ${f(m)} ${f(w)} ${f(m + q)}V${f(h - q)}Q${f(w)} ${f(h)} ${f(w - q)} ${f(h)}H${f(q)}Q0 ${f(h)} 0 ${f(h - q)}V${f(h * .75 + e)}`; },
     Q: (w, h, k, r) => G.O(w, h, k, r) + `M${f(w * .6)} ${f(h * .7)}L${f(w + k)} ${f(h + k)}`,
     R: (w, h, k, r) => { const m = h * .52, q = Math.min(r, m / 2);
       return `M0 ${f(h + k)}V0H${f(w - q)}Q${f(w)} 0 ${f(w)} ${f(q)}V${f(m - q)}Q${f(w)} ${f(m)} ${f(w - q)} ${f(m)}H0M${f(w * .45)} ${f(m)}L${f(w)} ${f(h + k)}`; }
   };
   const NS = "http://www.w3.org/2000/svg";
-  const glyph = (c, w, h, t) => {
+  const glyph = (c, w, h, t, e = 0) => { // e: how far the ends draw back, for the hollow inside of an outlined letter
     const r = Math.min(w / 2, h / 2, Math.max(t * 1.5, h * .16));
-    return G[c](Math.max(w, 0), h, t / 2, r);
+    return G[c](Math.max(w, 0), h, t / 2 - e, r, e);
   };
   window.Lettering = { glyph, NS };
 

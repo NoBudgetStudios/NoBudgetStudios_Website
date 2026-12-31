@@ -19,10 +19,13 @@
       const svg = document.createElementNS(NS, "svg");
       svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("aria-hidden", "true");
       svg.style.height = H + "px";
-      const letters = [...word].map(c => {
-        const p = document.createElementNS(NS, "path");
-        p.setAttribute("stroke-width", t); svg.append(p);
-        return { c, p, k: 1, v: 0, x: 0 };
+      // As in the logo: N, B and S are solid, the other letters are outlines (a white stroke with its inside cut away)
+      const el = (n, to, a = {}) => { const o = document.createElementNS(NS, n); for (const k in a) o.setAttribute(k, a[k]); to.append(o); return o; };
+      const line = Math.max(1.6, t * .15), id = "hollow" + word, mask = el("mask", svg, { id, maskUnits: "userSpaceOnUse", x: 0, y: 0, width: W, height: H });
+      el("rect", mask, { width: W, height: H, fill: "#fff" }); const hollow = el("g", svg, { mask: `url(#${id})` });
+      const letters = [...word].map((c, i) => {
+        const solid = word.length < 8 ? !i : i === 0 || i === 2 || i === 8;
+        return { c, k: 1, v: 0, x: 0, line, p: el("path", solid ? svg : hollow, { "stroke-width": t }), in: solid ? null : el("path", mask, { "stroke-width": t - 2 * line, class: "in" }) };
       });
       mark.append(svg);
       const free = W - letters.length * t - gap * (letters.length - 1);
@@ -49,7 +52,8 @@
         const w = l.c === "I" ? 0 : l.k / total * r.free;
         l.x = x;
         l.p.setAttribute("d", glyph(l.c, w, r.H - r.t, r.t));
-        l.p.setAttribute("transform", `translate(${x.toFixed(2)} ${(r.t / 2).toFixed(2)})`);
+        const at = `translate(${x.toFixed(2)} ${(r.t / 2).toFixed(2)})`; l.p.setAttribute("transform", at);
+        if (l.in) { l.in.setAttribute("d", glyph(l.c, w, r.H - r.t, r.t, l.line)); l.in.setAttribute("transform", at); }
         x += w + r.t + r.gap;
       }
     }

@@ -14,7 +14,9 @@
 <meta property="og:title" content="NoBudgetStudios">
 <meta property="og:description" content="Independent games. Play a little of each, right here.">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="preload" href="assets/fonts/manrope-400.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/img/hero-mechanis.webp" as="image">
 <link rel="stylesheet" href="css/style.css">
@@ -23,7 +25,7 @@
 <a class="skip" href="#portfolio">Skip to the portfolio</a>
 
 <header class="nav" id="nav">
-  <a class="nav-mark" href="#top" aria-label="NoBudgetStudios, back to top"><svg data-word="NBS" data-stroke="5" viewBox="0 0 84 30" aria-hidden="true"></svg></a>
+  <a class="nav-mark" href="#top" aria-label="NoBudgetStudios, back to top"><picture><source media="(max-width:640px)" srcset="assets/img/favicon.svg"><img src="assets/logo/nbs-mark.svg" width="1574" height="720" alt=""></picture></a>
   <nav aria-label="Main">
     <a href="#portfolio">Portfolio</a>
     <a href="creator.html">AboutMe</a>
@@ -385,7 +387,7 @@
       <p class="lead">New trailers, playable demos and a note the day a game reaches Steam. Nothing in between.</p>
     </div>
     <form class="receipt" id="newsForm" method="post" target="_blank">
-      <p class="receipt-top"><svg data-word="NBS" data-stroke="5" viewBox="0 0 84 30" aria-hidden="true"></svg><span>Newsletter</span></p>
+      <p class="receipt-top"><img src="assets/logo/nbs-mark-dark.svg" width="1574" height="720" alt="NBS"><span>Newsletter</span></p>
       <fieldset>
         <legend>Which games should we write to you about?</legend>
         <label><input type="checkbox" name="tag" value="mechanis" checked><span>Mechanis Obscura</span><i>0.00</i></label>
@@ -409,7 +411,7 @@
 </main>
 
 <footer class="foot wrap">
-  <p>© <span id="year">2026</span> NoBudgetStudios</p>
+  <div class="foot-logo"><img src="assets/logo/nbs-logo.svg" width="1640" height="712" loading="lazy" alt="NoBudgetStudios by Konstantinos Klimantakis. No budget? No problem!"><p>© <span id="year">2026</span> NoBudgetStudios</p></div>
   <nav id="links" aria-label="Elsewhere"></nav>
   <a href="#top">Back to top</a>
 </footer>

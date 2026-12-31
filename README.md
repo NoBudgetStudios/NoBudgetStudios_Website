@@ -11,6 +11,10 @@ Plain HTML, CSS and JavaScript. Nothing to install or build: what is in this fol
 
 The AboutMe page (`creator.html`) is your story in short: texts in `creator.html`, styles in `css/creator.css`, the basketball shot, the guitar and the clips of the first games (`assets/video/early-*.mp4`), the AR film (`assets/video/about-ar.mp4`) in `js/creator.js`, photos `assets/img/about-*.webp`, `creator-portrait.webp`, `creator-stage.webp` and `award-hega.webp` (the Hellenic Game Awards owl) and `award-critcutscene.webp` (the winner badge). The awards are the `laurels` list in `creator.html`: copy one line to add another. The optional playable version is `journey.html`; its texts are in the `LEVELS` list at the top of `js/journey.js`.
 
+The studio logo is redrawn from the original NBS artwork: `assets/logo/nbs-logo.svg` (full, white) and `nbs-logo-dark.svg` (full, black), `nbs-mark.svg` and `nbs-mark-dark.svg` (short, for small places), `nbs-icon.svg` (square, for profile pictures). The browser icon is `assets/img/favicon.svg`.
+
+On AboutMe each game has a `reel` of four pictures; the first is the one shown until you hover.
+
 The Vox Ultima logo is `assets/logo/vox-ultima.svg`, drawn after the game's title screen. The Cards Versus logo (`assets/logo/cards-versus.svg`) uses the game's title font, Jacquard 12. The Sanctum Ignis logo with a transparent background is `assets/logo/sanctum-ignis.png`.
 
 Texts are in `index.html`, colours and layout in `css/style.css`, pictures in `assets/img`, videos in `assets/video`.
