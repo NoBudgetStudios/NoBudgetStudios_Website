@@ -13,8 +13,7 @@
       const from = "utm_source=website&utm_campaign=" + key;
       const d = String((C.demo || {})[key] || "").trim();
       const demo = /^\d+$/.test(d) ? `<a class="btn btn-second" href="https://store.steampowered.com/app/${d}/?${from}" target="_blank" rel="noopener">Play the free demo<span class="sr"> (${name}, opens a new tab)</span></a>` : "";
-      el.innerHTML = `<a class="btn btn-main" href="https://store.steampowered.com/app/${id}/?${from}" target="_blank" rel="noopener">${STEAM}Wishlist on Steam<span class="sr"> (${name}, opens a new tab)</span></a>${demo}
-        <div class="steam"><iframe src="https://store.steampowered.com/widget/${id}/?${from}" title="${name} on Steam" loading="lazy" width="646" height="190"></iframe></div>`;
+      el.innerHTML = `<a class="btn btn-main" href="https://store.steampowered.com/app/${id}/?${from}" target="_blank" rel="noopener">${STEAM}Wishlist on Steam<span class="sr"> (${name}, opens a new tab)</span></a>${demo}`;
     } else {
       el.innerHTML = `<a class="btn btn-main" href="#newsletter">Tell me when it's on Steam<span class="sr">: ${name}</span></a><p class="wish-note">In development for Windows. The Steam page isn't open yet.</p>`;
       el.querySelector("a").addEventListener("click", () => {
@@ -22,6 +21,25 @@
         setTimeout(() => $("email").focus({ preventScroll: true }), window.Motion.on ? 700 : 0);
       });
     }
+  });
+
+  document.querySelectorAll("[data-steam]").forEach(el => {
+    const key = el.dataset.steam, id = String(C.steam[key] || "").trim(); if (!/^\d+$/.test(id)) return el.remove();
+    el.innerHTML = `<iframe src="https://store.steampowered.com/widget/${id}/?utm_source=website&utm_campaign=${key}" title="${el.dataset.name} on Steam" loading="lazy" width="646" height="190"></iframe>`;
+  });
+
+  /* ---------- Screenshot rows: previous and next buttons ---------- */
+  document.querySelectorAll(".strip").forEach(row => {
+    const bar = document.createElement("div"), name = row.getAttribute("aria-label"); bar.className = "strip-nav wrap";
+    bar.innerHTML = ["Previous", "Next"].map(t => `<button type="button" aria-label="${t}: ${name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5.500 4.500 12 11 18.500"/></svg></button>`).join(""); row.after(bar);
+    const [back, next] = bar.children, imgs = [...row.children], edge = () => parseFloat(getComputedStyle(row).paddingLeft);
+    const ends = () => { back.disabled = row.scrollLeft < 8; next.disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 8; };
+    const go = d => { // bring the next picture to the left edge of the page grid
+      const at = imgs.map(i => i.offsetLeft - row.offsetLeft - edge()), x = row.scrollLeft, to = d > 0 ? at.find(v => v > x + 12) : at.filter(v => v < x - 12).pop();
+      row.scrollTo({ left: to ?? (d > 0 ? row.scrollWidth : 0), behavior: window.Motion && !window.Motion.on ? "auto" : "smooth" });
+    };
+    back.addEventListener("click", () => go(-1)); next.addEventListener("click", () => go(1));
+    row.addEventListener("scroll", ends, { passive: true }); new ResizeObserver(ends).observe(row); ends();
   });
 
   /* ---------- Newsletter ----------

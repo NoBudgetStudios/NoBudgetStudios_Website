@@ -25,7 +25,7 @@
 
 /* Basketball and guitar share one rectangle, split from corner to corner */
 .split-wrap{padding-block:clamp(44px,4.6vw,72px)}
-.cv .split{display:block;position:relative;max-width:1500px;margin:0 auto;padding:0;aspect-ratio:1440/860;border-radius:16px;overflow:hidden;container-type:inline-size;background:#dc8142}
+.cv .split{display:block;position:relative;padding:0;aspect-ratio:1440/860;border-radius:16px;overflow:hidden;container-type:inline-size;background:#dc8142}
 .split>section{position:absolute;inset:0}
 .split .tale{position:absolute;width:27.5%}
 .split .tale p{font-size:clamp(1rem,1.42cqw,1.28rem);line-height:1.45}
@@ -68,11 +68,13 @@
 #wires path{fill:none;stroke:#fff}
 
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px clamp(32px,5vw,80px);align-items:center;padding-block:clamp(44px,4.6vw,72px)}
+#robots{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
 .learn .pair+.pair,.three{border-top:2px solid var(--ink)}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(28px,4vw,64px);padding-block:clamp(44px,4.6vw,72px)}
+.three p,.made h3+p{font-size:clamp(1.06rem,1.15vw,1.2rem)}
 .three h2{font-size:clamp(1.5rem,2vw,1.9rem);line-height:1.1;letter-spacing:-.03em;margin-bottom:12px}
 .learn a,.made-more a{text-decoration-color:var(--red);text-decoration-thickness:2px}
-.proof{width:min(100%,420px);border:2px solid var(--ink);border-radius:10px}
+.proof{width:100%;border:2px solid var(--ink);border-radius:10px}
 .clips{display:grid;grid-template-columns:minmax(0,.633fr) minmax(0,1fr) minmax(0,1fr);gap:12px}
 .clip{position:relative;padding:0;border:0;background:var(--ink);border-radius:10px;overflow:hidden;color:#fff;text-align:left}
 .clip video{width:100%;height:100%;object-fit:cover;aspect-ratio:16/9}
@@ -124,7 +126,7 @@
   .guitar .tale{align-self:end;padding-left:0}
 }
 @media (max-width:900px){
-  .cv-hero-grid,.cv-awards-grid,.pair,.three{grid-template-columns:minmax(0,1fr)}
+  .cv-hero-grid,.cv-awards-grid,.pair,#robots,.three{grid-template-columns:minmax(0,1fr)}
   .cv-hero-grid{gap:0}
   .cv-photo{width:calc(100% + 2*var(--pad));max-width:none;margin-inline:calc(-1*var(--pad));height:92vw;max-height:620px;min-height:0;object-position:50% 34%}
   .made-row{grid-template-columns:minmax(0,1fr)}
