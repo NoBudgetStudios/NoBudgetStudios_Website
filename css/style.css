@@ -125,7 +125,7 @@ section{scroll-margin-top:0}
 .card dd{margin:0;font-weight:800;font-size:1.7rem;line-height:1.1;color:var(--c)}
 
 /* Cards Versus */
-.cards{--from:#150a18;--bg:#1a0f2b;--main:#f6c667;--on:#2a1405}
+.cards{--from:#170603;--bg:#1a0f2b;--main:#f6c667;--on:#2a1405}
 .cards .stagefilm video{object-fit:contain}
 .cards h2 img{width:clamp(280px,29vw,470px);height:auto;margin-left:-8px}
 
@@ -266,7 +266,7 @@ section{scroll-margin-top:0}
 .rite-half:focus-visible{outline-offset:-6px}
 
 /* Convergence */
-.converge{--from:#170603;--bg:#150a18;color:#f6e6d2;--main:#ffb25a;--on:#231004}
+.converge{--from:#070b16;--bg:#150a18;color:#f6e6d2;--main:#ffb25a;--on:#231004}
 .town{position:relative;overflow:hidden}
 .town>img,#townCanvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #townCanvas{opacity:0;transition:opacity 1.6s;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}

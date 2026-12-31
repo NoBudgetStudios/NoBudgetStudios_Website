@@ -41,9 +41,9 @@
     <img src="assets/img/hero-nexus.webp" alt="" data-scene="nexus">
     <img src="assets/img/hero-vox.webp" alt="" data-scene="vox">
     <img src="assets/img/hero-quiver.webp" alt="" data-scene="quiver">
-    <img src="assets/img/hero-convergence.webp" alt="" data-scene="convergence">
     <img src="assets/img/hero-cards.webp" alt="" data-scene="cards">
     <img src="assets/img/hero-bubbles.webp" alt="" data-scene="bubbles">
+    <img src="assets/img/hero-convergence.webp" alt="" data-scene="convergence">
     <canvas id="heroCanvas"></canvas>
   </div>
   <button class="motion" id="motion" type="button" aria-pressed="false">Pause motion</button>
@@ -56,9 +56,9 @@
         <a href="#nexus" data-scene="nexus">Nexus Mortis</a>
         <a href="#vox" data-scene="vox">Vox Ultima</a>
         <a href="#quiver" data-scene="quiver">Quiver</a>
-        <a href="#convergence" data-scene="convergence">Convergence</a>
         <a href="#cards" data-scene="cards">Cards Versus</a>
         <a href="#bubbles" data-scene="bubbles">1 Million Bubbles</a>
+        <a href="#convergence" data-scene="convergence">Convergence</a>
       </div>
     </div>
     <h1 class="wordmark" id="wordmark"><span class="sr">NoBudgetStudios</span></h1>
@@ -269,42 +269,6 @@
   </div>
 </section>
 
-<!-- ================= CONVERGENCE ================= -->
-<section class="game converge" id="convergence" aria-labelledby="convergence-t">
-  <header class="ghead">
-    <div class="wrap cols">
-      <div class="ghead-name">
-        <h2 id="convergence-t"><span class="sr">Convergence</span><canvas id="pixelTitle" width="196" height="26" aria-hidden="true"></canvas></h2>
-        <p class="tag">The afternoon will not end.</p>
-      </div>
-      <div class="ghead-text">
-        <p class="lead">You are ten years old and home alone. The soldiers have closed every road, the sky has started to hum, and nobody will tell you why.</p>
-        <div class="acts">
-          <div class="wish" data-wish="convergence" data-name="Convergence"></div>
-        </div>
-      </div>
-    </div>
-  </header>
-  <div class="wrap gallery" data-gallery="Convergence">
-  <div class="view">
-  <div class="pane town" data-label="Play" data-thumb="cv-parade" id="town">
-    <img src="assets/img/cv-parade.webp" width="1280" height="720" loading="lazy" alt="A Greek street in thick golden haze. Something with very long legs walks behind the rooftops">
-    <canvas id="townCanvas" tabindex="0" role="application" aria-label="A street you can look around. Left and right arrow keys turn your head, Enter opens the door when it is in front of you."></canvas>
-    <div class="town-ui">
-      <p id="townText" aria-live="polite">A quiet street. Drag to look around.</p>
-      <button class="btn btn-light" type="button" id="townBtn" disabled>Find the blue door</button>
-    </div>
-  </div>
-    <img class="pane shot" data-thumb="cv-sealed" hidden src="assets/img/cv-sealed.webp" width="1280" height="720" loading="lazy" alt="Gameplay: a banner reads The City Is Sealed, while people gather at the gate">
-    <img class="pane shot" data-thumb="hero-convergence" hidden src="assets/img/hero-convergence.webp" width="1280" height="720" loading="lazy" alt="Standing between the legs of giants, looking up at a pale sun">
-    <img class="pane shot" data-thumb="cv-face" hidden src="assets/img/cv-face.webp" width="1280" height="720" loading="lazy" alt="A boy whose face is a blur of square blocks">
-    <img class="pane shot" data-thumb="cv-giants" hidden src="assets/img/cv-giants.webp" width="1280" height="720" loading="lazy" alt="Gameplay: a banner reads The Giants on the Horizon, over an orange square">
-    <img class="pane shot" data-thumb="cv-hole" hidden src="assets/img/cv-hole.webp" width="1280" height="720" loading="lazy" alt="Pieces of the town float up toward a bright hole in the sky">
-    <img class="pane shot" data-thumb="cv-blood" hidden src="assets/img/cv-blood.webp" width="1280" height="720" loading="lazy" alt="A red whirlpool turning in the sky">
-  </div>
-  </div>
-</section>
-
 <!-- ================= CARDS VERSUS ================= -->
 <section class="game cards" id="cards" aria-labelledby="cards-t">
   <header class="ghead">
@@ -377,6 +341,42 @@
 
 </div>
 
+<!-- ================= CONVERGENCE ================= -->
+<section class="game converge" id="convergence" aria-labelledby="convergence-t">
+  <header class="ghead">
+    <div class="wrap cols">
+      <div class="ghead-name">
+        <h2 id="convergence-t"><span class="sr">Convergence</span><canvas id="pixelTitle" width="196" height="26" aria-hidden="true"></canvas></h2>
+        <p class="tag">The afternoon will not end.</p>
+      </div>
+      <div class="ghead-text">
+        <p class="lead">You are ten years old and home alone. The soldiers have closed every road, the sky has started to hum, and nobody will tell you why.</p>
+        <div class="acts">
+          <div class="wish" data-wish="convergence" data-name="Convergence"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="wrap gallery" data-gallery="Convergence">
+  <div class="view">
+  <div class="pane town" data-label="Play" data-thumb="cv-parade" id="town">
+    <img src="assets/img/cv-parade.webp" width="1280" height="720" loading="lazy" alt="A Greek street in thick golden haze. Something with very long legs walks behind the rooftops">
+    <canvas id="townCanvas" tabindex="0" role="application" aria-label="A street you can look around. Left and right arrow keys turn your head, Enter opens the door when it is in front of you."></canvas>
+    <div class="town-ui">
+      <p id="townText" aria-live="polite">A quiet street. Drag to look around.</p>
+      <button class="btn btn-light" type="button" id="townBtn" disabled>Find the blue door</button>
+    </div>
+  </div>
+    <img class="pane shot" data-thumb="cv-sealed" hidden src="assets/img/cv-sealed.webp" width="1280" height="720" loading="lazy" alt="Gameplay: a banner reads The City Is Sealed, while people gather at the gate">
+    <img class="pane shot" data-thumb="hero-convergence" hidden src="assets/img/hero-convergence.webp" width="1280" height="720" loading="lazy" alt="Standing between the legs of giants, looking up at a pale sun">
+    <img class="pane shot" data-thumb="cv-face" hidden src="assets/img/cv-face.webp" width="1280" height="720" loading="lazy" alt="A boy whose face is a blur of square blocks">
+    <img class="pane shot" data-thumb="cv-giants" hidden src="assets/img/cv-giants.webp" width="1280" height="720" loading="lazy" alt="Gameplay: a banner reads The Giants on the Horizon, over an orange square">
+    <img class="pane shot" data-thumb="cv-hole" hidden src="assets/img/cv-hole.webp" width="1280" height="720" loading="lazy" alt="Pieces of the town float up toward a bright hole in the sky">
+    <img class="pane shot" data-thumb="cv-blood" hidden src="assets/img/cv-blood.webp" width="1280" height="720" loading="lazy" alt="A red whirlpool turning in the sky">
+  </div>
+  </div>
+</section>
+
 <!-- ================= NEWSLETTER ================= -->
 <section class="news" id="newsletter" aria-labelledby="news-t">
   <div class="wrap news-grid">
@@ -393,9 +393,9 @@
         <label><input type="checkbox" name="tag" value="nexus" checked><span>Nexus Mortis</span><i>0.00</i></label>
         <label><input type="checkbox" name="tag" value="vox" checked><span>Vox Ultima</span><i>0.00</i></label>
         <label><input type="checkbox" name="tag" value="quiver" checked><span>Quiver</span><i>0.00</i></label>
-        <label><input type="checkbox" name="tag" value="convergence" checked><span>Convergence</span><i>0.00</i></label>
         <label><input type="checkbox" name="tag" value="cards" checked><span>Cards Versus</span><i>0.00</i></label>
         <label><input type="checkbox" name="tag" value="bubbles" checked><span>1 Million Bubbles</span><i>0.00</i></label>
+        <label><input type="checkbox" name="tag" value="convergence" checked><span>Convergence</span><i>0.00</i></label>
       </fieldset>
       <p class="receipt-total"><span>Total</span><span>€0.00</span></p>
       <label class="field" for="email">Email</label>

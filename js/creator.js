@@ -85,11 +85,17 @@
   /* ---------- The awards: the laurels grow, confetti falls ---------- */
   (function () {
     const hall = $("awards"), cv = $("confetti"), g = cv.getContext("2d"), INK = ["#f5c451", "#ffe7a8", "#ff3b22", "#fff", "#58b7e8"];
-    document.querySelectorAll(".laurel svg").forEach(s => { // two branches of leaves, from the stem up
-      for (const side of [-1, 1]) for (let i = 0; i < 10; i++) for (const out of [1, -1]) {
-        const a = (99 + i * 14) * Math.PI / 180, x = 170 + side * -Math.cos(a) * 138, y = 128 + Math.sin(a) * 118, L = 40 - i * 1.5, turn = Math.atan2(side * Math.sin(a) * 1.17, -Math.cos(a)) * 180 / Math.PI + side * out * 30;
-        const gr = document.createElementNS("http://www.w3.org/2000/svg", "g"), p = document.createElementNS("http://www.w3.org/2000/svg", "path"); gr.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn.toFixed(1)})`);
-        p.setAttribute("d", `M0 0C${-L * .34} ${-L * .3} ${-L * .26} ${-L * .7} 0 ${-L}C${L * .26} ${-L * .7} ${L * .34} ${-L * .3} 0 0Z`); p.style.setProperty("--i", i); gr.append(p); s.append(gr);
+    const NS = "http://www.w3.org/2000/svg", draw = (to, d, i, name) => { const p = document.createElementNS(NS, "path"); p.setAttribute("d", d); p.setAttribute("class", name); p.style.setProperty("--i", i); to.append(p); };
+    document.querySelectorAll(".laurel svg").forEach(s => { // two slim branches on a thin stem, every leaf folded in light and shade
+      const R = 126, N = 13, at = t => [Math.sin(t) * R, 146 + Math.cos(t) * R];
+      for (const side of [-1, 1]) {
+        const half = document.createElementNS(NS, "g"), [ax, ay] = at(.1), [bx, by] = at(2.62); half.setAttribute("transform", `translate(170 0) scale(${side} 1)`); s.append(half);
+        draw(half, `M${ax} ${ay}A${R} ${R} 0 0 0 ${bx} ${by}`, 0, "stem");
+        for (let i = 0; i <= N; i++) for (const out of i === N ? [0] : [1, -1]) {
+          const t = .2 + i * .186 + (out < 0 ? .07 : 0), [x, y] = at(t), f = out * .5, L = (out < 0 ? 31 : 37) * (1 - i / N * .34), dx = Math.cos(t) * Math.cos(f) + Math.sin(t) * Math.sin(f), dy = -Math.sin(t) * Math.cos(f) + Math.cos(t) * Math.sin(f);
+          const leaf = document.createElementNS(NS, "g"); leaf.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(Math.atan2(dx, -dy) * 180 / Math.PI).toFixed(1)})`); half.append(leaf);
+          for (const e of [-1, 1]) draw(leaf, `M0 0C${e * L * .2} ${-L * .22} ${e * L * .22} ${-L * .62} 0 ${-L}Z`, i, e === side ? "lit" : "shade");
+        }
       }
     });
     let bits = [], last = 0, raf = 0;
