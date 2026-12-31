@@ -23,6 +23,11 @@
     }
   });
 
+  document.querySelectorAll("[data-steam]").forEach(el => {
+    const key = el.dataset.steam, id = String(C.steam[key] || "").trim(); if (!/^\d+$/.test(id)) return el.remove();
+    el.innerHTML = `<iframe src="https://store.steampowered.com/widget/${id}/?utm_source=website&utm_campaign=${key}" title="${el.dataset.name} on Steam" loading="lazy" width="646" height="190"></iframe>`;
+  });
+
   /* ---------- One viewer per game: pick what it shows with the small pictures ---------- */
   document.querySelectorAll("[data-gallery]").forEach(g => {
     const panes = [...g.querySelectorAll(".pane")], bar = document.createElement("div"); let shot = 0;

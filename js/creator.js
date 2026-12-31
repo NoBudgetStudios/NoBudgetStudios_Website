@@ -37,13 +37,6 @@
       bits = bits.filter(b => b.y < b.end); for (const b of bits) { b.y += b.v * dt; b.a += b.w * dt; b.x += Math.sin(b.a) * 40 * dt; g.globalAlpha = Math.min(1, (b.end - b.y) / 160); g.fillStyle = b.c; g.save(); g.translate(b.x, b.y); g.rotate(b.a); g.scale(1, Math.cos(b.a * 1.7)); g.fillRect(-b.s / 2, -b.s / 2, b.s, b.s * .6); g.restore(); }
       raf = bits.length ? requestAnimationFrame(fall) : 0;
     }
-    let ctx = null, until = 0;
-    function clap() { // a hall of people: hundreds of short claps, swelling and dying away
-      ctx = ctx || new AudioContext(); ctx.resume(); if (ctx.currentTime < until) return; const len = 4.6, sr = ctx.sampleRate, buf = ctx.createBuffer(2, sr * len, sr); until = ctx.currentTime + len * .8;
-      for (let c = 0; c < 2; c++) { const d = buf.getChannelData(c); for (let i = 0; i < 620; i++) { const t = Math.pow(Math.random(), 1.25) * (len - .3), at = Math.floor(t * sr), amp = (.12 + Math.random() * .3) * Math.min(1, t * 3 + .25) * Math.pow(1 - t / len, .8), n = Math.floor(sr * (.012 + Math.random() * .02)); for (let k = 0; k < n * 3 && at + k < d.length; k++) d[at + k] += (Math.random() * 2 - 1) * amp * Math.exp(-k / n * 2.2); } }
-      const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), v = ctx.createGain(); s.buffer = buf; f.type = "bandpass"; f.frequency.value = 1300; f.Q.value = .6; v.gain.value = .5; s.connect(f).connect(v).connect(ctx.destination); s.start();
-    }
-    $("applause").addEventListener("click", () => { clap(); confetti(); });
     if (calm.matches) return;
     hall.classList.add("wait"); new IntersectionObserver((e, o) => { if (!e[e.length - 1].isIntersecting) return; o.disconnect(); hall.classList.remove("wait"); setTimeout(confetti, 900); }, { rootMargin: "0px 0px -45% 0px" }).observe(hall);
   })();
