@@ -23,39 +23,37 @@
 .tale p{font-size:clamp(1.1rem,1.3vw,1.28rem);text-wrap:pretty}
 
 
-/* Basketball and guitar share one rectangle, split from corner to corner */
-.split-wrap{padding-block:clamp(44px,4.6vw,72px)}
-.cv .split{display:block;position:relative;padding:0;aspect-ratio:1440/860;border-radius:16px;overflow:hidden;container-type:inline-size;background:#dc8142}
-.split>section{position:absolute;inset:0}
-.split .tale{position:absolute;width:27.5%}
-.split .tale p{font-size:clamp(1rem,1.42cqw,1.28rem);line-height:1.45}
-.split .tale>*+*{margin-top:clamp(10px,1.15cqw,18px)}
-.split h2{font-size:clamp(2rem,3.7cqw,3.5rem)}
-.court{color:#1f0d02}
-.court .tale{left:4.2%;top:6.5%}
-.court .score{font-weight:800;min-height:2.9em}
-.btn-dark{background:#1f0d02;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
-.btn-dark:hover{background:#472008}
-.btn-dark:active{background:#fff3e2;color:#1f0d02}
-.court-play,.strings{position:absolute;inset:0;width:100%;height:100%}
-.court-play{touch-action:pan-y;overflow:visible}
+/* Before the games: basketball, guitar and the band on one black stretch */
+.before{background:var(--ink);color:#fff;overflow:clip;padding-block:clamp(48px,4.6vw,72px)}
+.duo{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:clamp(32px,4vw,64px)}
+.duo>section{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,13fr);gap:clamp(16px,1.8vw,28px);align-items:center}
+.duo>.guitar{grid-template-columns:minmax(0,12fr) minmax(0,18fr)}
+.duo .tale{order:-1;align-self:start}
+.duo h2{font-size:clamp(1.9rem,2.45vw,2.6rem);white-space:nowrap}
+.duo .tale p{font-size:clamp(1.02rem,1.15vw,1.15rem);line-height:1.45}
+.duo .tale>*+*{margin-top:14px}
+.duo .btn{width:auto;white-space:nowrap;padding-inline:clamp(14px,1.3vw,22px)}
+.duo .score{font-weight:800;min-height:2.9em}
+.hold{touch-action:none;user-select:none;-webkit-user-select:none}
+.hold:active{background:var(--red)}
+.court-play,.strings{display:block;width:100%;height:auto;overflow:visible}
+.court-play{touch-action:pan-y;clip-path:inset(-80% 0 0 -12%)}
 .court-play path{fill:none;stroke-linecap:round}
-.court-play .spot{fill:#c9692f}
-.court-play .pole{stroke:#1f0d02;stroke-width:14}
+.court-play .pole{stroke:#6b625a;stroke-width:12}
 .court-play .board{stroke:#fff3e2;stroke-width:12}
-.court-play .rim{stroke:#1f0d02;stroke-width:9}
+.court-play .rim{stroke:var(--red);stroke-width:9}
 .court-play .net{stroke:#fff3e2;stroke-width:4;transform-origin:800px 228px}
 .court-play .net.swish{animation:swish .5s}
 @keyframes swish{25%{transform:scale(.8,1.35)}55%{transform:scale(1.08,.86)}}
-#ball circle{fill:#8f2f0c;stroke:#1f0d02;stroke-width:4}
+#ball circle{fill:#e2793a;stroke:#1f0d02;stroke-width:4}
 #ball path{stroke:#1f0d02;stroke-width:3.5}
-#aim circle{fill:#1f0d02}
+#aim circle{fill:#fff}
 .grab{fill:#0000;cursor:grab;touch-action:none}
 .grab.held{cursor:grabbing}
 
-.guitar{background:var(--ink);color:#fff;clip-path:polygon(100% 0,100% 100%,0 100%)}
-.guitar .tale{right:3.2%;bottom:5%;width:27.5%}
 .strings{cursor:pointer;touch-action:pan-y}
+.strings .head{fill:#f3e8d8}
+.strings .tuners{fill:#a89d90;stroke:#1b1715;stroke-width:5}
 .strings .nut{stroke:#f3e8d8;stroke-width:14}
 .strings .body{fill:#d6301c}
 .strings .guard{fill:#f3e8d8}
@@ -80,15 +78,15 @@
 .talks figcaption>*{display:block}
 .talks strong{font-weight:800;font-size:1.12em;margin-bottom:2px}
 .talks a{width:fit-content;margin-top:8px;font-weight:700;text-underline-offset:3px}
-/* The band: one tall photo beside the logo and the rehearsal, all ending on the same line */
-.band{background:var(--ink);color:#fff;padding-block:clamp(44px,4.6vw,72px)}
-.band-grid{display:grid;grid-template-columns:minmax(0,475fr) minmax(0,1073fr);grid-template-rows:auto auto;gap:12px}
-.band-film{grid-row:1/3;position:relative;border-radius:10px;overflow:hidden;background:#0a0807}
-.band-film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.band h2 img{width:100%;border-radius:10px}
+/* The band: me, the name and the rehearsal in one strip of equal height */
+.band{display:grid;grid-template-columns:minmax(0,24fr) minmax(0,48fr) minmax(0,60fr);gap:clamp(20px,2.6vw,40px);align-items:center;margin-top:clamp(36px,4vw,60px)}
+.band-me{width:100%;height:100%;min-height:0;aspect-ratio:.82;object-fit:cover;object-position:50% 38%;border-radius:10px}
+.band-name{text-align:center}
+.band h2 img{width:100%;-webkit-mask:radial-gradient(closest-side,#000 62%,#0000);mask:radial-gradient(closest-side,#000 62%,#0000)}
+.band-name p{margin-top:12px;font-size:clamp(1.02rem,1.15vw,1.15rem);text-wrap:balance}
 .band-photo{position:relative}
 .band-photo img{width:100%;border-radius:10px}
-.band-photo figcaption{position:absolute;left:0;bottom:0;padding:8px 16px 9px;background:var(--ink);border-radius:0 10px 0 0;font-weight:800}
+.band-photo figcaption{position:absolute;left:0;bottom:0;padding:7px 14px 8px;background:var(--ink);border-radius:0 10px 0 0;font-weight:800}
 .clips{display:grid;grid-template-columns:minmax(0,.633fr) minmax(0,1fr) minmax(0,1fr);gap:12px}
 .clip{position:relative;padding:0;border:0;background:var(--ink);border-radius:10px;overflow:hidden;color:#fff;text-align:left}
 .clip video{width:100%;height:100%;object-fit:cover;aspect-ratio:16/9}
@@ -155,9 +153,9 @@
 
 /* What others wrote */
 .press{padding-block:clamp(48px,5vw,80px)}
-.press-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,80px);margin-top:clamp(28px,3vw,44px)}
+.press-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3.4vw,56px);margin-top:clamp(28px,3vw,44px)}
 .press article{display:grid;grid-template-rows:1fr auto auto;border-top:4px solid var(--red);padding-top:24px}
-.press blockquote,.press h3{margin:0;font-size:clamp(1.7rem,2.9vw,2.9rem);line-height:1.12;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+.press blockquote,.press h3{margin:0;font-size:clamp(1.55rem,2vw,2.05rem);line-height:1.18;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
 .press p{margin-top:22px;max-width:34em;font-size:clamp(1.06rem,1.15vw,1.2rem)}
 .press strong{font-weight:800}
 .press a{width:fit-content;margin-top:12px;font-weight:800;text-decoration-color:var(--red);text-decoration-thickness:2px}
@@ -168,24 +166,8 @@
 .cv .foot{max-width:none;background:var(--ink);color:#fff}
 
 @media (max-width:1180px){
-  .cv .split{aspect-ratio:auto;--cut:24cqw}
-  .split>section{position:relative;inset:auto}
-  .split .tale,.guitar .tale{position:relative;inset:auto;width:auto;max-width:36em;padding:clamp(24px,6cqw,48px)}
-  .split .tale p{font-size:1.1rem}
-  .court{display:flex;flex-direction:column-reverse}
-  .court .tale{padding-bottom:0}
-  .court .score{min-height:0}
-  .court-play,.strings{position:static;display:block;height:auto}
-  .court-play{aspect-ratio:600/480}
-  .strings{aspect-ratio:800/590}
-  .guitar{margin-top:calc(-1*var(--cut));clip-path:polygon(0 24cqw,100% 0,100% 100%,0 100%)}
-  .guitar .tale{padding-top:12px}
-}
-@media (min-width:860px) and (max-width:1180px){
-  .court,.guitar{display:grid;grid-template-columns:2fr 3fr;align-items:center}
-  .court .tale{order:-1;align-self:start;padding-right:0}
-  .guitar{grid-template-columns:3fr 2fr}
-  .guitar .tale{align-self:end;padding-left:0}
+  .duo{grid-template-columns:minmax(0,1fr)}
+  .duo>section,.duo>.guitar{grid-template-columns:minmax(0,2fr) minmax(0,3fr);max-width:860px}
 }
 @media (max-width:900px){
   .cv-hero-grid,.pair{grid-template-columns:minmax(0,1fr)}
@@ -201,9 +183,13 @@
   .made-row a,.made-row a:nth-child(-n+2){grid-column:auto}
 }
 @media (max-width:700px){
-  .band-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
-  .band-film{grid-row:3;aspect-ratio:4/5}
-  .band-photo figcaption{font-size:.9rem;padding:5px 12px 6px}
+  .duo>section,.duo>.guitar{grid-template-columns:minmax(0,1fr)}
+  .duo .score{min-height:0}
+  .court-play{width:88%;margin-inline:auto}
+  .band{grid-template-columns:minmax(0,1fr) minmax(0,2.03fr);gap:10px}
+  .band-name{grid-column:1/-1;order:-1;margin-bottom:10px}
+  .band-me{aspect-ratio:auto;height:0;min-height:100%}
+  .band-photo figcaption{font-size:.85rem;padding:4px 9px 5px}
 }
 @media (max-width:560px){
   .laurels{gap:28px 14px}
@@ -219,7 +205,7 @@
 @media print{
   @page{size:A4;margin:14mm 16mm}
   .cv{font-size:10pt;line-height:1.45}
-  .cv .nav,.skip,.court-play,.strings,#strum,#shoot,.score,.foot,.cv-awards figure,.confetti,.laurel svg,.won img,#applause,.reel,.made-more,.clips,.clip,.band,.shot-big,.talks,.cv-end [href="journey.html"]{display:none!important}
+  .cv .nav,.skip,.court-play,.strings,#strum,#shoot,.score,.foot,.cv-awards figure,.confetti,.laurel svg,.won img,#applause,.reel,.made-more,.clips,.clip,.band-me,.band-photo,.band h2 img,.shot-big,.talks,.cv-end [href="journey.html"]{display:none!important}
   .cv section,.cv-hero{background:none!important;color:#000!important;padding-block:2.5mm!important;min-height:0!important;border:0!important;break-inside:avoid}
   .cv .wrap{padding:0;max-width:none}
   .cv-hero-grid{grid-template-columns:1fr 34mm;gap:8mm;align-items:start}
@@ -229,7 +215,7 @@
   .cv h1{font-size:26pt}.cv h2{font-size:14pt;letter-spacing:-.02em;margin:0 0 1mm}.cv h3{font-size:11pt;margin:2mm 0 0}
   .cv p,.cv .lead{font-size:10pt!important}
   .tale{max-width:none}.tale>*+*{margin-top:1.5mm}
-  .cv .split{aspect-ratio:auto;border-radius:0;background:none;container-type:normal}.split>section,.split .tale,.guitar .tale{position:static;width:auto;clip-path:none}
+  .before{padding:0}.duo,.duo>section{display:block}
   .pair{display:block}
   .cv-links .btn{all:unset;font-weight:600;margin-right:6mm}
 }

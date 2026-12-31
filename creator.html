@@ -44,13 +44,12 @@
   </div>
 </section>
 
-<div class="wrap split-wrap"><div class="split">
+<div class="before"><div class="wrap duo">
   <section class="court" id="basketball" aria-labelledby="basketball-t">
-    <svg class="court-play" id="court" viewBox="0 0 1440 860" aria-hidden="true">
-      <circle class="spot" cx="800" cy="240" r="250"/>
+    <svg class="court-play" id="court" viewBox="400 50 580 482" aria-hidden="true">
       <g id="aim"></g>
       <g id="ball"><circle r="25"/><path d="M-25 0H25M0-25V25M-18-17Q-4 0-18 17M18-17Q4 0 18 17"/></g>
-      <path class="pole" d="M905 150V900M862 180H905"/>
+      <path class="pole" d="M905 150V522M862 180H905M400 526H980"/>
       <path class="board" d="M864 96V262"/>
       <path class="net" id="net" d="M757 228L776 306M843 228L824 306M786 228L812 306M814 228L788 306M765 262H835M773 292H827"/>
       <path class="rim" d="M754 226H862"/>
@@ -59,15 +58,15 @@
     <div class="tale">
       <h2 id="basketball-t">Basketball</h2>
       <p>I played for A.E. Kozanis from the age of seven until I was eighteen. It taught me discipline and teamwork.</p>
-      <button class="btn btn-dark" type="button" id="shoot">Hold, then let go to shoot</button>
+      <button class="btn btn-light hold" type="button" id="shoot">Hold, then let go to shoot</button>
       <p class="score" id="score" aria-live="polite">Or pull the ball back and let it fly.</p>
     </div>
   </section>
   <section class="guitar" id="guitar" aria-labelledby="guitar-t">
-    <svg class="strings" id="strings" viewBox="0 0 1440 860" aria-hidden="true"><g transform="translate(734 607) rotate(149.15) scale(.62) translate(-866 -310)">
-      <path class="body" d="M772 196C772 120 742 84 686 74C628 64 610 22 648 -8C730 -70 850 -92 960 -62C1050 -36 1090 22 1190 22C1300 22 1370 -90 1520 -90H1900V720H1540C1390 720 1320 600 1200 600C1080 600 1010 700 850 700C700 700 560 640 520 580C490 530 540 496 600 508C700 526 772 500 772 424Z"/>
+    <svg class="strings" id="strings" viewBox="-640 -500 1500 1010" aria-hidden="true"><g transform="rotate(160) translate(-1070 -315)">
+      <path class="body" d="M772 196C772 120 742 84 686 74C628 64 610 22 648 -8C730 -70 850 -92 960 -62C1050 -36 1090 22 1190 22C1300 22 1370 -90 1490 -90C1610 -90 1650 60 1650 310C1650 560 1620 720 1500 720C1390 720 1320 600 1200 600C1080 600 1010 700 850 700C700 700 560 640 520 580C490 530 540 496 600 508C700 526 772 500 772 424Z"/>
       <path class="guard" d="M866 188V60C866 20 900 0 950 10C1030 28 1080 78 1180 78C1270 78 1330 40 1390 44C1450 50 1470 110 1436 150C1410 180 1330 176 1312 206V432H866Z"/>
-      <path class="neck" d="M-900 233L866 188V432L-900 387Z"/>
+      <path class="neck" d="M-463 222L866 188V432L-463 398Z"/><path class="head" d="M-455 222C-520 214-530 170-600 164L-880 132C-940 130-950 190-920 236L-850 410C-830 452-560 436-520 404L-455 398Z"/><g class="tuners"><circle cx="-560" cy="206" r="15"/><circle cx="-625" cy="200" r="15"/><circle cx="-690" cy="194" r="15"/><circle cx="-755" cy="188" r="15"/><circle cx="-820" cy="182" r="15"/><circle cx="-885" cy="176" r="15"/></g>
       <path class="frets" d="M-355 219V401M-259 217V403M-168 214V406M-82 212V408M-1 210V410M75 208V412M147 206V414M215 204V416M280 203V417M340 201V419M397 200V420M452 198V422M502 197V423M551 196V424M596 195V425M639 194V426M679 193V427M718 192V428M754 191V429M788 190V430M820 189V431M850 188V432"/>
       <g class="dots"><circle cx="-213" cy="310" r="11"/><circle cx="-42" cy="310" r="11"/><circle cx="111" cy="310" r="11"/><circle cx="247" cy="310" r="11"/><circle cx="424" cy="250" r="11"/><circle cx="424" cy="370" r="11"/><circle cx="573" cy="310" r="11"/><circle cx="659" cy="310" r="11"/><circle cx="736" cy="310" r="11"/><circle cx="804" cy="310" r="11"/></g>
       <path class="nut" d="M-463 224V396"/>
@@ -79,21 +78,21 @@
     </g></svg>
     <div class="tale">
       <h2 id="guitar-t">Electric guitar</h2>
-      <p>I taught myself, then played in several bands. My favourite is <strong>Beyond Structure</strong>. Drag across the strings to play.</p>
+      <p>I taught myself, then played in several bands. Drag across the strings to play.</p>
       <button class="btn btn-light" type="button" id="strum">Strum the guitar</button>
     </div>
   </section>
-</div></div>
+</div>
 
-<section class="band" id="band" aria-labelledby="band-t">
-  <div class="wrap band-grid">
-    <figure class="band-film">
-      <img src="assets/img/about-guitar.webp" width="720" height="1280" loading="lazy" alt="Kostas looking down at the neck of an electric guitar while playing">
-    </figure>
+<section class="band wrap" id="band" aria-labelledby="band-t">
+  <img class="band-me" src="assets/img/about-guitar.webp" width="720" height="1280" loading="lazy" alt="Kostas looking down at the neck of an electric guitar while playing">
+  <div class="band-name">
     <h2 id="band-t"><img src="assets/img/about-band-logo.webp" width="960" height="284" loading="lazy" alt="Beyond Structure"></h2>
-    <figure class="band-photo"><img src="assets/img/about-band.webp" width="1360" height="670" loading="lazy" alt="Beyond Structure rehearsing: a singer with raised arms, two guitarists, a bassist and a drummer in a small studio"><figcaption>Rehearsing with Beyond Structure</figcaption></figure>
+    <p>Of all the bands I played in, this one is my favourite.</p>
   </div>
+  <figure class="band-photo"><img src="assets/img/about-band.webp" width="1360" height="670" loading="lazy" alt="Beyond Structure rehearsing: a singer with raised arms, two guitarists, a bassist and a drummer in a small studio"><figcaption>In rehearsal</figcaption></figure>
 </section>
+</div>
 
 <div class="learn wrap">
   <section class="pair" id="code" aria-labelledby="code-t">
@@ -188,6 +187,11 @@
         <blockquote cite="https://indiegamepicks.wordpress.com/2026/06/24/mechanis-obscura-interview/">“...got blown away by its quality.”</blockquote>
         <p><strong>Indie Game Picks</strong> on Mechanis Obscura, before sitting down with me for an interview. June 2026</p>
         <a href="https://indiegamepicks.wordpress.com/2026/06/24/mechanis-obscura-interview/" target="_blank" rel="noopener">Read the interview<span class="sr"> (opens a new tab)</span></a>
+      </article>
+      <article>
+        <blockquote cite="https://critandcutscene.com/crit-and-cutscene-awards-2026/">“Some demos are a short taste of a game. The Mechanis Obscura demo is a statement.”</blockquote>
+        <p><strong>Crit &amp; Cutscene</strong>, who named it Most Promising Demo or Beta at their 2026 awards.</p>
+        <a href="https://critandcutscene.com/crit-and-cutscene-awards-2026/" target="_blank" rel="noopener">Read the article<span class="sr"> (opens a new tab)</span></a>
       </article>
     </div>
   </div>

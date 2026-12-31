@@ -2,13 +2,10 @@
 (function () {
   const $ = id => document.getElementById(id), calm = matchMedia("(prefers-reduced-motion: reduce)");
 
-  /* ---------- Small screens show a closer view of the hoop and the guitar ---------- */
-  const small = matchMedia("(max-width:1180px)"), court = $("court"), box = $("strings");
-  const views = () => { court.setAttribute("viewBox", small.matches ? "395 50 600 480" : "0 0 1440 860"); box.setAttribute("viewBox", small.matches ? "300 390 800 590" : "0 0 1440 860"); };
-  small.addEventListener("change", views); views();
+  const court = $("court"), box = $("strings");
 
   /* ---------- Shooting: pull the ball back, or hold the button and let go ---------- */
-  const G = 1500, R = 25, RIM = 226, HOOP = 800, SPOTS = [[560, 370], [500, 410], [625, 330], [465, 455]];
+  const G = 1500, R = 25, RIM = 226, HOOP = 800, FLOOR = 520 - R, SPOTS = [[560, 370], [500, 410], [625, 330], [465, 455]];
   const ball = $("ball"), grab = $("grab"), net = $("net"), aim = $("aim"), score = $("score"), shoot = $("shoot");
   const dots = Array.from({ length: 16 }, (_, i) => { const c = document.createElementNS("http://www.w3.org/2000/svg", "circle"); c.setAttribute("r", 7 - i * .25); c.style.display = "none"; aim.append(c); return c; });
   let spot = 0, b = null, made = 0, run = 0, touched = false, charge = 0;
@@ -23,12 +20,17 @@
   }
   const clear = () => dots.forEach(d => d.style.display = "none");
   function launch(vx, vy, own) {
-    const [x, y] = SPOTS[spot]; clear(); b = { x, y, vx, vy, turn: 20, own, t: performance.now(), age: 0, hit: false, in: false, far: 0 }; requestAnimationFrame(fly);
+    const [x, y] = SPOTS[spot]; clear(); b = { x, y, vx, vy, turn: 20, own, t: performance.now(), age: 0, hit: false, in: false, far: 0, falls: 0 }; requestAnimationFrame(fly);
   }
   function bump(px, py, r) { // bounce off a point of the rim or an end of the backboard
     const dx = b.x - px, dy = b.y - py, d = Math.hypot(dx, dy); if (d >= R + r || !d) return;
     const nx = dx / d, ny = dy / d, v = b.vx * nx + b.vy * ny; b.x = px + nx * (R + r); b.y = py + ny * (R + r);
     if (v < 0) { b.vx -= 1.55 * v * nx; b.vy -= 1.55 * v * ny; b.hit = true; }
+  }
+  function tell() { // the ball is down: did it count?
+    if (!b.own) return;
+    if (b.in) { made++; run++; spot = (spot + 1) % SPOTS.length; score.textContent = `${b.hit ? "It drops in." : "Nothing but net."} ${made} scored${run > 1 ? `, ${run} in a row` : ""}. New spot.`; }
+    else { run = 0; score.textContent = `${b.hit ? "Off the rim." : b.far > HOOP ? "Too long." : "Too short."} ${made} scored. Go again.`; }
   }
   function fly(now) {
     if (!b) return;
@@ -39,14 +41,10 @@
       bump(864, 96, 6); bump(756, RIM, 4); bump(848, RIM, 4);
       if (!b.in && was < RIM && b.y >= RIM && b.x > 762 && b.x < 842) { b.in = true; b.vx *= .25; b.vy *= .55; if (!calm.matches) { net.classList.remove("swish"); net.getBoundingClientRect(); net.classList.add("swish"); } }
       if (b.vy > 0 && was < RIM && b.y >= RIM) b.far = b.x;
+      if (b.y > FLOOR && b.vy > 0) { b.y = FLOOR; b.vy *= -.52; b.vx *= .7; if (!b.falls++) tell(); }
     }
     put(b.x, b.y, b.turn);
-    if (!b.rang && !small.matches && b.y > 860 * (1 - b.x / 1440) + 40) { b.rang = true; ring(b.x, b.y); } // it lands on the guitar
-    if (b.y < 930 && b.age < 4) return requestAnimationFrame(fly);
-    if (b.own) {
-      if (b.in) { made++; run++; spot = (spot + 1) % SPOTS.length; score.textContent = `${b.hit ? "It drops in." : "Nothing but net."} ${made} scored${run > 1 ? `, ${run} in a row` : ""}. New spot.`; }
-      else { run = 0; score.textContent = `${b.hit ? "Off the rim." : b.far > HOOP ? "Too long." : "Too short."} ${made} scored. Go again.`; }
-    }
+    if (b.age < 5 && b.falls < 3) return requestAnimationFrame(fly);
     ready();
   }
   const place = e => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(court.getScreenCTM().inverse()); return [p.x, p.y]; };
@@ -121,7 +119,7 @@
   })();
 
   /* ---------- Six strings, tuned to an E minor chord ----------
-     Each one runs from the nut (off screen on the left) to the bridge. */
+     Each one runs from the nut (on the right) to the bridge. */
   const wires = $("wires"), NOTES = [329.63, 246.94, 196, 164.81, 123.47, 82.41], NUT = -457, END = 1378;
   const strings = NOTES.map((f, i) => {
     const el = document.createElementNS("http://www.w3.org/2000/svg", "path"), k = (i - 2.5) / 2.5;
@@ -172,8 +170,6 @@
   }
 
   const at = e => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(wires.getScreenCTM().inverse()); return [p.x, p.y]; };
-  // The ball fell on the strings: they shake where it landed, without a sound
-  function ring(x, y) { const p = new DOMPoint(x, y).matrixTransform(box.getScreenCTM()).matrixTransform(wires.getScreenCTM().inverse()); strings.forEach((s, i) => setTimeout(() => pluck(s, p.x), i * 25)); }
 
   let last = null;
   box.addEventListener("pointerdown", e => {
