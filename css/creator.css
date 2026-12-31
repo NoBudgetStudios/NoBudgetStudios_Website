@@ -25,29 +25,39 @@
 
 /* Before the games: basketball, guitar and the band on one black stretch */
 .before{background:var(--ink);color:#fff;overflow:clip;padding-block:clamp(48px,4.6vw,72px)}
-.duo{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:clamp(32px,4vw,64px)}
-.duo>section{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,13fr);gap:clamp(16px,1.8vw,28px);align-items:center}
-.duo>.guitar{grid-template-columns:minmax(0,12fr) minmax(0,18fr)}
-.duo .tale{order:-1;align-self:start}
-.duo h2{font-size:clamp(1.9rem,2.45vw,2.6rem);white-space:nowrap}
-.duo .tale p{font-size:clamp(1.02rem,1.15vw,1.15rem);line-height:1.45}
-.duo .tale>*+*{margin-top:14px}
-.duo .btn{width:auto;white-space:nowrap;padding-inline:clamp(14px,1.3vw,22px)}
-.duo .score{font-weight:800;min-height:2.9em}
+/* One rectangle split by a diagonal: orange above it, black below, and the guitar lying on the line */
+.duo{position:relative;aspect-ratio:1325/440;container-type:inline-size}
+.duo>section{position:absolute;inset:0}
+.duo>.court{background:#dc8142;color:#1f0d02;border-radius:16px;clip-path:polygon(0 0,100% 0,100% 8%,16% 100%,0 100%)}
+.duo>.guitar{pointer-events:none}
+.duo>.guitar>*{pointer-events:auto}
+.duo .tale{position:absolute}
+.court .tale{left:2.2%;top:7%;width:20%}
+.guitar .tale{left:73.5%;right:0;bottom:3%}
+.court-play{position:absolute;left:23%;top:9%;width:20.5%}
+.strings{position:absolute;left:41.7%;top:23%;width:33.2%}
+.duo h2{font-size:clamp(1.8rem,3cqw,2.7rem);white-space:nowrap}
+.duo .tale p{font-size:clamp(1rem,1.32cqw,1.22rem);line-height:1.42}
+.duo .tale>*+*{margin-top:clamp(9px,1cqw,16px)}
+.duo .btn{width:auto;white-space:nowrap;padding-inline:clamp(12px,1.3cqw,24px);font-size:clamp(.95rem,1.2cqw,1.06rem)}
+.duo .score{font-weight:800;min-height:2.84em}
+.btn-dark{background:#1f0d02;color:#fff}
+.btn-dark:hover{background:#472008}
 .hold{touch-action:none;user-select:none;-webkit-user-select:none}
-.hold:active{background:var(--red)}
-.court-play,.strings{display:block;width:100%;height:auto;overflow:visible}
-.court-play{touch-action:pan-y;clip-path:inset(-80% 0 0 -12%)}
+.hold:active{background:#fff3e2;color:#1f0d02}
+.court-play,.strings{display:block;height:auto;overflow:visible}
+.court-play{touch-action:pan-y}
+.court-play .spot{fill:#c9692f}
 .court-play path{fill:none;stroke-linecap:round}
-.court-play .pole{stroke:#6b625a;stroke-width:12}
+.court-play .pole{stroke:#1f0d02;stroke-width:12}
 .court-play .board{stroke:#fff3e2;stroke-width:12}
-.court-play .rim{stroke:var(--red);stroke-width:9}
+.court-play .rim{stroke:#1f0d02;stroke-width:9}
 .court-play .net{stroke:#fff3e2;stroke-width:4;transform-origin:800px 228px}
 .court-play .net.swish{animation:swish .5s}
 @keyframes swish{25%{transform:scale(.8,1.35)}55%{transform:scale(1.08,.86)}}
-#ball circle{fill:#e2793a;stroke:#1f0d02;stroke-width:4}
+#ball circle{fill:#8f2f0c;stroke:#1f0d02;stroke-width:4}
 #ball path{stroke:#1f0d02;stroke-width:3.5}
-#aim circle{fill:#fff}
+#aim circle{fill:#1f0d02}
 .grab{fill:#0000;cursor:grab;touch-action:none}
 .grab.held{cursor:grabbing}
 
@@ -165,9 +175,17 @@
 .cv-end p{margin-top:28px}
 .cv .foot{max-width:none;background:var(--ink);color:#fff}
 
-@media (max-width:1180px){
-  .duo{grid-template-columns:minmax(0,1fr)}
-  .duo>section,.duo>.guitar{grid-template-columns:minmax(0,2fr) minmax(0,3fr);max-width:860px}
+@media (max-width:1240px){ /* the two halves stack, the diagonal runs between them */
+  .duo{aspect-ratio:auto}
+  .duo>section{position:relative;inset:auto;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:3cqw;align-items:start}
+  .duo>.court{padding:clamp(24px,3.4cqw,40px);padding-bottom:23cqw;clip-path:polygon(0 0,100% 0,100% calc(100% - 24cqw),0 100%)}
+  .duo>.guitar{grid-template-columns:minmax(0,5fr) minmax(0,4fr);margin-top:-13cqw}
+  .court-play,.strings{position:static;width:auto}
+  .duo .tale{position:relative;z-index:1;inset:auto;width:auto}
+  .court .tale{order:-1}
+  .court-play{width:72%;margin-left:auto}
+  .guitar .tale{align-self:end}
+  .duo .tale p{font-size:1.08rem}
 }
 @media (max-width:900px){
   .cv-hero-grid,.pair{grid-template-columns:minmax(0,1fr)}
@@ -183,9 +201,11 @@
   .made-row a,.made-row a:nth-child(-n+2){grid-column:auto}
 }
 @media (max-width:700px){
-  .duo>section,.duo>.guitar{grid-template-columns:minmax(0,1fr)}
+  .duo>section,.duo>.guitar{grid-template-columns:minmax(0,1fr);gap:14px}
+  .duo>.court{padding:24px 20px 40cqw;clip-path:polygon(0 0,100% 0,100% calc(100% - 36.4cqw),0 100%)}
+  .duo>.guitar{margin-top:-49cqw}
   .duo .score{min-height:0}
-  .court-play{width:88%;margin-inline:auto}
+  .court-play{width:84%;margin-inline:auto}
   .band{grid-template-columns:minmax(0,1fr) minmax(0,2.03fr);gap:10px}
   .band-name{grid-column:1/-1;order:-1;margin-bottom:10px}
   .band-me{aspect-ratio:auto;height:0;min-height:100%}
@@ -215,7 +235,7 @@
   .cv h1{font-size:26pt}.cv h2{font-size:14pt;letter-spacing:-.02em;margin:0 0 1mm}.cv h3{font-size:11pt;margin:2mm 0 0}
   .cv p,.cv .lead{font-size:10pt!important}
   .tale{max-width:none}.tale>*+*{margin-top:1.5mm}
-  .before{padding:0}.duo,.duo>section{display:block}
+  .before{padding:0}.duo,.duo>section,.duo .tale{display:block;position:static!important;width:auto;aspect-ratio:auto;padding:0!important;clip-path:none!important;margin:0!important;container-type:normal}
   .pair{display:block}
   .cv-links .btn{all:unset;font-weight:600;margin-right:6mm}
 }
