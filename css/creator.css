@@ -8,13 +8,14 @@
 .cv h1,.cv h2,.cv h3{font-weight:800;letter-spacing:-.025em}
 
 .cv-hero{background:var(--ink);color:#fff}
-.cv-hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(32px,6vw,104px);align-items:end}
-.cv-intro{padding-block:clamp(110px,14svh,150px) clamp(40px,6vw,80px)}
+.cv-hero-grid{position:relative;display:flex;align-items:center;min-height:clamp(460px,64svh,580px)}
+.cv-intro{position:relative;z-index:1;width:56%;padding-block:104px 48px}
 .cv h1{font-size:clamp(2.9rem,6.6vw,6.6rem);line-height:.98;letter-spacing:-.045em}
 .cv-hero .lead{margin-top:22px;max-width:32em}
 .cv-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .cv-links .btn{width:auto}
-.cv-photo{width:100%;height:min(74svh,680px);min-height:440px;object-fit:cover;object-position:50% 42%}
+/* The photo melts into the black: no edge between the name and the picture */
+.cv-photo{position:absolute;right:var(--pad);top:0;width:min(54%,700px);height:100%;object-fit:cover;object-position:50% 44%;-webkit-mask-image:linear-gradient(90deg,#0000,#000 38%,#000 82%,#0000);mask-image:linear-gradient(90deg,#0000,#000 38%,#000 82%,#0000)}
 
 .cv h2{font-size:clamp(2.1rem,3.8vw,3.6rem);line-height:1;letter-spacing:-.04em}
 .cv a{text-underline-offset:4px}
@@ -125,16 +126,20 @@
 .cv-end p{margin-top:28px}
 .cv .foot{max-width:none;background:var(--ink);color:#fff}
 
+@media (max-width:640px){
+  .cv-hero-grid{display:block;min-height:0}
+  .cv-photo{position:static;display:block;width:calc(100% + 2*var(--pad));max-width:none;margin-inline:calc(-1*var(--pad));height:112vw;object-position:50% 46%;-webkit-mask-image:linear-gradient(#000 45%,#0000 96%);mask-image:linear-gradient(#000 45%,#0000 96%)}
+  .cv-intro{width:auto;margin-top:-34vw;padding-block:0 40px}
+  .cv-links .btn{flex:1 1 auto;padding-inline:14px;white-space:nowrap}
+}
 @media (max-width:900px){
-  .cv-hero-grid,.pair{grid-template-columns:minmax(0,1fr)}
+  .pair{grid-template-columns:minmax(0,1fr)}
   .stage{display:block;min-height:0}
   .stage figure{position:relative;width:100%;aspect-ratio:1;-webkit-mask:linear-gradient(#000 70%,#0000);mask:linear-gradient(#000 70%,#0000)}
   .stage img{object-position:34% 50%}
   .speech{max-width:36em;padding-block:14px 40px}
   .laurels{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}
   .badge{grid-column:1/-1}
-  .cv-hero-grid{gap:0}
-  .cv-photo{width:calc(100% + 2*var(--pad));max-width:none;margin-inline:calc(-1*var(--pad));height:92vw;max-height:620px;min-height:0;object-position:50% 34%}
   .made-row,.press-row{grid-template-columns:minmax(0,1fr)}
   .made-row a,.made-row a:nth-child(-n+2){grid-column:auto}
 }
@@ -155,9 +160,9 @@
   .cv .nav,.skip,.foot,.cv-awards figure,.confetti,.laurel svg,.won img,#applause,.reel,.made-more,.clips,.clip,.shot-big,.talks,.cv-end [href="journey.html"]{display:none!important}
   .cv section,.cv-hero{background:none!important;color:#000!important;padding-block:2.5mm!important;min-height:0!important;border:0!important;break-inside:avoid}
   .cv .wrap{padding:0;max-width:none}
-  .cv-hero-grid{grid-template-columns:1fr 34mm;gap:8mm;align-items:start}
-  .cv-photo{width:34mm;height:44mm;min-height:0;margin:0}
-  .cv-intro,.speech{padding-block:0}
+  .cv-hero-grid{display:grid;min-height:0;grid-template-columns:1fr 34mm;gap:8mm;align-items:start}
+  .cv-photo{position:static;order:1;width:34mm;height:44mm;margin:0;-webkit-mask-image:none;mask-image:none}
+  .cv-intro,.speech{width:auto;margin:0;padding-block:0}
   .stage,.laurels{display:block;min-height:0;padding:0!important}.speech{max-width:none}.laurel{display:block;text-align:left}.badge a{margin:0}.badge img{height:120px}.laurel h3,.laurel p{max-width:none;color:#000;opacity:1!important}
   .cv h1{font-size:26pt}.cv h2{font-size:14pt;letter-spacing:-.02em;margin:0 0 1mm}.cv h3{font-size:11pt;margin:2mm 0 0}
   .cv p,.cv .lead{font-size:10pt!important}
