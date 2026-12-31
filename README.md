@@ -22,7 +22,7 @@ Texts are in `index.html`, colours and layout in `css/style.css`, pictures in `a
 3. In the repository: Settings > Pages > Source "Deploy from a branch", branch `main`, folder `/ (root)`.
 4. After a minute or two the site is at `https://YOUR-USERNAME.github.io`.
 
-If that address is not `https://nobudgetstudios.github.io`, replace it in the first lines of `index.html`, `creator.html` and `journey.html` (3 places each). Link previews in Discord and on social media need it.
+If that address is not `https://nobudgetstudios.github.io/NoBudgetStudios_Website/`, replace it in the first lines of `index.html`, `creator.html` and `journey.html` (3 places each). Link previews in Discord and on social media need it.
 
 Every later push to `main` updates the site.
 
