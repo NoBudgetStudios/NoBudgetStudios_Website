@@ -1,6 +1,6 @@
 /* The studio sign on the start page: the original NBS logo as a neon sign you can touch.
    It leans towards the mouse, letters light up like neon tubes in the colour of the game behind them,
-   and the gamepad lifts off the sign. Its cross and its buttons change the game. */
+   and the gamepad lifts off the sign. On a phone it leans as you tilt the phone and follows your finger. Its cross and its buttons change the game. */
 (function () {
   const sign = document.getElementById("sign"); if (!sign) return;
   const { Motion, Hero } = window, X0 = 164, Y0 = 668, W = 1640, H = 712; // the units of the original artwork
@@ -45,13 +45,29 @@
   let mouse = null, over = false, before = 0;
   const hero = document.getElementById("hero");
   hero.addEventListener("pointermove", e => { if (e.pointerType !== "touch") { mouse = { x: e.clientX, y: e.clientY }; wake(); } });
-  hero.addEventListener("pointerleave", () => { mouse = null; over = false; wake(); });
+  hero.addEventListener("pointerleave", e => { if (e.pointerType !== "touch") { mouse = null; over = false; wake(); } });
+
+  /* ---------- Phones: a finger works like the mouse, tilting the phone leans the sign ---------- */
+  const handheld = matchMedia("(hover:none),(pointer:coarse)");
+  let letGo = 0, rest = null; const gyro = { x: 0, y: 0, on: false };
+  ["pointerdown", "pointermove"].forEach(n => sign.addEventListener(n, e => { if (e.pointerType === "touch") { clearTimeout(letGo); mouse = { x: e.clientX, y: e.clientY }; wake(); } }));
+  ["pointerup", "pointercancel"].forEach(n => sign.addEventListener(n, e => { if (e.pointerType === "touch") { clearTimeout(letGo); letGo = setTimeout(() => mouse = null, n === "pointerup" ? 450 : 0); } }));
+  addEventListener("deviceorientation", e => {
+    if (e.gamma === null || e.beta === null || !visible || !handheld.matches) return;
+    const turn = (screen.orientation ? screen.orientation.angle : 0) * Math.PI / 180, c = Math.cos(turn), s = Math.sin(turn);
+    const a = e.gamma * c + e.beta * s, b = e.beta * c - e.gamma * s, cap = v => Math.max(-1, Math.min(1, v / 16));
+    if (!rest || Math.abs(a - rest.a) > 60 || Math.abs(b - rest.b) > 60) rest = { a, b };
+    rest.a += (a - rest.a) * .004; rest.b += (b - rest.b) * .004; // however the phone is held soon counts as level
+    gyro.x = cap(a - rest.a); gyro.y = cap(b - rest.b); gyro.on = true;
+  });
+  // With no finger on the sign, a light wanders over it and goes where the phone is tilted
+  const wander = now => { const r = gyro.on ? .45 : .85; return { x: 984 + Math.sin(now / 1900) * 800 * r + gyro.x * 760, y: 1010 + Math.sin(now / 1300) * 240 * r + gyro.y * 300 }; };
 
   function frame(now) {
     raf = 0; if (!k) return;
     const live = Motion.on;
     // The mouse in the units of the artwork
-    const p = mouse && at(mouse);
+    const hand = handheld.matches, p = mouse ? at(mouse) : live && hand ? wander(now) : null;
     over = !!p && p.x > X0 - 40 && p.x < X0 + W + 40 && p.y > Y0 - 40 && p.y < Y0 + H + 40;
 
     /* Light */
@@ -82,7 +98,7 @@
     /* Weight */
     const far = p ? Math.max(-1.2, Math.min(1.2, (p.x - 984) / 820)) : 0, high = p ? Math.max(-1.2, Math.min(1.2, (p.y - 1000) / 420)) : 0;
     const drift = live && !p ? Math.sin(now / 1700) : 0;
-    ry.step(live ? far * 9 + drift * 2.4 : 0); rx.step(live ? -high * 7 + drift : 0);
+    ry.step(live ? far * (hand ? 17 : 9) + drift * 2.4 : 0); rx.step(live ? -high * (hand ? 13 : 7) + drift : 0);
     const near = p ? Math.exp(-((Math.hypot(p.x - 1450, p.y - 1030) / 330) ** 2)) : 0;
     lift.step(live ? .3 + near * .7 : 0); roll.step(0);
     const push = Math.max(-1, Math.min(1, ry.v - before)); before = ry.v;

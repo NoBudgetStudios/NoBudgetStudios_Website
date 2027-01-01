@@ -372,12 +372,16 @@ section{scroll-margin-top:0}
   .cards .pane{aspect-ratio:16/9}
   .table{padding:16px}
   .hero-foot{grid-template-columns:minmax(0,1fr);gap:20px}
+  .hero{height:auto;min-height:100svh;padding-top:88px} /* the sign never slides under the menu */
   .hero-line{margin-top:clamp(16px,6vw,30px)}
   .hero-games{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
-  .sign{max-width:460px;width:100%}
+  .sign{max-width:460px;width:100%;perspective:620px;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   .hero-scene::after{inset:14% 0 0;background:linear-gradient(#0000,#14110f99 20%,#14110fb8 45%,#14110fe6 72%,#14110f)}
   .hero-scene [data-scene=cards]{object-position:71% 50%}
-  .motion{top:auto;top:66px}
+  /* Only the sign for pause or play, in the corner the logo takes later */
+  .motion{left:calc(var(--pad) - 10px);top:10px;width:44px;height:44px;padding:0;font-size:0;line-height:0;display:flex;align-items:center;justify-content:center}
+  .motion::before{content:"";width:16px;height:18px;background:linear-gradient(90deg,#fff 5px,#0000 5px 11px,#fff 11px)}
+  .motion[aria-pressed=true]::before{background:#fff;clip-path:polygon(8% 0,100% 50%,8% 100%)}
   .nav{padding-block:10px}
   .nav-mark{width:42px}
   .nav nav{gap:0;font-size:.95rem}
@@ -398,4 +402,5 @@ section{scroll-margin-top:0}
   .squad{gap:8px}.squad button{font-size:.875rem}
   .sheet-tools{width:100%}.sheet-tools .btn{flex:1 1 auto;padding-inline:12px;white-space:nowrap}
 }
-@media (max-width:350px){.nav nav{font-size:.85rem}.nav nav a{padding-inline:6px}.nav nav .nav-cta{padding-inline:9px}}
+@media (max-width:350px){
+  .hero-games a{font-size:.9rem}.nav nav{font-size:.85rem}.nav nav a{padding-inline:6px}.nav nav .nav-cta{padding-inline:9px}}
