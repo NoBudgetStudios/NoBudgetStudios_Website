@@ -48,13 +48,9 @@
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px clamp(32px,5vw,80px);align-items:center;padding-block:clamp(44px,4.6vw,72px)}
 .tale .school{margin-top:12px;font-weight:800}
 /* University logos: stamped onto the page when you reach them */
-.degree .tale{max-width:none}
-/* the words flow around the logo */
-.uni{float:right;height:auto;margin:0 0 10px clamp(20px,3vw,48px);shape-margin:clamp(18px,2.6vw,40px)}
-.uni.auth{width:clamp(124px,17vw,250px);shape-outside:circle(50%)}
-.uni.uom{width:clamp(150px,22vw,320px)}
-.degree .tale::after{content:"";display:block;clear:both}
-.degree .uni+p{margin-top:0}
+.with-logo{display:flex;align-items:center;gap:clamp(12px,1.4vw,24px)}
+.uni{flex:none;width:auto;height:clamp(62px,5.6vw,92px)}
+@media (min-width:385px){.with-logo h2{white-space:nowrap}}
 .uni.wait{opacity:0;transform:scale(1.7) rotate(-14deg)}
 @media (prefers-reduced-motion:no-preference){.uni{transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .2s}}
 #papers{align-items:start}
