@@ -53,6 +53,14 @@
 .uni.wait{opacity:0;transform:scale(1.7) rotate(-14deg)}
 @media (prefers-reduced-motion:no-preference){.uni{transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .2s}}
 .tale .tech{margin-top:14px;font-size:.95rem;line-height:1.55;color:#6b625b}
+/* Places I worked, newest first */
+.jobs{list-style:none;margin:0;padding:0}
+.jobs li{display:grid;grid-template-columns:7.4em minmax(0,1fr);gap:2px clamp(12px,1.6vw,26px);padding-block:11px}
+.jobs li:first-child{padding-top:0}.jobs li:last-child{padding-bottom:0}
+.jobs li+li{border-top:1px solid #14110f1f}
+.jobs .when{font-weight:700;line-height:1.4;color:#c22a14;white-space:nowrap;font-variant-numeric:tabular-nums}
+.jobs h3{font-size:1.0625rem;line-height:1.4;letter-spacing:-.01em}
+.jobs p{line-height:1.5;text-wrap:pretty}.jobs :is(h3,.role){display:inline}.jobs h3{margin-right:.5em}.jobs .role{display:inline-block;font-size:.95rem;color:#6b625b}.jobs .role+p{margin-top:2px}
 .papers{list-style:none;margin:0;padding:0}
 .papers li{padding-block:11px}
 .papers li:first-child{padding-top:0}
@@ -175,6 +183,7 @@
   .made-row a,.made-row a:nth-child(-n+2){grid-column:auto}
 }
 @media (max-width:560px){
+  .jobs li{grid-template-columns:minmax(0,1fr)}
   .laurels{gap:28px 14px}
   .laurel h3{font-size:1.2rem}
   .laurel p{font-size:.95rem}
