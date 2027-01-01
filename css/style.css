@@ -200,14 +200,10 @@ section{scroll-margin-top:0}
 /* The official Steam box */
 .steam{max-width:646px;margin-top:20px;border-radius:8px;overflow:hidden;background:#282e39}
 .steam iframe{display:block;border:0;width:100%;height:190px}
-/* Press: under the logo on PC, after the Steam box on phones */
-.said{list-style:none;margin:0;padding:0;max-width:600px;border-bottom:1px solid #ffffff2e}
-.said a{position:relative;display:block;padding:10px 44px 11px 0;border-top:1px solid #ffffff2e;text-decoration:none;transition:padding .2s,background-color .2s}
-.said strong{display:block;font-size:clamp(1.08rem,1.3vw,1.3rem);font-weight:800;line-height:1.3;letter-spacing:-.015em;text-wrap:balance}
-.said a>span:not(.sr){display:block;font-size:.95rem;line-height:1.45;color:#ffffffc7}.said b{color:#ffb49c;font-weight:700}
-.said a::after{content:"";position:absolute;right:8px;top:50%;width:10px;height:10px;border:solid var(--hue);border-width:3px 3px 0 0;transform:translateY(-50%) rotate(45deg);transition:right .2s}
-.said a:hover,.said a:focus-visible{background:#ffffff12;padding-left:12px}.said a:hover::after{right:2px}
-@media (min-width:861px){.mechanis .cols{grid-template-rows:auto auto}.mechanis .ghead-name{align-self:end}.mechanis .ghead-text{grid-column:2;grid-row:1/3}.mechanis .said{grid-column:1;grid-row:2;align-self:start;width:100%}}
+/* Press kit: under the logo on PC, after the Steam box on phones */
+.kit{justify-self:start;gap:12px;background:var(--hue);color:#180804;font-weight:800}
+.kit:hover{background:#ff7a54}
+@media (min-width:861px){.mechanis .cols{grid-template-rows:auto auto}.mechanis .ghead-name{align-self:end}.mechanis .ghead-text{grid-column:2;grid-row:1/3}.mechanis .kit{grid-column:1;grid-row:2;align-self:start;margin-top:6px}}
 .t-mechanis svg+svg{margin-top:12px}
 .lock{display:grid;place-items:center}
 .lock canvas,.walk canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s}
