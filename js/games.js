@@ -318,9 +318,10 @@
     paint();
 
     // The same walk in 3D. Lights die from the far end as the noise grows, and it stands under the nearest dead one.
+    // It is never pushed along: it stays on its spot, and when you walk up to it unheard it flickers and is gone.
     Scenes.near(stage, () => {
-      const canvas = $("walkCanvas"), tape = $("walkTape"), GOAL = 26.6, L = [1, 1, 1, 1, 1, 1], lag = [0, 0, 0, 0, 0, 0], look = [0, 0], aim = [0, 0], T = f => "assets/tex/" + f + ".webp";
-      let z = 0, hz = -99, red = 0, quiet = 0, sway = 0, clockText = "";
+      const NEAR = 4.6, canvas = $("walkCanvas"), tape = $("walkTape"), GOAL = 26.6, L = [1, 1, 1, 1, 1, 1], lag = [0, 0, 0, 0, 0, 0], look = [0, 0], aim = [0, 0], T = f => "assets/tex/" + f + ".webp";
+      let z = 0, hz = -99, red = 0, post = -99, flick = 0, since2 = 9, quiet = 0, sway = 0, clockText = "";
       scene = Scenes.stage(canvas, Scenes.VOX, { pixels: 1e6, textures: { wall: T("wall"), walln: T("wall-n"), carpet: T("carpet"), ceil_: T("ceiling"), exit_: T("exit"), hears: T("hears") },
         onready: () => stage.classList.add("gl"), onfail: () => { stage.classList.remove("gl"); scene = null; },
         tick(dt, time) {
@@ -330,7 +331,7 @@
           const ahead = L.map((_, i) => i).filter(i => 2.5 + i * 5 > z + 1.2).reverse(); let stand = -99;
           L.forEach((v, i) => {
             const rank = ahead.indexOf(i), dead = caught || rank >= 0 && noise > .16 + .7 * rank / Math.max(1, ahead.length - 1 || 1);
-            if (dead && !caught && rank >= 0) stand = 2.5 + i * 5;
+            if (dead && !caught && rank >= 0 && stand < 0 && 1.6 + i * 5 > z + NEAR + 1.5) stand = 1.6 + i * 5;
             lag[i] = dead ? Math.min(1, lag[i] + dt * 3.2) : Math.max(0, lag[i] - dt * 1.4);
             const stutter = calm ? 1 : lag[i] > 0 && lag[i] < 1 ? (Math.sin(lag[i] * 23 + i) > -.1 ? 1 : .25) : 1, hum = calm ? 1 : 1 - .05 * Math.max(0, Math.sin(time * 9 + i * 2.1)) - (i === 2 ? .25 * (Math.sin(time * 1.7) > .93) : 0);
             L[i] = (1 - lag[i]) * stutter * hum;
@@ -340,15 +341,23 @@
             const s = calm ? 9 : since; if (s < .55) { hz = -99; red = 0; } else {
               const k = 1 - Math.exp(-(s - .55) * 7); hz = z + 2.6 - 1.32 * k; open = .25 + .75 * k + (calm ? 0 : .06 * Math.sin(time * 5)); lunge = k; wantRed = .95; pitch = .34 * k; shake = calm ? 0 : Math.exp(-(s - .55) * 1.6);
               const near = L.findIndex((_, i) => 2.5 + i * 5 > z + .5); if (near >= 0) L[near] = .42 * k; if (s < .7) red = .95; }
-          } else if (!out && stand > z + 1) { hz = Math.max(stand - .9, z + 2.4); wantRed = .35 + noise * .8; open = Math.max(0, noise - .7) * 1.2; } else if (lag.every(v => v < .5) || out) hz = -99;
-          red = hz < -50 ? 0 : ease(red, wantRed, 6);
+          } else {
+            // it takes one spot and keeps it until the lights are back or you are close; only then it stutters out
+            since2 += dt; const leave = out || post > 0 && (z > post - NEAR || lag.every(v => v < .5));
+            if (post < 0 && stand > 0 && !out && since2 > .7) { post = stand; since2 = flick = 0; }
+            else if (post > 0 && (leave || flick)) { flick += dt; if (calm || flick > .5) { post = -99; since2 = flick = 0; } }
+            const near = Math.max(0, 1 - (post - z) / 16), twitch = held && Math.sin(time * 17) + Math.sin(time * 6.3) > 1.75 - .75 * near; // the closer you walk, the more it twitches
+            const gone = !calm && (flick ? Math.sin(flick * 50) < flick * 3 - .7 : since2 < .3 ? Math.sin(since2 * 42) < 0 : twitch);
+            hz = post > 0 && !gone ? post : -99; wantRed = post > 0 ? (.35 + noise * .8) * (gone ? .3 : flick ? 1.5 : 1) : 0; open = Math.max(0, noise - .7) * 1.2;
+          }
+          red = hz < -50 ? 0 : ease(red, wantRed, flick ? 40 : 6);
           sway += dt; const st = calm ? 0 : step * 6.2, b = calm ? 0 : 1; quiet = ease(quiet, held ? 1 : 0, 6);
           look[0] = ease(look[0], aim[0] * (caught ? .04 : .16), 4); look[1] = ease(look[1], aim[1] * .07 + pitch, caught ? 12 : 4);
           scene.u = { NM: 82, NB: 2, Z: z + (out ? Math.min(1.1, since * 1.2) : 0), EX: caught ? .12 : 1 - .55 * noise, HZ: hz, OP: open, LU: lunge, RED: red, L, fov: canvas.clientWidth < canvas.clientHeight ? 1.25 : 1.32,
             look: [look[0] + b * Math.sin(sway * .43) * .012, look[1] + b * Math.sin(sway * .61) * .008, 0], bob: [b * Math.sin(st * .5) * .035 * quiet, b * (Math.abs(Math.sin(st * .5)) * .05 * quiet + Math.sin(sway * 1.3) * .008), b * (Math.sin(st * .5) * .006 * quiet + shake * .03 * Math.sin(time * 31))] };
           scene.post = { vhs: 1, glow: .17, noise: calm ? noise * .3 : caught ? .5 + shake * .5 : noise, white: out ? Math.min(.88, calm ? .88 : since * .9) : Math.max(0, (z / GOAL - .93) * 3), shake };
           const t = 187 * 60 + Math.floor(time), s = [t / 3600 | 0, (t / 60 | 0) % 60, t % 60].map(n => String(n).padStart(2, "0")).join(":"); if (s !== clockText) { clockText = s; tape.innerHTML = "OCT 30 1987<br>" + s; }
-          return held || noise > 0 && !over || over && since < 3 || lag.some(v => v > 0 && v < 1);
+          return held || flick || since2 < .4 || noise > 0 && !over || over && since < 3 || lag.some(v => v > 0 && v < 1);
         } });
       if (!scene) return;
       stage.addEventListener("pointermove", e => { const r = stage.getBoundingClientRect(); aim[0] = (e.clientX - r.left) / r.width * 2 - 1; aim[1] = 1 - (e.clientY - r.top) / r.height * 2; scene && scene.wake(); });
@@ -357,31 +366,33 @@
 
   /* ---------- Sanctum Ignis: play a card, watch it happen in the game ---------- */
   (function () {
-    const mark = { // drawn for this page: a line of salt, a drop of oil, an open mouth, a warding circle
-      salt: '<path d="M50 14v72M38 26h24M38 74h24M20 50h60M31 41l-11 9 11 9M69 41l11 9-11 9"/>',
-      oil: '<path d="M50 12C38 32 29 43 29 59a21 21 0 0 0 42 0C71 43 62 32 50 12ZM50 44v30M41 54h18"/>',
-      psalm: '<path d="M14 50Q50 20 86 50Q50 80 14 50ZM26 50h48M50 12v14M50 74v14M34 17l4 11M66 17l-4 11M34 83l4-11M66 83l-4-11"/>',
-      chalk: '<circle cx="50" cy="50" r="37"/><circle cx="50" cy="50" r="28"/><path d="M50 22 74.200 64H25.800ZM50 78 25.800 36H74.200Z"/>' };
     const C = [["salt", "Salt Line", 1, "Gain 1 Defense.", "Deal 1 Damage."], ["oil", "Blessed Oil", 1, "Heal 1 Life.", "Deal 1 Damage."],
       ["psalm", "Whispered Psalm", 1, "Draw 2 Cards.", "The Opponent discards 2 Cards."], ["chalk", "Chalk Circle", 2, "Gain 2 Defense.", "Deal 2 Damage."]];
     const hand = $("riteHand"), v = $("riteVideo"), text = $("riteText"); let busy = null;
-    const frame = '<svg class="rite-frame" viewBox="0 0 200 300" aria-hidden="true"><path d="M14 30 30 14H170L186 30V270L170 286H30L14 270ZM22 34 34 22H166L178 34V266L166 278H34L22 266Z"/><path d="M22 150H62M138 150H178M100 98 152 150 100 202 48 150Z"/></svg>';
     function play(card, k, name, rev, words) {
       if (busy) busy.classList.remove("up", "down"); busy = card; card.classList.add(rev ? "down" : "up");
       text.textContent = `${name}, ${rev ? "reversed" : "upright"}. ${words}`; $("rite").classList.toggle("burn", rev);
       v.src = `assets/video/rite-${k}-${rev ? 1 : 0}.mp4`; v.controls = !Motion.on; if (Motion.on) v.play().catch(() => {});
     }
     v.addEventListener("ended", () => { if (busy) busy.classList.remove("up", "down"); busy = null; $("rite").classList.remove("burn"); });
+    // Built like the game's cards: a room far behind, a relic standing out of it, and a bronze frame over both.
+    // The two buttons lie flat on top and never turn, so the half under the pointer stays the half you play.
+    const A = "assets/rite/", face = (cost, name, words, rev) => `<div class="rite-face${rev ? " rev" : ""}"><i>${cost}</i><b>${name}</b><span>${words}</span></div>`;
     C.forEach(([k, name, cost, up, down], i) => {
-      const card = document.createElement("div"); card.className = "rite-card"; card.style.setProperty("--i", i - 1.5);
-      card.innerHTML = `<div class="rite-in">${frame}<svg class="rite-mark" viewBox="0 0 100 100" aria-hidden="true">${mark[k]}</svg></div>`;
+      const card = document.createElement("div"); card.className = "rite-card"; card.style.setProperty("--i", i);
+      card.innerHTML = `<div class="rite-in" aria-hidden="true"><div class="rite-slab"></div><div class="rite-room"><img src="${A + k}-room.webp" width="400" height="600" loading="lazy" alt=""></div>`
+        + `<img class="rite-relic" src="${A + k}.webp" width="340" height="310" loading="lazy" alt=""><img class="rite-frame" src="${A}frame.webp" width="480" height="720" loading="lazy" alt=""><div class="rite-shine"></div>${face(cost, name, up)}${face(cost, name, down, true)}</div>`;
       [[up, false], [down, true]].forEach(([words, rev]) => {
-        const b = document.createElement("button"); b.type = "button"; b.className = rev ? "rite-half rev" : "rite-half"; b.innerHTML = `<i>${cost}</i><b>${name}</b><span>${words}</span>`;
+        const b = document.createElement("button"); b.type = "button"; b.className = rev ? "rite-half rev" : "rite-half";
         b.setAttribute("aria-label", `Play ${name} ${rev ? "reversed" : "upright"}: ${words}`);
         const lean = on => card.classList.toggle("lean", on && rev);
-        b.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") lean(true); }); card.addEventListener("pointerleave", () => lean(false)); b.addEventListener("focus", () => { if (b.matches(":focus-visible")) lean(true); }); b.addEventListener("blur", () => lean(false));
-        b.addEventListener("click", () => play(card, k, name, rev, words)); card.firstChild.append(b);
+        b.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") lean(true); });
+        b.addEventListener("focus", () => { if (b.matches(":focus-visible")) lean(true); }); b.addEventListener("blur", () => lean(false));
+        b.addEventListener("click", () => play(card, k, name, rev, words)); card.append(b);
       });
+      const tilt = (x, y) => { card.style.setProperty("--x", x.toFixed(3)); card.style.setProperty("--y", y.toFixed(3)); };
+      card.addEventListener("pointermove", e => { if (!Motion.on || e.pointerType === "touch") return; const r = card.getBoundingClientRect(), c = v => Math.max(-1, Math.min(1, v)); tilt(c((e.clientX - r.left) / r.width * 2 - 1), c((e.clientY - r.top) / r.height * 2 - 1)); });
+      card.addEventListener("pointerleave", () => { card.classList.remove("lean"); tilt(0, 0); });
       hand.append(card);
     });
   })();
@@ -398,6 +409,30 @@
     let yaw = 0, pitch = 0, goalYaw = 0, goalPitch = 0, fov = 1.25, sway = [0, 0], swayGoal = [0, 0], keys = 0;
     const door = () => [SPOTS[spot].yaw * D, SPOTS[spot].pitch * D, Math.max(.10, 1.25 / SPOTS[spot].dist)];
     const enter = i => { spot = i; phase = "day"; since = i ? 3 : 0; misses = 0; yaw = goalYaw = SPOTS[i].start * D; pitch = goalPitch = .15; E = 0; gx = -1.4; stop = 0; };
+    // Six giants, as the game builds and walks them: diagonal legs move together and a foot on the ground stays there
+    const HIPS = [[-8, -4, -16], [8, -4, -16], [-8, -4, 16], [8, -4, 16]], THIGH = 55, SHIN = 62, TALL = 105.2, STEP = 17, SUN = 15 * D;
+    const herd = { G: new Float32Array(24), GB: new Float32Array(24), LG: new Float32Array(216), EY: new Float32Array(18) }; let walked = 0, lastX = 0;
+    function giant(i, az, far, turned, crouch, gone, look, open) {
+      const px = Math.sin(az) * far, pz = Math.cos(az) * far, h = az - Math.PI / 2 * (1 - turned), phase = gone / (STEP * 4) * Math.PI * 2, tilt = .20 * crouch;
+      const y = TALL - 27 * crouch + Math.abs(Math.sin(phase)) * 1.6, ct = Math.cos(tilt), st = Math.sin(tilt), ch = Math.cos(h), sh = Math.sin(h);
+      const vx = -px * ch + pz * sh, vz = -px * sh - pz * ch, twist = Math.max(-1.45, Math.min(1.45, Math.atan2(-vx, -vz))) * look, nod = (Math.atan2(y, far) * .95 - tilt) * look;
+      herd.G.set([px, pz, h, y], i * 4); herd.GB.set([tilt, twist, nod, open], i * 4);
+      HIPS.forEach(([hx, hy, hz], k) => {
+        const t = ((phase / Math.PI + (k === 0 || k === 3 ? 0 : 1)) % 2 + 2) % 2, s = t - 1, swing = t < 1 ? 1 - 2 * t : -1 + 2 * s * s * (3 - 2 * s), side = Math.sign(hx);
+        const H = [hx, y + hy * ct + hz * st, -hy * st + hz * ct], F = [side * (13.3 + 12 * crouch), t < 1 ? 0 : Math.sin(s * Math.PI) * 9, hz * (1 + .25 * crouch) - swing * STEP];
+        const v = F.map((n, j) => n - H[j]), d = Math.min(THIGH + SHIN - .01, Math.hypot(...v)), u = v.map(n => n / d), a = (THIGH * THIGH - SHIN * SHIN + d * d) / (2 * d), out = Math.sqrt(Math.max(0, THIGH * THIGH - a * a));
+        const w = [side - u[0] * side * u[0], -u[1] * side * u[0], -u[2] * side * u[0]], l = Math.hypot(...w); // the knee folds outwards
+        herd.LG.set([...H, ...H.map((n, j) => n + u[j] * a + w[j] / l * out), ...F], (i * 4 + k) * 9);
+      });
+      // where its eye is in the sky, for the glow
+      const cn = Math.cos(nod), sn = Math.sin(nod), ex = -Math.sin(twist) * 10.2 * cn, ez0 = -21 - Math.cos(twist) * 10.2 * cn, ey0 = .5 - sn * 10.2, ey = y + ey0 * ct + ez0 * st, ez = -ey0 * st + ez0 * ct, wx = px + ex * ch + ez * sh, wz = pz - ex * sh + ez * ch;
+      const facing = Math.max(0, Math.cos(Math.atan2(-vx, -vz) - twist)) ** 3; herd.EY.set([Math.atan2(wx, wz), Math.atan2(ey - 1.6, Math.hypot(wx, wz)), E * look * facing * (i ? .55 : 1 + 2.2 * open)], i * 3);
+    }
+    function march(time) {
+      const s = stop * stop * (3 - 2 * stop), move = Math.abs(gx - lastX); if (move < .2) walked += move * 197; lastX = gx;
+      giant(0, SUN + gx, 197 - 86 * s, s, s, walked + 21 + s * 102, phase === "day" ? 0 : Math.max(E * E, s), s);
+      for (let i = 0; i < 5; i++) { const far = (300 + 46 * Math.sin(i * 2.3)) * (spot === 2 ? .74 : 1), az = .024 * time * (.8 + .1 * i) + i * 1.31 + 2.2; giant(i + 1, az, far, 0, 0, az * far, E * E, 0); }
+    }
     const offset = () => { const d = door(); return [turn(d[0] - yaw), d[1] - pitch]; };
     const inView = () => { const o = offset(), w = Math.atan(canvas.clientWidth / Math.max(1, canvas.clientHeight) / fov); return Math.abs(o[0]) < w * .92 && Math.abs(o[1]) < .6; };
     function open() {
@@ -425,13 +460,13 @@
         if (since > len) { phase = "day"; since = 0; misses++; }
       } else if (phase === "open") {
         white = Math.max(0, Math.min(1, (since - 1.1) / .9));
-        if (since > 2.3) { if (spot < 2) enter(spot + 1); else { phase = "look"; since = 0; E = 1; gx = 0; goalYaw = 15 * D; yaw = goalYaw + .9; pitch = 0; goalPitch = .36; say("It has stopped walking."); } }
+        if (since > 2.3) { if (spot < 2) enter(spot + 1); else { phase = "look"; since = 0; E = 1; gx = 0; goalYaw = 15 * D; yaw = goalYaw + .9; pitch = 0; goalPitch = .50; say("It has stopped walking."); } }
       } else if (phase === "look") { E = 1; gx = 0; stop = calm ? 1 : Math.max(0, Math.min(1, (since - 1.6) / 2.4)); if (since > 4) { say("It looked back."); } if (since > 6.5) { phase = "end"; say("It looked back. The afternoon starts again."); } }
       if (phase !== "open") white = Math.max(0, white - dt * 1.3);
       label();
     }
     Scenes.near(stage, () => {
-      if (!SPOTS.length) return; enter(0); const T = f => "assets/town/" + f + ".webp", tex = {}; for (let i = 0; i < 3; i++) for (const n of ["day", "other", "mask"]) tex[n + i] = T(n + i);
+      if (!SPOTS.length) return; enter(0); const T = f => "assets/town/" + f + ".webp", tex = {}; for (let i = 0; i < 3; i++) for (const n of ["day", "other", "mask"]) tex[n + i] = T(n + i); tex.hull = T("hull");
       scene = Scenes.stage(canvas, Scenes.TOWN, { pixels: 1.5e6, textures: tex, onready: () => { stage.classList.add("gl"); since = 0; }, onfail: () => { stage.classList.remove("gl"); scene = null; },
         tick(dt, time) {
           const calm = !Motion.on, ease = (a, b, k) => calm ? b : a + (b - a) * (1 - Math.exp(-dt * k)); if (seen) rules(dt);
@@ -440,7 +475,8 @@
           const narrow = canvas.clientWidth < canvas.clientHeight; const zoom = phase === "open" ? 1 + 2.6 * Math.min(1, since / 2) ** 2 : 1; fov = (narrow ? 1.45 : 1.2) * zoom * (phase === "look" || phase === "end" ? 1 + .35 * stop : 1);
           for (let i = 0; i < 2; i++) sway[i] = ease(sway[i], swayGoal[i], 3);
           const shake = calm ? 0 : phase === "day" ? .0025 * Math.max(0, Math.sin(time * 2.3)) ** 12 * Math.min(1, since / 5) : phase === "look" ? .004 * Math.max(0, 1 - since / 3) : 0;
-          scene.u = { K: spot, yaw: yaw + sway[0] * .07 + (calm ? 0 : Math.sin(time * .31) * .010) + (Math.random() - .5) * shake * 4, pitch: pitch + sway[1] * .035 + (calm ? 0 : Math.sin(time * .53) * .006) + (Math.random() - .5) * shake * 6, fov, E, gx, stop, hot: hover ? 1 : .45, calm: calm ? 1 : 0, door: door() };
+          march(time);
+          scene.u = { ...herd, K: spot, yaw: yaw + sway[0] * .07 + (calm ? 0 : Math.sin(time * .31) * .010) + (Math.random() - .5) * shake * 4, pitch: pitch + sway[1] * .035 + (calm ? 0 : Math.sin(time * .53) * .006) + (Math.random() - .5) * shake * 6, fov, E, stop, hot: hover ? 1 : .45, calm: calm ? 1 : 0, door: door() };
           scene.post = { vhs: calm ? 0 : .22 + .5 * E * (1 - E) * 4, glow: .15 + .07 * E, noise: .12 + .35 * E, white, shake: 0 };
           return true; // the afternoon keeps going even with motion paused: only the changes are then instant
         } });

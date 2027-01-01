@@ -256,7 +256,7 @@ section{scroll-margin-top:0}
 .vox h2 img{width:clamp(310px,40.5vw,645px);height:auto;margin-left:-6px}
 .flash{color:#ffffffa6;font-size:.95rem}
 .walk-ui{bottom:var(--in)}
-.walk-ui p{font-weight:600;font-size:clamp(1.05rem,1.5vw,1.3rem);margin-bottom:16px;max-width:46em}
+.walk-ui p{text-shadow:0 1px 3px #000c,0 0 14px #000a;font-weight:600;font-size:clamp(1.05rem,1.5vw,1.3rem);margin-bottom:16px;max-width:46em}
 .walk-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 #walkBtn{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;min-width:170px;min-height:60px}
 .noise{position:relative;flex:1;min-width:150px;max-width:420px;height:34px;-webkit-mask:repeating-linear-gradient(90deg,#000 0 5px,#0000 5px 9px);mask:repeating-linear-gradient(90deg,#000 0 5px,#0000 5px 9px);background:#ffffff33;border-right:5px solid #ff2a1a;overflow:hidden}
@@ -278,21 +278,42 @@ section{scroll-margin-top:0}
 .rite-view video{width:100%;aspect-ratio:16/9;object-fit:cover;-webkit-mask:linear-gradient(90deg,#0000,#000 16%,#000 84%,#0000),linear-gradient(#0000,#000 14%,#000 86%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 16%,#000 84%,#0000),linear-gradient(#0000,#000 14%,#000 86%,#0000);mask-composite:intersect}
 .rite-view p{position:relative;margin:-6px auto 0;text-align:center;font:600 clamp(1.3rem,1.9vw,1.75rem)/1.2 Cormorant,Georgia,serif;color:var(--glow);text-shadow:0 0 18px #0b0302,0 0 4px #0b0302;text-wrap:balance}
 .rite-hand{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;gap:16px}
-.rite-card{position:relative;width:clamp(130px,min(12.5vw,18.6svh),200px);aspect-ratio:2/3;transition:transform .45s cubic-bezier(.2,.9,.3,1)}
-.rite-card:hover,.rite-card:focus-within{transform:translateY(-6px)}
-.rite-card.up,.rite-card.down{transform:scale(1.04)}
-.rite-in{position:absolute;inset:0;transition:transform .65s cubic-bezier(.5,0,.15,1),box-shadow .4s;border-radius:10px;background:radial-gradient(circle at 50% 50%,#4a1a0c,#200a06 58%,#120503);box-shadow:0 0 0 1px #000,0 18px 34px #0009}
-.lean .rite-in,.down .rite-in{transform:rotate(180deg)}
-.up .rite-in{box-shadow:0 0 0 1px #ffcf87,0 0 70px #ffb24a99}.down .rite-in{box-shadow:0 0 0 1px #ff5a2a,0 0 80px #ff3a0acc}
-.rite-in svg{position:absolute;fill:none;stroke:#d9a45c;stroke-width:1.5}
-.rite-frame{inset:0;width:100%;height:100%}
-.rite-mark{width:31%;left:34.5%;top:39.7%;filter:drop-shadow(0 0 6px #ff9a3c)}.rite-in .rite-mark{stroke:#ffd9a0;stroke-width:3.4}
-.rite-half{position:absolute;inset:0 0 50%;border:0;background:none;color:#ffe6bd;text-align:center;padding:17% 7% 0;display:flex;flex-direction:column;gap:3px;border-radius:10px 10px 0 0}
-.rite-half.rev{inset:50% 0 0;transform:rotate(180deg);color:#ff9f78}
-.rite-half b{white-space:nowrap;font:600 clamp(1.02rem,1.2vw,1.25rem)/1 Cormorant,Georgia,serif}
-.rite-half span{font-size:clamp(.8rem,.92vw,.92rem);line-height:1.2;font-weight:600}
-.rite-half i{position:absolute;left:14%;top:9%;font:600 1.05rem/1 Cormorant,Georgia,serif}
-.rite-half:focus-visible{outline-offset:-6px}
+/* A card has real depth: --x and --y follow the pointer, --s is the slow sway of candlelight when nobody touches it */
+@property --x{syntax:"<number>";inherits:true;initial-value:0}
+@property --y{syntax:"<number>";inherits:true;initial-value:0}
+@property --s{syntax:"<number>";inherits:true;initial-value:0}
+@property --r{syntax:"<angle>";inherits:true;initial-value:0deg}
+@property --up{syntax:"<length>";inherits:true;initial-value:0px}
+.rite-card{--tx:calc(var(--x) + var(--s)*.45);--ty:calc(var(--y) + var(--s)*.22);position:relative;width:clamp(138px,min(14vw,21svh),224px);aspect-ratio:2/3;container-type:inline-size;perspective:760px;transition:--x .22s ease-out,--y .22s ease-out;animation:sway 7s ease-in-out calc(var(--i)*-1.9s) infinite alternate}
+@keyframes sway{from{--s:-1}to{--s:1}}
+.rite-card:hover,.rite-card:focus-within,.rite-card.up,.rite-card.down{z-index:2}
+.rite-card::before{content:"";position:absolute;inset:0;border-radius:6%;background:var(--halo,#ff8a2a);filter:blur(14px);opacity:.3;transition:opacity .4s,background .4s;animation:candle 3.1s linear calc(var(--i)*-.8s) infinite}
+.rite-card:hover::before,.rite-card:focus-within::before{opacity:.6}
+.rite-card.up::before,.rite-card.down::before{--halo:#ffc066;opacity:1;inset:-7%;filter:blur(20px)}.rite-card.down::before{--halo:#ff3a0a}
+@keyframes candle{0%,100%{transform:scale(1)}18%{transform:scale(1.035)}31%{transform:scale(.985)}52%{transform:scale(1.02)}70%{transform:scale(.97)}84%{transform:scale(1.03)}}
+.rite-in{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none;transform:translateZ(var(--up)) rotateX(calc(var(--ty)*-13deg)) rotateY(calc(var(--tx)*15deg)) rotate(var(--r));transition:--r .42s cubic-bezier(.4,0,.15,1),--up .28s ease-out}
+.rite-card:hover .rite-in,.rite-card:focus-within .rite-in{--up:46px}
+.rite-card.up .rite-in,.rite-card.down .rite-in{--up:72px}
+.lean .rite-in,.down .rite-in{--r:180deg}
+.rite-in>*{position:absolute}
+.rite-slab{inset:.6%;border-radius:3cqw;background:#1a0703;transform:translateZ(-7px);box-shadow:0 0 0 1px #6b3a16,0 20px 34px 4px #000c}
+.rite-room{inset:1.5%;overflow:hidden;border-radius:2.5cqw;background:#120503}
+/* turned over, the card's own left is the viewer's right: --d goes from 1 to -1 with the turn, so every layer keeps sliding the right way */
+.rite-in{--d:cos(var(--r))}
+.rite-room img{position:absolute;left:-7%;top:-7%;width:114%;height:114%;object-fit:cover;transform:translate(calc(var(--tx)*var(--d)*5cqw),calc(var(--ty)*var(--d)*4cqw))}
+.rite-relic{width:58%;height:auto;left:21%;top:33.5%;filter:drop-shadow(0 3cqw 3cqw #000c);transform:translateZ(14px) translate(calc(var(--tx)*var(--d)*-3cqw),calc(var(--ty)*var(--d)*-2.2cqw))}
+.rite-frame,.rite-shine{inset:0;width:100%;height:100%;transform:translateZ(24px)}
+.rite-shine{opacity:.5;background:radial-gradient(circle at calc(50% + var(--tx)*var(--d)*55%) calc(40% + var(--ty)*var(--d)*50%),#ffe2a8cc,#ff9a3c44 22%,#0000 46%);-webkit-mask:url(../assets/rite/frame.webp) center/100% 100%;mask:url(../assets/rite/frame.webp) center/100% 100%;transition:opacity .4s}
+.rite-card:hover .rite-shine{opacity:.85}
+.rite-face{inset:0;transform:translateZ(28px);color:#ffe9c4;text-align:center;text-shadow:0 .6cqw 1.2cqw #000}
+.rite-face.rev{transform:translateZ(28px) rotate(180deg);color:#ff9f78}
+.rite-face>*{position:absolute;display:flex;align-items:center;justify-content:center}
+.rite-face i{left:7.4%;top:6.6%;width:14%;height:7.2%;font:700 8.6cqw/1 Cormorant,Georgia,serif;color:#fff3d8}
+.rite-face b{left:21%;right:21%;top:6.8%;height:7.2%;white-space:nowrap;font:700 7.7cqw/1 Cormorant,Georgia,serif}
+.rite-face span{left:15%;right:15%;top:15.5%;height:14.6%;font-size:7.5cqw;line-height:1.1;font-weight:700;text-wrap:balance}
+.rite-half{position:absolute;inset:0 0 50%;border:0;padding:0;background:none;border-radius:8px 8px 0 0}
+.rite-half.rev{inset:50% 0 0;border-radius:0 0 8px 8px}
+.rite-half:focus-visible{outline-offset:4px}
 
 /* Convergence */
 .converge{--from:#070b16;--bg:#150a18;color:#f6e6d2;--main:#ffb25a;--on:#231004}
@@ -396,8 +417,8 @@ section{scroll-margin-top:0}
   .nav nav .nav-cta{padding-inline:11px;margin-left:4px}
   .walk-tape{bottom:auto;top:56px}
   .rite{padding:0 0 20px}
-  .rite-hand{display:flex;justify-content:flex-start;overflow-x:auto;padding:14px var(--in);gap:14px;scroll-snap-type:x proximity}
-  .rite-card{flex:none;width:150px;scroll-snap-align:center}
+  .rite-hand{display:flex;justify-content:flex-start;overflow:auto hidden;padding:30px var(--in) 34px;gap:20px;scroll-snap-type:x proximity}
+  .rite-card{flex:none;width:186px;scroll-snap-align:center}
   .rite-view p{padding-inline:var(--in);min-height:2.4em}
   .town-ui .btn{width:100%}
   .foot-logo{display:contents}.foot-logo img{margin-right:30%}

@@ -189,44 +189,70 @@ void main(){vec2 u=(gl_FragCoord.xy*2.-R)/R.y;float j=h2(gl_FragCoord.xy+fract(T
   O=vec4(min(col*1.5,vec3(20.)),1.);}`;
 
   /* ------------------------------------------------ The street that never ends (360 degree views rendered inside Convergence) */
-  const TOWN = HEAD + `uniform float yaw,pitch,fov,E,gx,stop,hot,calm;uniform int K;uniform vec3 door;uniform sampler2D day0,day1,day2,other0,other1,other2,mask0,mask1,mask2;
+  const TOWN = HEAD + `uniform float yaw,pitch,fov,E,stop,hot,calm;uniform int K;uniform vec3 door;uniform vec4 G[6],GB[6];uniform vec3 LG[72],EY[6];uniform sampler2D hull;uniform sampler2D day0,day1,day2,other0,other1,other2,mask0,mask1,mask2;
 #define PI 3.14159265
 vec3 day(vec2 u){return K==0?textureLod(day0,u,0.).rgb:K==1?textureLod(day1,u,0.).rgb:textureLod(day2,u,0.).rgb;}
 vec3 other(vec2 u){return K==0?textureLod(other0,u,0.).rgb:K==1?textureLod(other1,u,0.).rgb:textureLod(other2,u,0.).rgb;}
 float sky(vec2 u){return K==0?textureLod(mask0,u,0.).r:K==1?textureLod(mask1,u,0.).r:textureLod(mask2,u,0.).r;}
-float seg(vec2 p,vec2 a,vec2 b,float r0,float r1){vec2 q=p-a,c=b-a;float h=clamp(dot(q,c)/dot(c,c),0.,1.);return length(q-c*h)-mix(r0,r1,h);}
-// A strider in profile: feet at 0, its back at 1
-float strider(vec2 p,float w,float turn){float bob=.006*sin(w*2.);vec2 b=p-vec2(0,.86+bob);float d=(length(b/vec2(mix(.19,.115,turn),mix(.034,.115,turn)))-1.)*.034;
-  d=min(d,(length((b-vec2(0,.02))/vec2(.10,.045))-1.)*.04);d=min(d,seg(b,vec2(.03,.03),vec2(.03,.17),.005,.002));d=min(d,seg(b,vec2(-.05,.03),vec2(-.055,.10),.004,.002));
-  for(int i=0;i<4;i++){float s=i<2?-1.:1.,ph=w+float(i)*1.9,sw=.055*sin(ph),lift=max(0.,cos(ph))*.045;float o=i%2==0?.05:.13;vec2 hip=vec2(s*o,-.01),kn=vec2(s*(o+.055)+sw*.6,-.37+lift*.5),ft=vec2(s*(o+.03)+sw,-.86-bob+lift);d=min(d,seg(b,hip,kn,.013,.009));d=min(d,seg(b,kn,ft,.010,.006));d=min(d,length(b-kn)-.015);}
-  return d;}
+// ---- The giant strider, box by box as in the game (metres): a long hull with a mast and a hanging cage, a head with one red eye, four folding legs. Its front is -Z.
+const int HN=10;
+const vec3 HC[10]=vec3[10](vec3(0),vec3(0,8,2),vec3(0,22,10),vec3(0,43,10),vec3(0,44.5,10),vec3(-5,-12.5,-5.7),vec3(0,-15,-5.7),vec3(4,-13,-5.7),vec3(0,-13,5.3),vec3(0,-23.5,5.25));
+const vec3 HH[10]=vec3[10](vec3(9,6,22),vec3(3,2,16),vec3(2,12,2),vec3(.5,9,.5),vec3(6,.5,.4),vec3(.3,6.5,.3),vec3(.3,9,.3),vec3(.3,7,.3),vec3(.3,7,.3),vec3(2.5,3.5,1.75));
+vec3 yR(vec3 v,float a){float c=cos(a),s=sin(a);return vec3(v.x*c-v.z*s,v.y,v.x*s+v.z*c);}  // into a frame turned by a
+vec3 xR(vec3 v,float a){float c=cos(a),s=sin(a);return vec3(v.x,v.y*c-v.z*s,v.y*s+v.z*c);}
+float bt,thin;vec3 bn,bp;float bm;
+bool bx(vec3 o,vec3 d,vec3 c,vec3 h){h=max(h,vec3(thin));vec3 inv=1./(d+vec3(1e-6)),a=(c-o)*inv,k=abs(inv)*h,t1=a-k,t2=a+k;float tn=max(max(t1.x,t1.y),t1.z),tf=min(min(t2.x,t2.y),t2.z);if(tn>tf||tn<0.||tn>=bt)return false;bt=tn;bn=-sign(inv)*step(t1.yzx,t1.xyz)*step(t1.zxy,t1.xyz);bp=o+d*tn;return true;}
+// A leg part hangs from a to b: a square column with a joint block at its end
+void leg(vec3 o,vec3 d,vec3 a,vec3 b,float w,float e){vec3 m=(a+b)*.5,q=m-o;float l=length(a-b);vec3 y=(a-b)/l,z=normalize(vec3(0,0,1)-y*y.z),x=cross(y,z);vec3 c=cross(q,d);mat3 M=mat3(x,y,z);vec3 lo=(o-b)*M,ld=d*M;
+  bool h=bx(lo,ld,vec3(0,l*.5,0),vec3(w,l*.5,w));h=bx(lo,ld,vec3(0,.25,0),vec3(e,1.75,e))||h;if(h){bn=M*bn;bm=0.;bp+=vec3(0,a.y,0);}}
+float giants(vec3 rd,float pix,out vec3 N,out vec3 P,out vec3 L,out float m,out int who){bt=1e5;who=-1;vec3 eye=vec3(0,1.6,0);
+  for(int i=0;i<6;i++){vec3 ps=vec3(G[i].x,0,G[i].y);float fl=length(rd.xz);vec2 dh=rd.xz/max(fl,1e-4);float al=dot(ps.xz,dh);if(al<0.||abs(ps.x*dh.y-ps.z*dh.x)>56.)continue;thin=al*pix*.5;
+    vec3 o=yR(eye-ps,G[i].z),d=yR(rd,G[i].z);float was=bt;
+    vec3 c=vec3(0,G[i].w,0),ho=xR(o-c,GB[i].x),hd=xR(d,GB[i].x);bool h=false;
+    for(int k=0;k<HN;k++)if(bx(ho,hd,HC[k],HH[k])){h=true;bm=k==9?3.:0.;}
+    if(h)bn=xR(bn,-GB[i].x);
+    vec3 eo=xR(yR(ho-vec3(0,0,-21),GB[i].y),GB[i].z),ed=xR(yR(hd,GB[i].y),GB[i].z);bool e=bx(eo,ed,vec3(0,.25,-5.),vec3(5,3.75,5));if(e)bm=0.;
+    float op=GB[i].w;if(bx(eo,ed,vec3(0,.5,-10.05),vec3(1.6+2.7*op,1.+1.75*op,.2))){bm=2.;e=true;}
+    if(e)bn=xR(yR(xR(bn,-GB[i].z),-GB[i].y),-GB[i].x);
+    for(int k=0;k<4;k++){int j=i*12+k*3;leg(o,d,LG[j],LG[j+1],1.6,2.6);leg(o,d,LG[j+1],LG[j+2],1.2,4.);}
+    if(bt<was){who=i;N=yR(bn,-G[i].z);P=bp;L=bn;m=bm;}}
+  return bt;}
 float wrapA(float a){return mod(a+PI,2.*PI)-PI;}
 void main(){float px=max(1.,floor(R.y/330.));vec2 fc=(floor(gl_FragCoord.xy/px)+.5)*px;vec2 u=(fc*2.-R)/R.y;
   float t=floor(T*15.)/15.;
   // rows of the picture slip while the light changes
   float ch=4.*E*(1.-E);u.x+=ch*(1.-calm)*(h2(vec2(floor(fc.y/px/7.),t))-.5)*.16*step(.72,h2(vec2(floor(fc.y/px/7.),t+3.)));
   vec3 rd=normalize(vec3(u,fov));rd.yz=rot(pitch)*rd.yz;float a=atan(rd.x,rd.z)+yaw,p=asin(clamp(rd.y,-1.,1.));vec2 q=vec2(fract(a/(2.*PI)+.5),p/PI+.5);
-  float isSky=smoothstep(.35,.65,sky(q));vec2 sun=vec2(15.,22.)*PI/180.;float cy=.49-.04*stop;vec2 fs=vec2(wrapA(a-sun.x)*cos(p),p-cy);float r=length(fs);
+  float isSky=smoothstep(.35,.65,sky(q));vec2 sun=vec2(15.,22.)*PI/180.;float cy=.49;vec2 fs=vec2(wrapA(a-sun.x)*cos(p),p-cy);float r=length(fs);
   // the shadow arrives tile by tile, from the sun outward
   vec2 tile=floor(q*vec2(96.,48.));float th=h2(tile+3.)*.42+smoothstep(0.,PI,abs(wrapA(a-sun.x)))*.5;float k=step(th+.02,E*1.0);
   vec3 D=day(q),N=other(q);D*=D*1.45;N*=N; // to light
   // ---- afternoon
   float gray=dot(D,vec3(.3,.6,.1));D=mix(D,vec3(gray)*vec3(1.12,.95,.62),.30)*mix(1.,.72,1.-isSky);
-  vec3 haze=D;
-  for(int i=0;i<5;i++){float f=float(i);float y0=.022*T*(.8+.1*f)*(1.-calm)+f*1.31+2.2;float ga=wrapA(a-(mod(y0,2.*PI)-PI));float hh=.40+.07*sin(f*2.3);vec2 g=vec2(ga*cos(p),p+.01)/hh;if(abs(g.x)<.4&&g.y<1.2){float d=strider(g,T*.5*(1.-calm)+f*2.,0.);haze=mix(haze,D*vec3(.60,.55,.56),smoothstep(.006,-.004,d)*.62);}}
-  D=mix(D,haze,isSky);
   // ---- the other one
   float pulse=.85+.15*sin(T*2.1);N*=vec3(1.5,1.35,1.6);
   vec3 S=mix(vec3(.030,.006,.035),vec3(.20,.018,.022),exp(-max(p,0.)*3.4));float neb=fbm(vec2(a*2.2+T*.01,p*3.4)+fbm(vec2(a*3.,p*4.)-T*.013)*1.6);S+=vec3(.34,.05,.16)*pow(neb,3.)*.9;
   S+=N*1.15;S+=vec3(.9,.75,.6)*step(.9965,h2(floor(vec2(a,p)*170.)))*step(.05,p)*.6;N=mix(N,S,isSky);
   // corona round the covered sun
-  float ray=.6+.4*sin(atan(fs.y,fs.x)*9.+T*.3)*sin(atan(fs.y,fs.x)*5.-T*.17);float cor=(.0042/(r*r+.0022)+.028/(r+.05)*ray)*pulse;N+=vec3(1.,.27,.10)*cor*mix(.10,1.,isSky)*(1.+1.6*stop);
+  float ray=.6+.4*sin(atan(fs.y,fs.x)*9.+T*.3)*sin(atan(fs.y,fs.x)*5.-T*.17);float cor=(.0042/(r*r+.0022)+.028/(r+.05)*ray)*pulse;N+=vec3(1.,.27,.10)*cor*mix(.10,1.,isSky)*(1.+.5*stop);
   float dd=length(vec2(wrapA(a-door.x)*cos(p),p-door.y));N+=vec3(.05,.16,.5)*exp(-dd*dd/(door.z*door.z)*1.1)*(.35+.65*hot)*pulse;
+  // ---- the giants, standing in the haze behind the roofs
+  vec3 W=vec3(sin(a)*cos(p),sin(p),cos(a)*cos(p));
+  float over=smoothstep(.12,.55,stop);if(max(isSky,over)>.01){vec3 n,lp,ln;float m;int w;float pix=px*2./(R.y*fov);float d=giants(W,pix,n,lp,ln,m,w);
+    float fr=w==0?max(isSky,over):isSky; // in the end it steps out in front of the houses
+    if(w>=0&&fr>.01){vec3 an=abs(ln);vec2 uv=(an.x>.6?lp.zy:an.y>.6?lp.xz:lp.xy)/6.;float tx=textureLod(hull,uv,log2(max(32./6.*d*pix*1.2,1.))).r;tx*=tx;
+      vec3 sd=normalize(vec3(sin(sun.x),.55,cos(sun.x)));float up=.5+.5*n.y,lit=max(dot(n,sd),0.),side=.5+.5*dot(n,vec3(cos(sun.x),0,-sin(sun.x)));
+      vec3 b=vec3(.165,.135,.120)*(.25+4.2*tx)*(.34+.30*up+.34*side+1.5*lit);float vis=mix(.84,.34,smoothstep(150.,430.,d));if(w==0)vis=max(vis,.84);
+      if(m>1.5&&m<2.5)b=vec3(1.1,.10,.04);D=mix(D,mix(b,b+D*.10,.5),vis*fr);
+      vec3 q=vec3(.007,.003,.008)+vec3(.55,.07,.035)*tx*(1.3*lit+.10*side+.05*up)*(.5+.5*pulse)+vec3(.085,.022,.070)*tx*(.35+.65*side+.5*up);float open=GB[w].w;
+      if(m>2.5)q+=vec3(.9,.16,.03)*.35*pulse;
+      if(m>1.5&&m<2.5){vec2 e=(lp.xy-vec2(0,.5))/vec2(1.6+2.7*open,1.+1.75*open);float r2=length(e*vec2(1.55,1.));float iris=smoothstep(.98,.80,r2)*(.45+.55*vn(vec2(atan(e.y,e.x)*9.,r2*5.)));float pup=smoothstep(.06,-.06,max(abs(e.x)-.10*(1.-e.y*e.y),abs(e.y)-.86));
+        q=mix(vec3(1.,.05,.02)*3.,(vec3(.42,.05,.02)+vec3(1.5,.34,.05)*iris*2.6)*(1.-pup*.97),smoothstep(.25,.7,open))*pulse;}
+      N=mix(N,mix(S,q,mix(1.,.72,smoothstep(190.,430.,d))),fr);}
+    // every eye glows through the haze
+    for(int i=0;i<6;i++){vec2 e=vec2(wrapA(a-EY[i].x)*cos(p),p-EY[i].y);float r2=dot(e,e);N+=vec3(1.,.07,.025)*EY[i].z*(.00030/(r2+.00012)+.0012/(e.y*e.y*26.+abs(e.x)*.35+.012)*exp(-abs(e.x)*9.)*.5)*(i==0?max(isSky,over):isSky)*pulse;}}
   vec3 col=mix(D,N,k);
   col+=ch*(1.-calm)*vec3(1.,.25,.1)*step(.93,h2(tile+floor(t*9.)))*.35*step(abs(E-th),.12);
-  // the one that crosses the sun
-  float hh=.60+.95*stop;vec2 g=vec2(wrapA(a-sun.x-gx)*cos(p),p-cy)/hh+vec2(0,.86);float front=max(isSky,smoothstep(.15,.6,stop));if(abs(g.x)<.45&&g.y<1.3){float d=strider(g,(T*.9)*(1.-stop)*(1.-calm)+1.,stop);vec3 body=mix(mix(D,vec3(.20,.13,.10),.72),vec3(.006,.002,.006),max(k,E));col=mix(col,body,smoothstep(.003,-.002,d*hh)*front);
-    if(stop>.01){vec2 e=(g-vec2(0,.86))/.115;float open=smoothstep(.35,1.,stop);float lid=abs(e.y)-(.62*open)*(1.-e.x*e.x*1.35);float eye=smoothstep(.05,-.05,lid)*step(abs(e.x),.86);float rr=length(e);float iris=smoothstep(.52,.46,rr)*(.45+.55*vn(vec2(atan(e.y,e.x)*12.,rr*6.)));float pup=smoothstep(.02,-.02,max(abs(e.x)-.085*(1.-e.y*e.y*3.),abs(e.y)-.42));vec3 ec=vec3(.95,.72,.42)*.35+vec3(1.,.25,.03)*iris*3.2;ec*=1.-pup;col=mix(col,ec*pulse,eye*front);}}
   // dust, drifting and unlit
   for(int i=0;i<2;i++){vec2 c=vec2(a*(9.+4.*float(i)),p*(9.+4.*float(i)))+vec2(T*.10,-T*.06*(1.+float(i)));vec2 id=floor(c);float m=step(.80,h2(id+5.*float(i)))*step(length(fract(c)-.2-.6*vec2(h2(id+1.),h2(id+2.))),.022);col=mix(col,mix(vec3(.9,.62,.3),vec3(.8,.1,.12),k),m*.55);}
   // fifteen-bit colour with the console's dither pattern
