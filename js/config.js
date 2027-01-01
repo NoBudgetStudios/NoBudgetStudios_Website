@@ -21,9 +21,12 @@ window.NBS = {
     mechanis: "4104650"
   },
 
-  // Newsletter. Create an account at buttondown.com, then put your username here.
+  // Newsletter. The receipt sends its answers to your Google Form, which fills your sheet.
+  // The game names on the receipt must match the options of the "Games" question.
   newsletter: {
-    buttondownUsername: ""
+    form: "1FAIpQLSfSYgZU62lGugPZfwzO7fjFydnL6xQSW04nfwHlU13seBG7pg",
+    email: "entry.445256754",
+    games: "entry.437506246"
   },
 
   // Links in the footer. Empty ones stay hidden.

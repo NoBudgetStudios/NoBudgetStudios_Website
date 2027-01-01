@@ -43,15 +43,52 @@
   });
 
   /* ---------- Newsletter ----------
-     Buttondown asks for a normal form post (not fetch), because it may need
-     to show a captcha. So the last step opens in a new tab. */
-  const form = $("newsForm"), note = $("newsNote"), user = (C.newsletter.buttondownUsername || "").trim();
-  if (user && form) form.action = "https://buttondown.com/api/emails/embed-subscribe/" + encodeURIComponent(user);
-  if (form) form.addEventListener("submit", e => {
-    if (!user) { e.preventDefault(); note.textContent = "Sign-up isn't open yet, so your address was not saved. Please come back soon."; note.classList.add("say"); return; }
-    note.textContent = "Finish signing up in the tab that just opened."; note.classList.add("say");
+     The answers go to a Google Form. Google doesn't let the page read its reply,
+     so only a failed connection can be noticed here. */
+  const form = $("newsForm"), note = $("newsNote"), N = C.newsletter;
+  if (form) form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const btn = form.querySelector("button"), label = btn.textContent, data = new URLSearchParams();
+    data.append(N.email, form.email.value.trim());
+    form.querySelectorAll('[name="tag"]:checked').forEach(b => data.append(N.games, b.parentNode.querySelector("span").textContent));
+    const say = t => { note.textContent = t; note.classList.add("say"); };
+    btn.disabled = true; btn.textContent = "Sending...";
+    try {
+      await fetch(`https://docs.google.com/forms/d/e/${N.form}/formResponse`, { method: "POST", mode: "no-cors", body: data });
+      btn.textContent = "Thank you!"; form.email.value = ""; say("You're on the list. I'll write when there's news."); fireworks(btn);
+      setTimeout(() => { btn.disabled = false; btn.textContent = label; }, 6000);
+    } catch (err) { btn.disabled = false; btn.textContent = label; say("That didn't go through. Please check your connection and try again."); }
   });
-  if (!user) console.info("NoBudgetStudios: add your Buttondown username in js/config.js to open the newsletter.");
+
+  // Fireworks for a new subscriber: for a few seconds it is night, rockets rise from the button and burst in the colours of the games
+  function fireworks(from) {
+    if (!window.Motion.on || document.querySelector(".fireworks")) return;
+    const sky = document.createElement("div"), c = document.createElement("canvas"), g = c.getContext("2d"), d = Math.min(devicePixelRatio || 1, 1.5), w = innerWidth, h = innerHeight, r = from.getBoundingClientRect();
+    sky.className = "fireworks"; sky.setAttribute("aria-hidden", "true"); sky.innerHTML = "<p>Thank you!<span>You just made my day.</span></p>"; sky.prepend(c); c.width = w * d; c.height = h * d; document.body.append(sky); requestAnimationFrame(() => sky.classList.add("on"));
+    const COLORS = ["#ffc23a", "#ff4a2e", "#35c8ff", "#7dff6a", "#b56bff", "#ff8a1f", "#ff4f9e"], pick = a => a[Math.random() * a.length | 0], size = Math.min(1.25, .62 + w / 2200);
+    const rockets = [.15, .4, .62, .95, 1.2, 1.5, 1.72, 2.1, 2.2, 2.3, 2.4].map((at, i, all) => ({ at, x0: r.left + r.width * (.2 + Math.random() * .6), y0: Math.min(r.top, h), x: w * (.1 + .8 * ((i * .382 + .5) % 1)), y: h * (.14 + Math.random() * .3), big: i >= all.length - 4 ? 1.3 : 1, done: false }));
+    let sparks = [], start = 0, last = 0;
+    const burst = k => {
+      const a = pick(COLORS), b = pick(COLORS), ring = Math.random() < .25, willow = !ring && Math.random() < .35, n = Math.round(130 * size * k.big);
+      for (let i = 0; i < n; i++) { const t = Math.random() * 6.283, v = (ring ? 400 + Math.random() * 30 : 480 * Math.sqrt(Math.random())) * size * k.big; sparks.push({ x: k.x, y: k.y, vx: Math.cos(t) * v, vy: Math.sin(t) * v - 40, life: 1, fade: (willow ? .42 : .6) + Math.random() * .35, c: willow ? "#ffc23a" : i % 3 ? a : b, r: 1.5 + Math.random() * 1.5 }); }
+      sparks.push({ x: k.x, y: k.y, life: 1, fade: 2.6, c: a, r: 210 * size * k.big, flash: true });
+    };
+    (function frame(now) {
+      if (!start) start = last = now; const t = (now - start) / 1000, dt = Math.min(.034, (now - last) / 1000); last = now;
+      // the last picture fades instead of being wiped, so every spark leaves a tail
+      g.setTransform(d, 0, 0, d, 0, 0); g.globalCompositeOperation = "destination-out"; g.globalAlpha = 1 - Math.exp(-dt * 10); g.fillStyle = "#000"; g.fillRect(0, 0, w, h); g.globalCompositeOperation = "lighter"; g.lineCap = "round";
+      let busy = false;
+      rockets.forEach(k => { if (k.done) return; busy = true; const u = (t - k.at) / .7, at = q => [k.x0 + (k.x - k.x0) * q, k.y0 + (k.y - k.y0) * (1 - (1 - q) ** 2)]; if (u < 0) return; if (u >= 1) { k.done = true; burst(k); return; }
+        g.strokeStyle = "#ffdf9a"; g.globalAlpha = 1; g.lineWidth = 3; g.beginPath(); g.moveTo(...at(Math.max(0, u - .05))); g.lineTo(...at(u)); g.stroke(); });
+      sparks = sparks.filter(p => (p.life -= dt * p.fade) > 0);
+      sparks.forEach(p => {
+        if (p.flash) { const f = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r); f.addColorStop(0, p.c); f.addColorStop(1, p.c + "00"); g.globalAlpha = p.life * p.life * .018; g.fillStyle = f; g.fillRect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2); return; }
+        const x = p.x, y = p.y, drag = Math.exp(-dt * 2); p.vx *= drag; p.vy = p.vy * drag + 130 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+        const a = Math.min(1, p.life * 1.6) * (p.life < .45 && Math.random() < .35 ? .25 : 1); g.strokeStyle = p.c; g.beginPath(); g.moveTo(x, y); g.lineTo(p.x, p.y); g.globalAlpha = a * .28; g.lineWidth = p.r * 4.5; g.stroke(); g.globalAlpha = a; g.lineWidth = p.r; g.stroke(); if (p.life > .55) { g.strokeStyle = "#fff"; g.globalAlpha = (p.life - .55) * 1.1; g.stroke(); } });
+      if (t > 4.3) sky.classList.remove("on");
+      if (busy || t < 5.1) requestAnimationFrame(frame); else sky.remove();
+    })(performance.now());
+  }
 
   /* ---------- Footer ---------- */
   Object.entries(C.links).forEach(([n, url]) => { if (!url) return; const a = document.createElement("a"); a.href = url; a.textContent = n; if (/^http/.test(url)) { a.target = "_blank"; a.rel = "noopener"; } $("links").append(a); });
