@@ -55,7 +55,7 @@
     btn.disabled = true; btn.textContent = "Sending...";
     try {
       await fetch(`https://docs.google.com/forms/d/e/${N.form}/formResponse`, { method: "POST", mode: "no-cors", body: data });
-      btn.textContent = "Thank you!"; form.email.value = ""; say("You're on the list. I'll write when there's news."); fireworks(btn);
+      window.NBS.count?.("newsletter-signup", "Joined the newsletter"); btn.textContent = "Thank you!"; form.email.value = ""; say("You're on the list. I'll write when there's news."); fireworks(btn);
       setTimeout(() => { btn.disabled = false; btn.textContent = label; }, 6000);
     } catch (err) { btn.disabled = false; btn.textContent = label; say("That didn't go through. Please check your connection and try again."); }
   });

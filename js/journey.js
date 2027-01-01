@@ -26,7 +26,7 @@
   function toast(t) { const e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove("on"), 2600); }
 
   let city = -1, cityT = 0;
-  function arrive() { const c = LEVELS[shown].city; [...$("cities").children].forEach((e, i) => e.classList.toggle("on", i === c)); if (c === city) return; city = c; const e = $("city"); e.innerHTML = `<b>${CITIES[c][0]}</b> ${CITIES[c][1]}`; e.classList.add("on"); clearTimeout(cityT); cityT = setTimeout(() => e.classList.remove("on"), 3400); }
+  function arrive() { window.NBS.count?.(`cv-game-level-${shown + 1}`, LEVELS[shown].title); const c = LEVELS[shown].city; [...$("cities").children].forEach((e, i) => e.classList.toggle("on", i === c)); if (c === city) return; city = c; const e = $("city"); e.innerHTML = `<b>${CITIES[c][0]}</b> ${CITIES[c][1]}`; e.classList.add("on"); clearTimeout(cityT); cityT = setTimeout(() => e.classList.remove("on"), 3400); }
 
   /* ---------- Sound ---------- */
   let ac = null, loud = true;
@@ -329,7 +329,7 @@ void main(){vec3 c=textureLod(t,u,0.).rgb;vec3 b=max(bl(2.)-.75,0.)*.35+max(bl(3
     if (!me.rang && going && me.x > 6.5 && me.x < 14) { me.rang = true; bell(); }
     // levels
     level = clamp(Math.floor(me.x / LEN), 0, N - 1); show(level); for (let i = 0; i < N - 1; i++) if (me.x > X(i + 1) - 1.4 && !party[i]) gainUpTo(i);
-    if (me.x > X(NBS) + 21 && !done) { done = true; party[NBS] = 1; toast(LEVELS[NBS].gain); $("lvText").textContent = "That's the road so far. The next level is one of my games."; $("goal").hidden = false; chord(392, 523, 659, 784, 1046); }
+    if (me.x > X(NBS) + 21 && !done) { done = true; window.NBS.count?.("cv-game-finished", "Finished the CV game"); party[NBS] = 1; toast(LEVELS[NBS].gain); $("lvText").textContent = "That's the road so far. The next level is one of my games."; $("goal").hidden = false; chord(392, 523, 659, 784, 1046); }
     if (done && !calm && Math.random() < dt * 2.2) burst(X(NBS) + 14 + Math.random() * 16, 7 + Math.random() * 4, -5, GAMES[Math.floor(Math.random() * GAMES.length)], 34);
     dots.forEach((d, i) => { const p = clamp((me.x - X(i)) / (i === NBS ? 21 : LEN)); if (Math.abs((d._p || 0) - p) > .004) { d._p = p; d.style.setProperty("--p", p.toFixed(3)); } });
     party.forEach((v, i) => pop[i] += (v - pop[i]) * (1 - Math.exp(-dt * 6)));

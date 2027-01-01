@@ -27,7 +27,7 @@
       x += (tx - x) * ease; y += (ty - y) * ease;
       lens.style.setProperty("--x", (x * b.width).toFixed(1) + "px"); lens.style.setProperty("--y", (y * b.height).toFixed(1) + "px");
       const s = statue(b), r = clamp(b.width * .13, 90, 200), d = Math.hypot(x * b.width - s.x, y * b.height - s.y);
-      if (touched && d < r * .7 && !near) { near = seen = true; lens.classList.add("found"); hint.textContent = "There he is. Now hold still, and hope he has not heard you."; }
+      if (touched && d < r * .7 && !near) { near = seen = true; window.NBS.count?.("play-quiver", "Found the statue"); lens.classList.add("found"); hint.textContent = "There he is. Now hold still, and hope he has not heard you."; }
       else if (near && d > r * 1.3) { near = false; lens.classList.remove("found"); hint.textContent = "He is still out there. You just can't see him."; }
       if (on && (Motion.on || Math.abs(tx - x) + Math.abs(ty - y) > .001)) wake();
     }

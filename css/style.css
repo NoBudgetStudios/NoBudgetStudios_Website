@@ -369,6 +369,7 @@ section{scroll-margin-top:0}
 .foot nav{display:flex;flex-wrap:wrap;gap:8px 24px}
 .foot a{padding-block:10px}
 .foot nav:empty{display:none}
+.foot-note{flex-basis:100%;margin:0;font-size:.9rem;font-weight:400;opacity:.8}
 
 .film{margin:auto;border:0;padding:0;background:none;width:min(94vw,1280px);color:#fff}
 .film::backdrop{background:#0a0614f0}

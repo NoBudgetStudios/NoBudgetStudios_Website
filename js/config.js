@@ -29,6 +29,9 @@ window.NBS = {
     games: "entry.437506246"
   },
 
+  // Visitor counter: your account name at goatcounter.com. Empty = no counting.
+  stats: "nobudgetstudios",
+
   // Links in the footer. Empty ones stay hidden.
   links: {
     Discord: "",
