@@ -203,8 +203,9 @@ section{scroll-margin-top:0}
 .ghead h2 :is(svg,img,canvas){max-width:100%}
 .t-mechanis svg{width:clamp(300px,33vw,525px)}
 /* The official Steam box */
-.steam{max-width:646px;margin-top:12px;border-radius:8px;overflow:hidden;background:#282e39}
-.steam iframe{display:block;border:0;width:100%;height:190px}
+.steam{max-width:646px;margin-top:12px;height:calc(190px*var(--fit,1));overflow:hidden}
+/* Steam's box needs 400px. On smaller screens it keeps that width and shrinks as a whole, so its parts never collide */
+.steam iframe{display:block;border:0;width:max(100%,400px);max-width:none;height:190px;transform:scale(var(--fit,1));transform-origin:0 0}
 .t-mechanis svg+svg{margin-top:12px}
 .lock{display:grid;place-items:center}
 .lock canvas,.walk canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s}
@@ -265,6 +266,7 @@ section{scroll-margin-top:0}
 .sanctum{--from:#1a0a08;--bg:#170603;--main:#ff7a2a;--on:#1f0700}
 .stagefilm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sigil{position:relative;width:min(100%,clamp(300px,28.5vw,450px));margin-left:-8px}
+.sanctum .ghead{overflow-x:clip}
 .sanctum .ghead .tag{margin-top:-14px}
 .sigil img{position:relative;width:100%;height:auto;filter:drop-shadow(0 10px 26px #000a)}
 #sigilFire{position:absolute;left:-14%;top:-22%;width:128%;height:122%;max-width:none;mix-blend-mode:screen;opacity:0;transition:opacity 1.4s;mask:linear-gradient(90deg,#0000,#000 18%,#000 82%,#0000),linear-gradient(0deg,#0000,#000 14%);mask-composite:intersect}
@@ -364,7 +366,6 @@ section{scroll-margin-top:0}
 }
 @media (max-width:700px){
   .game{--view:clamp(420px,62svh,520px)}
-  .steam iframe{height:210px}
   .view{min-height:0}
   .filmhead,.stagefilm,.arena-film,.shot{height:auto;aspect-ratio:16/10}
   .filmhead,.stagefilm,.arena-film{aspect-ratio:4/3}
@@ -397,3 +398,4 @@ section{scroll-margin-top:0}
   .squad{gap:8px}.squad button{font-size:.875rem}
   .sheet-tools{width:100%}.sheet-tools .btn{flex:1 1 auto;padding-inline:12px;white-space:nowrap}
 }
+@media (max-width:350px){.nav nav{font-size:.85rem}.nav nav a{padding-inline:6px}.nav nav .nav-cta{padding-inline:9px}}

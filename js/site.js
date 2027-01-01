@@ -26,6 +26,7 @@
   document.querySelectorAll("[data-steam]").forEach(el => {
     const key = el.dataset.steam, id = String(C.steam[key] || "").trim(); if (!/^\d+$/.test(id)) return el.remove();
     el.innerHTML = `<iframe src="https://store.steampowered.com/widget/${id}/?utm_source=website&utm_campaign=${key}" title="${el.dataset.name} on Steam" loading="lazy" width="646" height="190"></iframe>`;
+    new ResizeObserver(() => el.style.setProperty("--fit", Math.min(1, el.clientWidth / 400))).observe(el);
   });
 
   /* ---------- One viewer per game: pick what it shows with the small pictures ---------- */
