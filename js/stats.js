@@ -22,7 +22,7 @@
     s.onload = () => waiting.splice(0).forEach(h => window.goatcounter.count(h));
     document.head.append(s);
   };
-  if (document.readyState === "complete") load(); else addEventListener("load", load);
+  load(); // straight away, so that short visits count too; it does not hold up the page
 
   /* ---------- Links and trailers ---------- */
   const game = (list, id) => Object.keys(list || {}).find(k => list[k] === id);
