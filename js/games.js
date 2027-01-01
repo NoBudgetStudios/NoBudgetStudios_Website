@@ -13,6 +13,10 @@
       tx = (e.clientX - b.left) / b.width; ty = (e.clientY - b.top) / b.height; touched = performance.now(); wake();
     };
     lens.addEventListener("pointermove", move); lens.addEventListener("pointerdown", move);
+    lens.addEventListener("keydown", e => {
+      const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!k) return; e.preventDefault();
+      tx = clamp(tx + k[0] * .05, 0, 1); ty = clamp(ty + k[1] * .07, 0, 1); touched = performance.now(); wake();
+    });
     function statue(b) { // where the statue ends up after object-fit: cover
       const s = Math.max(b.width / 1600, b.height / 900);
       return { x: (b.width - 1600 * s) / 2 + STATUE.x * 1600 * s, y: (b.height - 900 * s) / 2 + STATUE.y * 900 * s };
@@ -25,7 +29,7 @@
       if (idle && Motion.on && !seen) { tx = .5 + .36 * Math.cos(now / 2600); ty = .36 + .08 * Math.sin(now / 1700); }
       const ease = Motion.on ? .12 : 1;
       x += (tx - x) * ease; y += (ty - y) * ease;
-      lens.style.setProperty("--x", (x * b.width).toFixed(1) + "px"); lens.style.setProperty("--y", (y * b.height).toFixed(1) + "px");
+      lens.style.setProperty("--moon-x", (x * b.width).toFixed(1) + "px"); lens.style.setProperty("--moon-y", (y * b.height).toFixed(1) + "px");
       const s = statue(b), r = clamp(b.width * .13, 90, 200), d = Math.hypot(x * b.width - s.x, y * b.height - s.y);
       if (touched && d < r * .7 && !near) { near = seen = true; window.NBS.count?.("play-quiver", "Found the statue"); lens.classList.add("found"); hint.textContent = "There he is. Now hold still, and hope he has not heard you."; }
       else if (near && d > r * 1.3) { near = false; lens.classList.remove("found"); hint.textContent = "He is still out there. You just can't see him."; }

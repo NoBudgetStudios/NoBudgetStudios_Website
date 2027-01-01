@@ -110,7 +110,7 @@
     shade.style.opacity = Math.min(1, lift.x * 1.6).toFixed(3);
     const a = tx.x, b = ty.x;
     cable.setAttribute("d", `M1556 855C1575 833 1592 826 1611 826C${1655 + a * .2} ${828 + b * .2} ${1675 + a * .4} ${882 + b * .5} ${1721 + a * .6} ${883 + b * .7}C${1745 + a * .8} ${882 + b * .9} ${1760 + a} ${866 + b} ${1771 + a} ${849 + b}`);
-    sign.style.setProperty("--x", p ? ((p.x - 174) / 15.79).toFixed(1) + "%" : "30%"); sign.style.setProperty("--y", p ? ((p.y - 678) / 6.17).toFixed(1) + "%" : "0%");
+    sign.style.setProperty("--shine-x", p ? ((p.x - 174) / 15.79).toFixed(1) + "%" : "30%"); sign.style.setProperty("--shine-y", p ? ((p.y - 678) / 6.17).toFixed(1) + "%" : "0%");
     sign.style.setProperty("--l", over ? 1 : 0);
 
     /* Buttons on the pad: the closer the mouse, the brighter */
