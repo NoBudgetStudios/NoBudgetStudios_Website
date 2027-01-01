@@ -105,11 +105,13 @@
   })();
 
   // Kozani 3. Electric guitar: walk up a giant fretboard, with the band behind you
+  const SHOW_BAND = false; // true brings my bandmates and their names back on stage
   const frets = [], BAND = [["Harrys", 9.3, 2.75], ["Mitsos", 12.6, 2.95], ["Polydoros", 15.6, 3.4], ["Timmy", 18.6, 2.85], ["Mike", 21.9, 3.1]]; // name, place on the stage, height of the name
   (function () {
     const x = X(GTR), RIFF = [82.4, 98, 110, 82.4, 98, 116.5, 110, 82.4, 98];
     fix(BOX, x + 15.5, .3, -7, 25, .8, 5.4, "#1d181f"); fix(BOX, x + 15.5, .68, -4.28, 25, .07, .06, "#ff2f3f", { e: 2.2 }); [3.6, 27.4].forEach(a => { fix(BOX, x + a, 3.6, -8.6, .3, 7, .3, "#3a3640"); }); fix(BOX, x + 15.5, 6.6, -8.6, 24.2, .3, .3, "#3a3640");
-    fix(BOX, x + 15.5, 3.6, -9.62, 23.8, 5.9, .1, "#050405", { e: 1, k: 12 }); for (let n = 0; n < 9; n++) fix(BOX, x + 15.5, 4.72, -9.42 + n * .03, 11.6, 3.19, .01, "#ffffff", { e: n / 8, k: n < 8 ? 11 : 10 }); // the band's logo: cut-out metal letters, nine slices deep, lit from behind fix(BOX, x + 15.6, 1, -8.55, 3.4, .66, 1.5, "#26202a");
+    fix(BOX, x + 15.5, 3.6, -9.62, 23.8, 5.9, .1, "#050405", { e: 1, k: 12 }); for (let n = 0; n < 9; n++) fix(BOX, x + 15.5, 4.72, -9.42 + n * .03, 11.6, 3.19, .01, "#ffffff", { e: n / 8, k: n < 8 ? 11 : 10 }); // the band's logo: cut-out metal letters, nine slices deep, lit from behind
+    fix(BOX, x + 15.6, 1, -8.55, 3.4, .66, 1.5, "#26202a");
     [5.4, 6.9, 24.2, 25.7].forEach((a, i) => { for (let r = 0; r < 2; r++) { fix(BOX, x + a, 1.35 + r * 1.3, -7.4, 1.4, 1.26, 1, "#131114"); fix(BOX, x + a, 1.27 + r * 1.3, -6.88, 1.2, .95, .05, "#2c2830"); [-.28, .28].forEach(b => [-.22, .22].forEach(c => fix(CYL, x + a + b, 1.27 + r * 1.3 + c, -6.85, .4, .04, .4, "#18161a", { rx: Math.PI / 2 }))); } fix(BOX, x + a, 3.72, -7.3, 1.4, .4, .9, "#17141a"); fix(BOX, x + a, 3.72, -6.83, 1.2, .14, .04, "#e8c06a", { e: .5 }); });
     // drums
     fix(CYL, x + 15.6, 1.35, -7.7, 1.3, .8, 1.3, "#c4202f", { rx: Math.PI / 2 }); fix(CYL, x + 15.6, 1.35, -7.28, 1.16, .05, 1.16, "#f4ece0", { rx: Math.PI / 2 }); [[-.55, 1.98, .55], [.5, 1.98, .6], [-1.2, 1.3, .7], [1.2, 1.25, .8]].forEach(([a, h, r]) => { fix(CYL, x + 15.6 + a, h, -7.7, r, .42, r, "#c4202f"); fix(CYL, x + 15.6 + a, h + .22, -7.7, r * .96, .04, r * .96, "#f4ece0"); }); [[-1.5, 2.7], [1.5, 2.8]].forEach(([a, h]) => { fix(CYL, x + 15.6 + a, h / 2 + .3, -8, .05, h - .5, .05, "#a8a4ac"); fix(CYL, x + 15.6 + a, h, -8, 1.1, .04, 1.1, "#e9b949", { rz: a * .12, e: .2 }); });
@@ -449,15 +451,16 @@ void main(){vec3 c=textureLod(t,u,0.).rgb;vec3 b=max(bl(2.)-.75,0.)*.35+max(bl(3
       const x = X(GTR), beat = time * 5.2, hit = Math.sin(beat * 2), rock = p => -Math.abs(Math.sin(beat / 2 + p)) * .4;
       const member = (i, y, z, [wide, tall], o) => person(mul(M(x + BAND[i][1], .7 + y, z, 0, -Math.PI / 2 + (o.turn || 0), 0), [wide, 0, 0, 0, tall, 0, 0, 0, wide, 0, 0, 0]), { skin: "#e8b08c", legs: "#26262c", shoes: "#0f0f12", run: 0, walk: 0, ...o });
       const strum = s => s > 0 ? [.59 + hit * .1, .43] : [.95, .1], sling = (at, up = -1.2) => mul(at(.29, .8, .08), M(0, 0, 0, up));
-      spot = .55;
+      if (SHOW_BAND) { spot = .55;
       bass(sling(member(0, 0, -5.9, [1.13, .95], { shirt: "#1d5a36", sleeve: "short", hair: "#15110f", cut: "short", legs: "#2b3347", pose: strum, nod: rock(1), turn: .2 })), "#7a431f"); // Harrys
       const wild = member(1, Math.abs(Math.sin(beat / 2)) * .22, -5.3, [1, 1], { shirt: "#121115", sleeve: "none", hair: "#c79a4e", tip: "#f0cf7c", cut: "quiff", legs: "#3a4868", slim: .145, nod: hit * .08, turn: Math.sin(beat / 4) * .35, pose: s => s > 0 ? [2.02, .5] : [2.75 + hit * .2, .25] }); // Mitsos
       put(BALL, wild(.36, 1.44, .02), .13, .13, .13, "#4a4652"); put(BOX, wild(.37, 1.34, .08, .5), .05, .17, .05, "#17141a");
       const drum = member(2, .64, -8.5, [1, 1], { shirt: "#141317", sleeve: "short", hair: "#17100e", cut: "curls", nod: rock(0) * .6, pose: s => [.95 + Math.max(0, Math.sin(beat * 2 + (s > 0 ? 0 : Math.PI))) * .7, .12] }); // Polydoros
       [-1, 1].forEach(s => { const r = .95 + Math.max(0, Math.sin(beat * 2 + (s > 0 ? 0 : Math.PI))) * .7; put(BOX, mul(drum(0, 1.17, s * .31, r, .12), M(.2, -.56, 0, 0, 0, .25)), .46, .035, .035, "#e8cfa0"); });
       const calm = member(3, 0, -5.3, [.96, 1.03], { shirt: "#a3122c", hair: "#3f2616", mid: "#7a4c28", tip: "#c08a4e", cut: "long", legs: "#20222c", slim: .145, nod: Math.sin(beat / 4) * .05, turn: Math.sin(beat / 8) * .15, pose: s => s > 0 ? [1.5, .5] : [1.25, -.5] }); // Timmy
-      put(CYL, M(x + BAND[3][1], 1.4, -4.86), .04, 1.4, .04, "#a8a4ac"); put(CYL, M(x + BAND[3][1], .73, -4.86), .5, .05, .5, "#3a3640"); put(BALL, calm(.42, 1.36, 0), .12, .12, .12, "#3a3640");
-      flyingV(sling(member(4, 0, -5.9, [.93, 1.13], { shirt: "#8fcdf2", sleeve: "short", hair: "#e6c26c", cut: "short", legs: "#2b3347", pose: strum, nod: rock(2), turn: -.2 })), "#f4f2f5", 1.1); spot = 0; // Mike
+      put(BALL, calm(.42, 1.36, 0), .12, .12, .12, "#3a3640");
+      flyingV(sling(member(4, 0, -5.9, [.93, 1.13], { shirt: "#8fcdf2", sleeve: "short", hair: "#e6c26c", cut: "short", legs: "#2b3347", pose: strum, nod: rock(2), turn: -.2 })), "#f4f2f5", 1.1); spot = 0; /* Mike */ } else put(BALL, M(x + BAND[3][1], 2.14, -4.86), .15, .15, .15, "#4a4652"); // an empty stage: the microphone waits on its stand
+      put(CYL, M(x + BAND[3][1], 1.4, -4.86), .04, 1.4, .04, "#a8a4ac"); put(CYL, M(x + BAND[3][1], .73, -4.86), .5, .05, .5, "#3a3640");
       for (let i = 0; i < 9; i++) { const a = x + 5 + i * 2.62, on = .5 + .5 * Math.sin(beat / 2 + i * 1.9), c = ["#ff2f3f", "#ffb347", "#ff6bf0"][i % 3]; put(CYL, M(a, 6.25, -8.4, .6, 0, Math.sin(time * 1.3 + i) * .4), .4, .5, .4, "#26232b"); put(BALL, M(a, 6, -8.2), .34, .34, .34, c, 1 + on * 6); }
       [4.2, 10.95, 20.25, 26.9].forEach((a, i) => { const h = Math.max(0, Math.sin(beat / 4 + (i % 2) * Math.PI)) * 1.7; if (h > .1) { put(CONE, M(x + a, .7 + h / 2, -4.7), .5, h, .5, "#ff7a1f", 3); put(CONE, M(x + a, .7 + h * .3, -4.68), .3, h * .6, .32, "#ffe08a", 5); } put(CYL, M(x + a, .75, -4.7), .5, .12, .5, "#3a3640"); });
     }
@@ -492,8 +495,8 @@ void main(){vec3 c=textureLod(t,u,0.).rgb;vec3 b=max(bl(2.)-.75,0.)*.35+max(bl(3
     for (const k in zone) { const a = pick(i, k), b = pick(i + 1, k); zone[k] = a.map((v, n) => mix(v, b[n], t)); } const S = [0, 0, 1, 1, 0, 0, 1, .25, 0]; return mix(S[i], S[i + 1], t);
   }
   // The band's names, written over their heads
-  const names = BAND.map(([n]) => { const e = document.createElement("span"); e.textContent = n; $("names").append(e); return e; });
-  function nameTags(V) { const on = smooth((13.5 - Math.abs(me.x - X(GTR) - 15.5)) / 3); $("names").style.opacity = on.toFixed(2); if (!on) return;
+  const names = !SHOW_BAND ? [] : BAND.map(([n]) => { const e = document.createElement("span"); e.textContent = n; $("names").append(e); return e; });
+  function nameTags(V) { if (!SHOW_BAND) return; const on = smooth((13.5 - Math.abs(me.x - X(GTR) - 15.5)) / 3); $("names").style.opacity = on.toFixed(2); if (!on) return;
     BAND.forEach(([, a, y], i) => { const p = [X(GTR) + a, y, i === 2 ? -8.5 : -5.6], c = r => V[r] * p[0] + V[4 + r] * p[1] + V[8 + r] * p[2] + V[12 + r], w = c(3), u = (c(0) / w * .5 + .5) * canvas.clientWidth, v = (.5 - c(1) / w * .5) * canvas.clientHeight; names[i].style.transform = `translate(${u.toFixed(1)}px,${v.toFixed(1)}px) translate(-50%,-100%)`; names[i].hidden = aside() ? u < canvas.clientWidth * .47 : canvas.clientWidth < 700 && v < 300; /* never over the words */ }); }
   const aside = () => canvas.clientHeight < 500 ? .34 : 0; // phone held sideways: the words stand on the left, so the view moves right
   function draw() {
