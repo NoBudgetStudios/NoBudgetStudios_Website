@@ -40,6 +40,9 @@ kbd{font:inherit;font-weight:800;display:inline-grid;place-items:center;min-widt
 .quest-map button:hover,.quest-map [aria-current]{opacity:1}
 .toast{position:absolute;z-index:2;left:50%;top:clamp(84px,13svh,130px);translate:-50% 0;padding:12px 24px;border-radius:12px;background:#0c0a09e6;font-weight:800;font-size:clamp(1rem,1.6vw,1.3rem);text-align:center;width:max-content;max-width:calc(100% - 40px);opacity:0;transform:translateY(-14px) scale(.96);transition:.35s cubic-bezier(.2,1.2,.4,1);pointer-events:none}
 .toast.on{opacity:1;transform:none}
+/* The band members' names, over their heads */
+.names{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.names span{position:absolute;left:0;top:0;font-weight:600;font-size:clamp(.82rem,1.15vw,1.05rem);letter-spacing:.01em;text-shadow:0 1px 3px #000,0 0 12px #000c}
 .pad{display:none}
 .nogl .quest-side,.nogl .quest-map,.nogl .quest-cities,.nogl .pad{display:none}
 
